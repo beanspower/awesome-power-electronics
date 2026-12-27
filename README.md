@@ -1,14 +1,43 @@
-# Awesome Power Electronics
+<p align="center">
+  <img src="assets/banner.jpg" alt="Awesome Power Electronics Banner" width="100%">
+</p>
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+<h1 align="center">Awesome Power Electronics</h1>
 
-[中文](README.md) | [English](README_EN.md)
+<p align="center">
+  <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg" alt="License: CC0-1.0"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"></a>
+  <img src="https://img.shields.io/badge/Repos-123%20Verified-00bcd4.svg" alt="Verified Repos">
+</p>
 
-精选**泛电力电子**领域高质量开源项目，覆盖 **AI × 电力电子 / AI4EDA**、**开源 EDA 与 PCB 生态**、**电源仿真引擎与模型库（LTspice / QSPICE / PLECS / Simulink / SPICE）**、**磁性元件**、**开关电源硬件与 USB PD**、**原厂官方 SDK**、**数字电源**、**电机驱动**、**光储/BMS** 以及 **仪器自动化控制与 ATE（VISA / SCPI）**。
+<p align="center">
+  <a href="README.md">中文</a> | <a href="README_EN.md">English</a>
+</p>
+
+精选**泛电力电子**领域高质量开源项目，覆盖 **AI × 电力电子 / AI4EDA**、**开源 EDA 与 PCB 生态**、**电源仿真引擎与模型库（LTspice / QSPICE / PLECS / Simulink / SPICE）**、**环路补偿与计算器**、**磁性元件**、**开关电源硬件与 USB PD**、**原厂官方 SDK**、**数字电源**、**电机驱动**、**光储/BMS** 以及 **仪器自动化控制 / 示波器与逻辑分析仪生态**。
 
 > **收录原则**：重质不重量、面向工程落地与科研复现、尽量标注工具链/完整度与核心标签，避免沦为“死链书签夹”。欢迎通过 Issue 或 PR 补充你验证过的优秀项目！
+
+## 生态总览
+
+```mermaid
+flowchart LR
+    AI["AI × Power Electronics\n(OpenPE / MCP / Code-as-Hardware / PINN)"]
+    SIM["仿真与环路计算\n(Pulsim / LTspice / QSPICE / PLECS / Simscape)"]
+    MAG["磁性元件与 EM/EMI\n(OpenMagnetics / FEMMT / openEMS / emcvisual)"]
+    EDA["开源 EDA 与 PCB\n(KiCad / Freerouting / KiBot / KiKit / LC2KiCad)"]
+    HW["电源硬件 / 数字电源 / 电驱 / BMS\n(USB PD / STM32G4 / TI C2000 / FOC / foxBMS)"]
+    ATE["仪器自动化与调试测试\n(PyVISA / SCPI / OpenHTF / Sigrok / ngscopeclient)"]
+
+    AI --> SIM
+    AI --> EDA
+    AI --> ATE
+    SIM --> MAG
+    MAG --> EDA
+    EDA --> HW
+    HW --> ATE
+```
 
 ---
 
@@ -28,6 +57,7 @@
   - [QSPICE 电源模型库](#qspice-电源模型库)
   - [PLECS 电源模型库](#plecs-电源模型库)
   - [Simulink / Simscape 电源模型库](#simulink--simscape-电源模型库)
+  - [环路补偿与电源计算器](#环路补偿与电源计算器)
 - [磁性元件设计与标准](#磁性元件设计与标准)
 - [开源电源硬件与 USB PD](#开源电源硬件与-usb-pd)
 - [原厂官方 SDK 与参考设计](#原厂官方-sdk-与参考设计)
@@ -43,6 +73,7 @@
   - [VISA / SCPI 控制与自动测试框架](#visa--scpi-控制与自动测试框架)
   - [AI × 实验室仪器（MCP）](#ai--实验室仪器mcp)
   - [仪器端 SCPI 解析与常用电源上位机](#仪器端-scpi-解析与常用电源上位机)
+  - [示波器 / 逻辑分析仪与调试生态](#示波器--逻辑分析仪与调试生态)
 - [学习资料、课程笔记与元合集](#学习资料课程笔记与元合集)
 - [国内生态与待补充方向](#国内生态与待补充方向)
 - [参与贡献](#参与贡献)
@@ -138,6 +169,8 @@
 
 - **[thliebig/openEMS-Project](https://github.com/thliebig/openEMS-Project)** ![Stars](https://img.shields.io/github/stars/thliebig/openEMS-Project?style=flat-square&label=Stars)
   - `FDTD` `EMI/RF` `Python/Octave` | 开源时域有限差分（FDTD）电磁场求解器，支持 Python/Octave/MATLAB 脚本化建模，可用于 PCB 寄生参数与 EMI/RF 分析。
+- **[tombueng/emcvisual](https://github.com/tombueng/emcvisual)** ![Stars](https://img.shields.io/github/stars/tombueng/emcvisual?style=flat-square&label=Stars)
+  - `EMC/EMI` `KiCad` `CISPR 32` `浏览器端` | 面向 KiCad PCB 的浏览器端 EMC/EMI 近场仿真可视化工具，支持 3D 场图、虚拟近场探头、频谱输出与 CISPR 32 估算。
 
 ---
 
@@ -209,6 +242,13 @@
   - `MathWorks官方` `教学模块` `BMS` | 交互式 Live Script 教学模块，覆盖电芯建模、电池包设计与 BMS 控制。
 - **[ATayebi/GridFormingConverters](https://github.com/ATayebi/GridFormingConverters)** ![Stars](https://img.shields.io/github/stars/ATayebi/GridFormingConverters?style=flat-square&label=Stars)
   - `Simulink` `构网型` `IEEE 9节点` | 构网型变流器（Droop、VSM、dVOC）控制策略实现与仿真基准模型。
+
+### 环路补偿与电源计算器
+
+- **[yangshuai2022-star/power-design-toolkit](https://github.com/yangshuai2022-star/power-design-toolkit)** ![Stars](https://img.shields.io/github/stars/yangshuai2022-star/power-design-toolkit?style=flat-square&label=Stars)
+  - `Python` `2P2Z/3P3Z` `Type-II/III` `LLC/Flyback` | 电力电子综合设计与环路计算工具箱，覆盖 Buck/Boost/Flyback/LLC 解析模型、1P1Z/2P2Z/3P3Z/PI/PID 补偿器、Tustin 离散化及波特图/阶跃响应绘制。
+- **[whileman133/fastZ](https://github.com/whileman133/fastZ)** ![Stars](https://img.shields.io/github/stars/whileman133/fastZ?style=flat-square&label=Stars)
+  - `Python` `阻抗分析` `补偿器绘图` | 集总参数阻抗计算与频域绘图工具，适合分析开关电源输出阻抗及运放型 PID/超前滞后补偿网络。
 
 ---
 
@@ -370,6 +410,23 @@
   - `睿登RD6006` `Modbus` `Python` | 通过 USB/串口 Modbus 控制睿登 RD6006 系列数控电源的 Python 模块（电压/电流/保护设置）。
 - **[attie/koradctl](https://github.com/attie/koradctl)** ![Stars](https://img.shields.io/github/stars/attie/koradctl?style=flat-square&label=Stars)
   - `Korad` `程控电源` `CLI/Python` | 控制与自动化 Korad KA 系列（及 Tenma 等贴牌）程控直流电源的 Python 库与命令行工具。
+
+### 示波器 / 逻辑分析仪与调试生态
+
+- **[sigrokproject/pulseview](https://github.com/sigrokproject/pulseview)** ![Stars](https://img.shields.io/github/stars/sigrokproject/pulseview?style=flat-square&label=Stars)
+  - `GUI` `逻辑分析仪` `协议解码` | sigrok 生态的跨平台 Qt 图形界面，支持海量廉价逻辑分析仪、示波器与 SPI/I2C/UART/PMBus 等协议解码。
+- **[sigrokproject/libsigrok](https://github.com/sigrokproject/libsigrok)** ![Stars](https://img.shields.io/github/stars/sigrokproject/libsigrok?style=flat-square&label=Stars)
+  - `C库` `硬件驱动` `sigrok` | sigrok 核心硬件通信与采集驱动库。
+- **[sigrokproject/libsigrokdecode](https://github.com/sigrokproject/libsigrokdecode)** ![Stars](https://img.shields.io/github/stars/sigrokproject/libsigrokdecode?style=flat-square&label=Stars)
+  - `协议解码库` `Python` `sigrok` | 提供大量总线/数字电源通信协议解码器的核心共享库。
+- **[sigrokproject/sigrok-cli](https://github.com/sigrokproject/sigrok-cli)** ![Stars](https://img.shields.io/github/stars/sigrokproject/sigrok-cli?style=flat-square&label=Stars)
+  - `CLI` `脚本采集` `sigrok` | sigrok 命令行采集工具，方便融入自动化测试与 CI 脚本。
+- **[ngscopeclient/scopehal-apps](https://github.com/ngscopeclient/scopehal-apps)** ![Stars](https://img.shields.io/github/stars/ngscopeclient/scopehal-apps?style=flat-square&label=Stars)
+  - `Vulkan GPU加速` `示波器客户端` `协议分析` | 现代高性能、GPU 加速的远程示波器与信号分析客户端（`ngscopeclient`）。
+- **[ngscopeclient/scopehal](https://github.com/ngscopeclient/scopehal)** ![Stars](https://img.shields.io/github/stars/ngscopeclient/scopehal?style=flat-square&label=Stars)
+  - `硬件抽象库` `C++` `示波器` | `ngscopeclient` 底层仪器抽象与驱动库（`libscopehal`），支持多品牌示波器与逻辑分析仪。
+- **[analogdevicesinc/scopy](https://github.com/analogdevicesinc/scopy)** ![Stars](https://img.shields.io/github/stars/analogdevicesinc/scopy?style=flat-square&label=Stars)
+  - `ADI官方` `示波器/频谱/网络分析` `ADALM2000` | ADI 跨平台软件示波器与信号分析套件，含频谱仪、网络分析仪（测环路波特图利器）与逻辑分析仪功能。
 
 ---
 

@@ -1,14 +1,43 @@
-# Awesome Power Electronics
+<p align="center">
+  <img src="assets/banner.jpg" alt="Awesome Power Electronics Banner" width="100%">
+</p>
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+<h1 align="center">Awesome Power Electronics</h1>
 
-[中文](README.md) | [English](README_EN.md)
+<p align="center">
+  <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg" alt="License: CC0-1.0"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"></a>
+  <img src="https://img.shields.io/badge/Repos-123%20Verified-00bcd4.svg" alt="Verified Repos">
+</p>
 
-A curated list of open-source repositories covering **AI × Power Electronics / AI4EDA**, **open-source EDA & PCB ecosystems**, **simulation engines & model libraries (LTspice / QSPICE / PLECS / Simulink / SPICE)**, **magnetics**, **power supply hardware & USB PD**, **official vendor SDKs**, **digital power**, **motor drives**, **renewables/BMS**, and **instrument automation & ATE (VISA / SCPI)**.
+<p align="center">
+  <a href="README.md">中文</a> | <a href="README_EN.md">English</a>
+</p>
+
+A curated list of open-source repositories covering **AI × Power Electronics / AI4EDA**, **open-source EDA & PCB ecosystems**, **simulation engines & model libraries (LTspice / QSPICE / PLECS / Simulink / SPICE)**, **control-loop calculators**, **magnetics**, **power supply hardware & USB PD**, **official vendor SDKs**, **digital power**, **motor drives**, **renewables/BMS**, and **instrument automation / oscilloscope & logic analyzer ecosystems**.
 
 > **Curation Principles**: Quality over quantity, practical reproducibility, clear tool/maturity tags, and active link maintenance. Contributions via Issues or Pull Requests are warmly welcome!
+
+## Ecosystem Overview
+
+```mermaid
+flowchart LR
+    AI["AI × Power Electronics\n(OpenPE / MCP / Code-as-Hardware / PINN)"]
+    SIM["Simulation & Loop Design\n(Pulsim / LTspice / QSPICE / PLECS / Simscape)"]
+    MAG["Magnetics & EM/EMI\n(OpenMagnetics / FEMMT / openEMS / emcvisual)"]
+    EDA["Open-Source EDA & PCB\n(KiCad / Freerouting / KiBot / KiKit / LC2KiCad)"]
+    HW["Hardware / Digital Power / Drives / BMS\n(USB PD / STM32G4 / TI C2000 / FOC / foxBMS)"]
+    ATE["Lab Automation & Debug\n(PyVISA / SCPI / OpenHTF / Sigrok / ngscopeclient)"]
+
+    AI --> SIM
+    AI --> EDA
+    AI --> ATE
+    SIM --> MAG
+    MAG --> EDA
+    EDA --> HW
+    HW --> ATE
+```
 
 ---
 
@@ -28,6 +57,7 @@ A curated list of open-source repositories covering **AI × Power Electronics / 
   - [QSPICE Power Models](#qspice-power-models)
   - [PLECS Power Models](#plecs-power-models)
   - [Simulink / Simscape Power Models](#simulink--simscape-power-models)
+  - [Loop Compensation & Power Calculators](#loop-compensation--power-calculators)
 - [Magnetics Design & Standards](#magnetics-design--standards)
 - [Open-Source Power Supply Hardware & USB PD](#open-source-power-supply-hardware--usb-pd)
 - [Official Vendor SDKs & Reference Designs](#official-vendor-sdks--reference-designs)
@@ -43,6 +73,7 @@ A curated list of open-source repositories covering **AI × Power Electronics / 
   - [VISA / SCPI Control & ATE Frameworks](#visa--scpi-control--ate-frameworks)
   - [AI × Lab Instruments (MCP)](#ai--lab-instruments-mcp)
   - [Instrument-Side SCPI Parsers & Bench PSU Tools](#instrument-side-scpi-parsers--bench-psu-tools)
+  - [Oscilloscope, Logic Analyzer & Debug Ecosystem](#oscilloscope-logic-analyzer--debug-ecosystem)
 - [Learning Resources & Meta-Lists](#learning-resources--meta-lists)
 - [Contributing](#contributing)
 
@@ -137,6 +168,8 @@ A curated list of open-source repositories covering **AI × Power Electronics / 
 
 - **[thliebig/openEMS-Project](https://github.com/thliebig/openEMS-Project)** ![Stars](https://img.shields.io/github/stars/thliebig/openEMS-Project?style=flat-square&label=Stars)
   - `FDTD` `EMI/RF` `Python/Octave` | Free and open-source FDTD electromagnetic field solver with Python and Octave/MATLAB scripting interfaces.
+- **[tombueng/emcvisual](https://github.com/tombueng/emcvisual)** ![Stars](https://img.shields.io/github/stars/tombueng/emcvisual?style=flat-square&label=Stars)
+  - `EMC/EMI` `KiCad` `CISPR 32` `Browser` | Browser-based EMC/EMI near-field simulator for KiCad PCBs featuring 3D field maps, virtual probes, spectrum plots, and CISPR 32 estimation.
 
 ---
 
@@ -208,6 +241,13 @@ A curated list of open-source repositories covering **AI × Power Electronics / 
   - `MathWorks Official` `Teaching` `BMS` | Interactive live-script curriculum covering cell modeling, battery pack design, and BMS control.
 - **[ATayebi/GridFormingConverters](https://github.com/ATayebi/GridFormingConverters)** ![Stars](https://img.shields.io/github/stars/ATayebi/GridFormingConverters?style=flat-square&label=Stars)
   - `Simulink` `Grid-Forming` `IEEE 9-Bus` | MATLAB/Simulink benchmarks for Droop, Virtual Synchronous Machine (VSM), and dVOC grid-forming converter controls.
+
+### Loop Compensation & Power Calculators
+
+- **[yangshuai2022-star/power-design-toolkit](https://github.com/yangshuai2022-star/power-design-toolkit)** ![Stars](https://img.shields.io/github/stars/yangshuai2022-star/power-design-toolkit?style=flat-square&label=Stars)
+  - `Python` `2P2Z/3P3Z` `Type-II/III` `LLC/Flyback` | Analytical power-stage and control-loop toolkit supporting 1P1Z/2P2Z/3P3Z/PI/PID compensators, Tustin discretization, and Bode/step plots.
+- **[whileman133/fastZ](https://github.com/whileman133/fastZ)** ![Stars](https://img.shields.io/github/stars/whileman133/fastZ?style=flat-square&label=Stars)
+  - `Python` `Impedance` `Compensator` | Lumped-element impedance calculator and frequency-domain plotter for SMPS output impedance and op-amp compensator networks.
 
 ---
 
@@ -369,6 +409,23 @@ A curated list of open-source repositories covering **AI × Power Electronics / 
   - `Riden RD6006` `Modbus` `Python` | Python module controlling Riden RD6006 programmable power supplies over USB/serial Modbus.
 - **[attie/koradctl](https://github.com/attie/koradctl)** ![Stars](https://img.shields.io/github/stars/attie/koradctl?style=flat-square&label=Stars)
   - `Korad` `CLI/Python` | Python library and CLI tool for automating Korad KA-series (and rebadged Tenma) programmable DC power supplies.
+
+### Oscilloscope, Logic Analyzer & Debug Ecosystem
+
+- **[sigrokproject/pulseview](https://github.com/sigrokproject/pulseview)** ![Stars](https://img.shields.io/github/stars/sigrokproject/pulseview?style=flat-square&label=Stars)
+  - `GUI` `Logic Analyzer` `Decoders` | Cross-platform Qt GUI for sigrok supporting logic analyzers, oscilloscopes, and SPI/I2C/UART/PMBus protocol decoding.
+- **[sigrokproject/libsigrok](https://github.com/sigrokproject/libsigrok)** ![Stars](https://img.shields.io/github/stars/sigrokproject/libsigrok?style=flat-square&label=Stars)
+  - `C Library` `Drivers` `sigrok` | Core hardware communication and acquisition driver library of the sigrok suite.
+- **[sigrokproject/libsigrokdecode](https://github.com/sigrokproject/libsigrokdecode)** ![Stars](https://img.shields.io/github/stars/sigrokproject/libsigrokdecode?style=flat-square&label=Stars)
+  - `Protocol Decoders` `Python` `sigrok` | Shared library housing protocol decoders for buses and power-management interfaces.
+- **[sigrokproject/sigrok-cli](https://github.com/sigrokproject/sigrok-cli)** ![Stars](https://img.shields.io/github/stars/sigrokproject/sigrok-cli?style=flat-square&label=Stars)
+  - `CLI` `Scripting` `sigrok` | Command-line acquisition frontend for scripting and automated test pipelines.
+- **[ngscopeclient/scopehal-apps](https://github.com/ngscopeclient/scopehal-apps)** ![Stars](https://img.shields.io/github/stars/ngscopeclient/scopehal-apps?style=flat-square&label=Stars)
+  - `Vulkan GPU` `Remote Scope` `Analysis` | High-performance GPU-accelerated remote oscilloscope and protocol analysis client (`ngscopeclient`).
+- **[ngscopeclient/scopehal](https://github.com/ngscopeclient/scopehal)** ![Stars](https://img.shields.io/github/stars/ngscopeclient/scopehal?style=flat-square&label=Stars)
+  - `C++` `HAL` `libscopehal` | Instrument abstraction and driver library powering `ngscopeclient` across oscilloscopes and logic analyzers.
+- **[analogdevicesinc/scopy](https://github.com/analogdevicesinc/scopy)** ![Stars](https://img.shields.io/github/stars/analogdevicesinc/scopy?style=flat-square&label=Stars)
+  - `ADI Official` `Scope/Network Analyzer` `ADALM2000` | Cross-platform software oscilloscope, spectrum analyzer, network analyzer (great for Bode plots), and logic/pattern generator.
 
 ---
 
