@@ -8,7 +8,7 @@
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg" alt="License: CC0-1.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"></a>
-  <img src="https://img.shields.io/badge/Repos-129%20Verified-00bcd4.svg" alt="Verified Repos">
+  <img src="https://img.shields.io/badge/Repos-144%20Verified-00bcd4.svg" alt="Verified Repos">
 </p>
 
 <p align="center">
@@ -27,6 +27,7 @@ flowchart LR
     SIM["Simulation & Loop Design\n(Pulsim / LTspice / QSPICE / PLECS / Simscape)"]
     MAG["Magnetics & EM/EMI\n(OpenMagnetics / FEMMT / openEMS / emcvisual)"]
     EDA["Open-Source EDA & PCB\n(KiCad / Freerouting / KiBot / KiKit / LC2KiCad)"]
+    CTRL["Control Theory & MPC\n(python-control / CasADi / OSQP / acados)"]
     HW["Hardware / Digital Power / Drives / BMS\n(USB PD / STM32G4 / TI C2000 / FOC / foxBMS)"]
     ATE["Lab Automation & Debug\n(PyVISA / SCPI / OpenHTF / Sigrok / ngscopeclient)"]
 
@@ -34,7 +35,9 @@ flowchart LR
     AI --> EDA
     AI --> ATE
     SIM --> MAG
+    SIM --> CTRL
     MAG --> EDA
+    CTRL --> HW
     EDA --> HW
     HW --> ATE
 ```
@@ -51,7 +54,8 @@ flowchart LR
 - [Open-Source EDA & PCB Ecosystem](#open-source-eda--pcb-ecosystem)
   - [Core EDA Suites](#core-eda-suites)
   - [KiCad Automation, Routing, Manufacturing & Viewers](#kicad-automation-routing-manufacturing--viewers)
-  - [Electromagnetic Simulation (EM / EMI)](#electromagnetic-simulation-em--emi)
+  - [Hardware Design Checklists & Guidelines](#hardware-design-checklists--guidelines)
+  - [Electromagnetics, Parasitics & Multiphysics (EM / EMI / Thermal)](#electromagnetics-parasitics--multiphysics-em--emi--thermal)
 - [Simulation Engines & Model Libraries](#simulation-engines--model-libraries)
   - [General Open-Source Simulators & Python APIs](#general-open-source-simulators--python-apis)
   - [LTspice Power Models](#ltspice-power-models)
@@ -59,7 +63,7 @@ flowchart LR
   - [PLECS Power Models](#plecs-power-models)
   - [Simulink / Simscape Power Models](#simulink--simscape-power-models)
   - [Loop Compensation & Power Calculators](#loop-compensation--power-calculators)
-- [Magnetics Design & Standards](#magnetics-design--standards)
+- [Magnetics Optimization, Loss Calculation & Standards](#magnetics-optimization-loss-calculation--standards)
 - [Open-Source Power Supply Hardware & USB PD](#open-source-power-supply-hardware--usb-pd)
 - [Official Vendor SDKs & Reference Designs](#official-vendor-sdks--reference-designs)
   - [Texas Instruments (TI)](#texas-instruments-ti)
@@ -68,6 +72,7 @@ flowchart LR
   - [Analog Devices (ADI)](#analog-devices-adi)
   - [Microchip](#microchip)
 - [Digital Power & Grid-Forming Control](#digital-power--grid-forming-control)
+- [Control Theory & Modern Control Algorithms](#control-theory--modern-control-algorithms)
 - [Motor Drives & E-Mobility](#motor-drives--e-mobility)
 - [Renewables, Energy Storage & BMS](#renewables-energy-storage--bms)
 - [Instrument Automation & ATE Testing (VISA / SCPI)](#instrument-automation--ate-testing-visa--scpi)
@@ -181,13 +186,28 @@ flowchart LR
   - `EasyEDA/LCSC` `KiCad/Altium` `Qt6/C++17` | Converts LCSC and EasyEDA component libraries/footprints into KiCad, Altium, and Xpedition formats.
 - **[RigoLigoRLC/LC2KiCad](https://github.com/RigoLigoRLC/LC2KiCad)** ![Stars](https://img.shields.io/github/stars/RigoLigoRLC/LC2KiCad?style=flat-square&label=Stars)
   - `LCEDA/EasyEDA` `KiCad` | C++ utility to migrate EasyEDA/LCEDA project and schematic files into KiCad format.
+- **[upb-lea/KiClearance](https://github.com/upb-lea/KiClearance)** ![Stars](https://img.shields.io/github/stars/upb-lea/KiClearance?style=flat-square&label=Stars)
+  - `HV Safety` `Clearance` `KiCad` | Paderborn University (LEA) tool generating KiCad clearance/spacing rules from human-readable tables.
+- **[ymic9963/twc](https://github.com/ymic9963/twc)** ![Stars](https://img.shields.io/github/stars/ymic9963/twc?style=flat-square&label=Stars)
+  - `IPC-2152` `IPC-2221` `Trace Width` | Offline CLI PCB trace-width and ampacity calculator supporting both IPC-2221 and IPC-2152.
 
-### Electromagnetic Simulation (EM / EMI)
+### Hardware Design Checklists & Guidelines
+
+- **[azonenberg/pcb-checklist](https://github.com/azonenberg/pcb-checklist)** ![Stars](https://img.shields.io/github/stars/azonenberg/pcb-checklist?style=flat-square&label=Stars)
+  - `Sign-Off Checklist` `Schematic/PCB` | Practical PCB review checklist distilled from real-world hardware design lessons.
+- **[grosdode/PCB-design](https://github.com/grosdode/PCB-design)** ![Stars](https://img.shields.io/github/stars/grosdode/PCB-design?style=flat-square&label=Stars)
+  - `DFM` `Pre-Fab` `Assembly` | Thorough schematic, PCB layout, and SMT assembly pre-manufacturing checklist.
+
+### Electromagnetics, Parasitics & Multiphysics (EM / EMI / Thermal)
 
 - **[thliebig/openEMS-Project](https://github.com/thliebig/openEMS-Project)** ![Stars](https://img.shields.io/github/stars/thliebig/openEMS-Project?style=flat-square&label=Stars)
   - `FDTD` `EMI/RF` `Python/Octave` | Free and open-source FDTD electromagnetic field solver with Python and Octave/MATLAB scripting interfaces.
 - **[tombueng/emcvisual](https://github.com/tombueng/emcvisual)** ![Stars](https://img.shields.io/github/stars/tombueng/emcvisual?style=flat-square&label=Stars)
   - `EMC/EMI` `KiCad` `CISPR 32` `Browser` | Browser-based EMC/EMI near-field simulator for KiCad PCBs featuring 3D field maps, virtual probes, spectrum plots, and CISPR 32 estimation.
+- **[ediloren/FastHenry2](https://github.com/ediloren/FastHenry2)** ![Stars](https://img.shields.io/github/stars/ediloren/FastHenry2?style=flat-square&label=Stars)
+  - `3D Inductance` `Resistance` `MIT` | Classic MIT quasi-static 3D inductance and resistance extractor ideal for busbars, loops, and magnetics parasitics.
+- **[ElmerCSC/elmerfem](https://github.com/ElmerCSC/elmerfem)** ![Stars](https://img.shields.io/github/stars/ElmerCSC/elmerfem?style=flat-square&label=Stars)
+  - `Multiphysics FEM` `Electro-Thermal-Mag` | Open-source multiphysics FEM suite widely used for coupled electro-thermal and magnetodynamic simulations.
 
 ---
 
@@ -269,7 +289,7 @@ flowchart LR
 
 ---
 
-## Magnetics Design & Standards
+## Magnetics Optimization, Loss Calculation & Standards
 
 - **[OpenMagnetics/MKF](https://github.com/OpenMagnetics/MKF)** ![Stars](https://img.shields.io/github/stars/OpenMagnetics/MKF?style=flat-square&label=Stars)
   - `C++ Engine` `Loss/Thermal` `Magnetics` | Core C++ simulation engine of OpenMagnetics for designing and analyzing transformers, inductors, and chokes.
@@ -277,6 +297,8 @@ flowchart LR
   - `Python` `Wizards` `SPICE Export` | Python bindings for OpenMagnetics covering Flyback, LLC, Buck, Boost, and DAB design wizards plus loss/thermal calculators.
 - **[upb-lea/FEM_Magnetics_Toolbox](https://github.com/upb-lea/FEM_Magnetics_Toolbox)** ![Stars](https://img.shields.io/github/stars/upb-lea/FEM_Magnetics_Toolbox?style=flat-square&label=Stars)
   - `FEMMT` `Python` `FEM` | Open-source Python toolbox from Paderborn University (LEA) automating finite-element simulations for power electronic magnetics.
+- **[woutershans/FBW-open](https://github.com/woutershans/FBW-open)** ![Stars](https://img.shields.io/github/stars/woutershans/FBW-open?style=flat-square&label=Stars)
+  - `Python` `Steinmetz/iGSE` `Dowell` `Pareto` | Matrix-transformer toolbox implementing core loss (Steinmetz/iGSE), winding loss (Dowell), thermal networks, and Pareto optimization.
 - **[Power-Supply-Manufacturers-Association/MAS](https://github.com/Power-Supply-Manufacturers-Association/MAS)** ![Stars](https://img.shields.io/github/stars/Power-Supply-Manufacturers-Association/MAS?style=flat-square&label=Stars)
   - `Schema` `PSMA` `Vendor-Neutral` | Open vendor-neutral data model standard for magnetic component analysis and simulation.
 
@@ -357,6 +379,21 @@ flowchart LR
 
 ---
 
+## Control Theory & Modern Control Algorithms
+
+- **[python-control/python-control](https://github.com/python-control/python-control)** ![Stars](https://img.shields.io/github/stars/python-control/python-control?style=flat-square&label=Stars)
+  - `Python` `Classical/Modern` `Bode/Nyquist/LQR` | Standard Python control systems library for frequency/state-space analysis, root locus, LQR, and observers.
+- **[casadi/casadi](https://github.com/casadi/casadi)** ![Stars](https://img.shields.io/github/stars/casadi/casadi?style=flat-square&label=Stars)
+  - `Autodiff` `Optimal Control` `Python/C++/MATLAB` | Symbolic framework for algorithmic differentiation and nonlinear optimal control interfacing with IPOPT/SUNDIALS.
+- **[osqp/osqp](https://github.com/osqp/osqp)** ![Stars](https://img.shields.io/github/stars/osqp/osqp?style=flat-square&label=Stars)
+  - `QP Solver` `Embedded C` `MPC` | Fast, embeddable convex quadratic program solver ideal for linear MPC in power converters and drives.
+- **[acados/acados](https://github.com/acados/acados)** ![Stars](https://img.shields.io/github/stars/acados/acados?style=flat-square&label=Stars)
+  - `NMPC` `Real-Time` `C/Python/MATLAB` | High-speed embedded solvers for nonlinear optimal control and NMPC powered by BLASFEO.
+- **[do-mpc/do-mpc](https://github.com/do-mpc/do-mpc)** ![Stars](https://img.shields.io/github/stars/do-mpc/do-mpc?style=flat-square&label=Stars)
+  - `Python` `Robust MPC` `MHE` | Open-source toolbox built on CasADi for robust MPC and Moving Horizon Estimation prototyping.
+
+---
+
 ## Motor Drives & E-Mobility
 
 - **[simplefoc/Arduino-FOC](https://github.com/simplefoc/Arduino-FOC)** ![Stars](https://img.shields.io/github/stars/simplefoc/Arduino-FOC?style=flat-square&label=Stars)
@@ -367,6 +404,8 @@ flowchart LR
   - `Servo` `STM32` `Precision` | High-precision open-source brushless servo drive firmware for robotics and CNC applications.
 - **[jsphuebner/stm32-sine](https://github.com/jsphuebner/stm32-sine)** ![Stars](https://img.shields.io/github/stars/jsphuebner/stm32-sine?style=flat-square&label=Stars)
   - `EV Inverters` `OpenInverter` `STM32` | Core firmware of the OpenInverter project for controlling 3-phase electric motors and repurposed automotive EV inverters.
+- **[Eomys/pyleecan](https://github.com/Eomys/pyleecan)** ![Stars](https://img.shields.io/github/stars/Eomys/pyleecan?style=flat-square&label=Stars)
+  - `Python` `Multiphysics` `Machine Design` | Open-source electrical machine design framework coupling Python with FEMM/Elmer/Gmsh for loss and multiphysics analysis.
 
 ---
 
@@ -455,6 +494,10 @@ flowchart LR
   - `Meta-List` `Academia/Tools` | Widely recognized open-source power electronics tool list maintained by Paderborn University (LEA).
 - **[GaetanoLongo/PowerElectronics](https://github.com/GaetanoLongo/PowerElectronics)** ![Stars](https://img.shields.io/github/stars/GaetanoLongo/PowerElectronics?style=flat-square&label=Stars)
   - `Meta-List` `SMPS/SPICE/Magnetics` | Curated free power electronics resources covering SMPS, magnetics, EMC/EMI, Python scripts, and SPICE.
+- **[mindar/awesome-pcb](https://github.com/mindar/awesome-pcb)** ![Stars](https://img.shields.io/github/stars/mindar/awesome-pcb?style=flat-square&label=Stars)
+  - `Meta-List` `PCB/Components` | Curated PCB design resources including jellybean component references and power layout topologies.
+- **[piyushbag/awesome-pcb-workflow](https://github.com/piyushbag/awesome-pcb-workflow)** ![Stars](https://img.shields.io/github/stars/piyushbag/awesome-pcb-workflow?style=flat-square&label=Stars)
+  - `Meta-List` `EDA/DFM/CI` | Curated open-source tools spanning the end-to-end PCB workflow from AI-EDA and SPICE to DFM/CI.
 
 ---
 

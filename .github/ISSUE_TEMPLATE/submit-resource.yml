@@ -31,6 +31,7 @@ body:
         - 开源电源硬件与 USB PD
         - 原厂官方 SDK 与参考设计 (TI / ST / Infineon / ADI / Microchip)
         - 数字电源与构网/并网控制
+        - 自动控制理论与现代控制算法
         - 电机驱动与电驱生态
         - 新能源、储能与 BMS
         - 仪器自动化控制与 ATE 测试 (VISA / SCPI)

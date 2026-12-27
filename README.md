@@ -8,7 +8,7 @@
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg" alt="License: CC0-1.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"></a>
-  <img src="https://img.shields.io/badge/Repos-129%20Verified-00bcd4.svg" alt="Verified Repos">
+  <img src="https://img.shields.io/badge/Repos-144%20Verified-00bcd4.svg" alt="Verified Repos">
 </p>
 
 <p align="center">
@@ -27,6 +27,7 @@ flowchart LR
     SIM["仿真与环路计算\n(Pulsim / LTspice / QSPICE / PLECS / Simscape)"]
     MAG["磁性元件与 EM/EMI\n(OpenMagnetics / FEMMT / openEMS / emcvisual)"]
     EDA["开源 EDA 与 PCB\n(KiCad / Freerouting / KiBot / KiKit / LC2KiCad)"]
+    CTRL["控制理论与算法\n(python-control / CasADi / OSQP / acados)"]
     HW["电源硬件 / 数字电源 / 电驱 / BMS\n(USB PD / STM32G4 / TI C2000 / FOC / foxBMS)"]
     ATE["仪器自动化与调试测试\n(PyVISA / SCPI / OpenHTF / Sigrok / ngscopeclient)"]
 
@@ -34,7 +35,9 @@ flowchart LR
     AI --> EDA
     AI --> ATE
     SIM --> MAG
+    SIM --> CTRL
     MAG --> EDA
+    CTRL --> HW
     EDA --> HW
     HW --> ATE
 ```
@@ -51,7 +54,8 @@ flowchart LR
 - [开源 EDA 与 PCB 工程生态](#开源-eda-与-pcb-工程生态)
   - [核心 EDA 套件](#核心-eda-套件)
   - [KiCad 自动化、布线、打板与可视化](#kicad-自动化布线打板与可视化)
-  - [电磁场仿真（EM / EMI）](#电磁场仿真em--emi)
+  - [硬件设计清单与工程规范](#硬件设计清单与工程规范)
+  - [电磁场、寄生参数与多物理场仿真（EM / EMI / 热）](#电磁场寄生参数与多物理场仿真em--emi--热)
 - [电源仿真引擎与模型库](#电源仿真引擎与模型库)
   - [通用开源仿真器与 Python 接口](#通用开源仿真器与-python-接口)
   - [LTspice 电源模型库](#ltspice-电源模型库)
@@ -59,7 +63,7 @@ flowchart LR
   - [PLECS 电源模型库](#plecs-电源模型库)
   - [Simulink / Simscape 电源模型库](#simulink--simscape-电源模型库)
   - [环路补偿与电源计算器](#环路补偿与电源计算器)
-- [磁性元件设计与标准](#磁性元件设计与标准)
+- [磁性元件优化、损耗计算与标准](#磁性元件优化损耗计算与标准)
 - [开源电源硬件与 USB PD](#开源电源硬件与-usb-pd)
 - [原厂官方 SDK 与参考设计](#原厂官方-sdk-与参考设计)
   - [Texas Instruments (TI)](#texas-instruments-ti)
@@ -68,6 +72,7 @@ flowchart LR
   - [Analog Devices (ADI)](#analog-devices-adi)
   - [Microchip](#microchip)
 - [数字电源与构网/并网控制](#数字电源与构网并网控制)
+- [自动控制理论与现代控制算法](#自动控制理论与现代控制算法)
 - [电机驱动与电驱生态](#电机驱动与电驱生态)
 - [新能源、储能与 BMS](#新能源储能与-bms)
 - [仪器自动化控制与 ATE 测试（VISA / SCPI）](#仪器自动化控制与-ate-测试visa--scpi)
@@ -182,13 +187,28 @@ flowchart LR
   - `立创EDA/EasyEDA` `LCSC` `KiCad/Altium` | 基于 Qt 6/C++17 的工具，可将立创商城/EasyEDA 元件库与封装转换为 KiCad、Altium、Xpedition 格式。
 - **[RigoLigoRLC/LC2KiCad](https://github.com/RigoLigoRLC/LC2KiCad)** ![Stars](https://img.shields.io/github/stars/RigoLigoRLC/LC2KiCad?style=flat-square&label=Stars)
   - `立创EDA/LCEDA` `KiCad` `格式迁移` | 用于将立创 EDA / EasyEDA 工程与原理图文件迁移转换为 KiCad 格式的 C++ 工具。
+- **[upb-lea/KiClearance](https://github.com/upb-lea/KiClearance)** ![Stars](https://img.shields.io/github/stars/upb-lea/KiClearance?style=flat-square&label=Stars)
+  - `高压安规` `电气间隙` `KiCad` | 帕德博恩大学（LEA）开源工具，通过可读表格一键为 KiCad 生成网络间高压电气间隙/爬电规则。
+- **[ymic9963/twc](https://github.com/ymic9963/twc)** ![Stars](https://img.shields.io/github/stars/ymic9963/twc?style=flat-square&label=Stars)
+  - `IPC-2152` `IPC-2221` `载流线宽` | 离线命令行 PCB 走线载流宽度计算器，同时支持经典 IPC-2221 与更贴合热特性的 IPC-2152 标准。
 
-### 电磁场仿真（EM / EMI）
+### 硬件设计清单与工程规范
+
+- **[azonenberg/pcb-checklist](https://github.com/azonenberg/pcb-checklist)** ![Stars](https://img.shields.io/github/stars/azonenberg/pcb-checklist?style=flat-square&label=Stars)
+  - `签核清单` `实战避坑` `原理图/PCB` | 由实战硬件踩坑经验沉淀而成的经典 PCB 投板前评审清单，适合高密度与复杂板卡自查。
+- **[grosdode/PCB-design](https://github.com/grosdode/PCB-design)** ![Stars](https://img.shields.io/github/stars/grosdode/PCB-design?style=flat-square&label=Stars)
+  - `DFM` `投板前检查` `SMT装配` | 覆盖原理图（测试点、去耦、悬空引脚）、PCB 布局与 SMT 装配的完整检查清单。
+
+### 电磁场、寄生参数与多物理场仿真（EM / EMI / 热）
 
 - **[thliebig/openEMS-Project](https://github.com/thliebig/openEMS-Project)** ![Stars](https://img.shields.io/github/stars/thliebig/openEMS-Project?style=flat-square&label=Stars)
   - `FDTD` `EMI/RF` `Python/Octave` | 开源时域有限差分（FDTD）电磁场求解器，支持 Python/Octave/MATLAB 脚本化建模，可用于 PCB 寄生参数与 EMI/RF 分析。
 - **[tombueng/emcvisual](https://github.com/tombueng/emcvisual)** ![Stars](https://img.shields.io/github/stars/tombueng/emcvisual?style=flat-square&label=Stars)
   - `EMC/EMI` `KiCad` `CISPR 32` `浏览器端` | 面向 KiCad PCB 的浏览器端 EMC/EMI 近场仿真可视化工具，支持 3D 场图、虚拟近场探头、频谱输出与 CISPR 32 估算。
+- **[ediloren/FastHenry2](https://github.com/ediloren/FastHenry2)** ![Stars](https://img.shields.io/github/stars/ediloren/FastHenry2?style=flat-square&label=Stars)
+  - `3D寄生电感` `电阻提取` `MIT经典` | 源自 MIT 的准静态 3D 导体电感与电阻提取金标准，适合分析母排、功率回路与高频变压器寄生参数。
+- **[ElmerCSC/elmerfem](https://github.com/ElmerCSC/elmerfem)** ![Stars](https://img.shields.io/github/stars/ElmerCSC/elmerfem?style=flat-square&label=Stars)
+  - `多物理场FEM` `电热磁耦合` `开源求解器` | 开源多物理场有限元套件，常用于大功率器件、磁件与散热结构的电-热-磁耦合分析。
 
 ---
 
@@ -270,7 +290,7 @@ flowchart LR
 
 ---
 
-## 磁性元件设计与标准
+## 磁性元件优化、损耗计算与标准
 
 - **[OpenMagnetics/MKF](https://github.com/OpenMagnetics/MKF)** ![Stars](https://img.shields.io/github/stars/OpenMagnetics/MKF?style=flat-square&label=Stars)
   - `C++核心` `损耗/热分析` `开源磁学` | OpenMagnetics（Magnetics Knowledge Foundation）核心仿真引擎，涵盖变压器、电感、扼流圈的物理模型、损耗计算与热分析。
@@ -278,6 +298,8 @@ flowchart LR
   - `Python` `拓扑向导` `SPICE导出` | OpenMagnetics Python 绑定，支持 Flyback、LLC、Buck、Boost、DAB 等常见拓扑磁元件辅助设计与 SPICE 导出。
 - **[upb-lea/FEM_Magnetics_Toolbox](https://github.com/upb-lea/FEM_Magnetics_Toolbox)** ![Stars](https://img.shields.io/github/stars/upb-lea/FEM_Magnetics_Toolbox?style=flat-square&label=Stars)
   - `FEMMT` `Python` `有限元磁学` | 帕德博恩大学（LEA）开源的磁元件有限元自动化仿真工具箱，面向电力电子电感与变压器优化设计。
+- **[woutershans/FBW-open](https://github.com/woutershans/FBW-open)** ![Stars](https://img.shields.io/github/stars/woutershans/FBW-open?style=flat-square&label=Stars)
+  - `Python` `Steinmetz/iGSE` `Dowell` `Pareto优化` | 矩阵变压器开源工具箱，集成铁损（Steinmetz/iGSE）、绕组损耗（Dowell 方程与趋肤深度）、热网络及多目标帕累托优化。
 - **[Power-Supply-Manufacturers-Association/MAS](https://github.com/Power-Supply-Manufacturers-Association/MAS)** ![Stars](https://img.shields.io/github/stars/Power-Supply-Manufacturers-Association/MAS?style=flat-square&label=Stars)
   - `数据标准` `PSMA` `厂商中立` | 面向磁元件设计与仿真的数据模型标准（Magnetics Analysis Schema），与 OpenMagnetics 生态深度协同。
 
@@ -358,6 +380,21 @@ flowchart LR
 
 ---
 
+## 自动控制理论与现代控制算法
+
+- **[python-control/python-control](https://github.com/python-control/python-control)** ![Stars](https://img.shields.io/github/stars/python-control/python-control?style=flat-square&label=Stars)
+  - `Python` `经典/现代控制` `Bode/Nyquist/LQR` | 最主流的 Python 控制系统分析与设计库，涵盖频域/状态空间建模、根轨迹、Bode/Nyquist、LQR 与状态观测器。
+- **[casadi/casadi](https://github.com/casadi/casadi)** ![Stars](https://img.shields.io/github/stars/casadi/casadi?style=flat-square&label=Stars)
+  - `符号自动微分` `最优控制` `Python/C++/MATLAB` | 数值优化与最优控制核心框架，支持前后向自动微分、代码生成及对接 IPOPT/SUNDIALS 等求解器。
+- **[osqp/osqp](https://github.com/osqp/osqp)** ![Stars](https://img.shields.io/github/stars/osqp/osqp?style=flat-square&label=Stars)
+  - `QP求解器` `嵌入式C` `MPC核心` | 高效、鲁棒、可嵌入单片机的凸二次规划（QP）求解器，常用于电力电子与电机控制中的线性 MPC。
+- **[acados/acados](https://github.com/acados/acados)** ![Stars](https://img.shields.io/github/stars/acados/acados?style=flat-square&label=Stars)
+  - `NMPC` `实时嵌入式` `C/Python/MATLAB` | 面向实时嵌入式场景的快速非线性最优控制与 NMPC 求解器，底层集成高性能线性代数库 BLASFEO。
+- **[do-mpc/do-mpc](https://github.com/do-mpc/do-mpc)** ![Stars](https://img.shields.io/github/stars/do-mpc/do-mpc?style=flat-square&label=Stars)
+  - `Python` `鲁棒MPC` `MHE` | 基于 CasADi 的模型预测控制（MPC）与滚动时域估计（MHE）工具箱，适合快速搭建闭环预测控制原型。
+
+---
+
 ## 电机驱动与电驱生态
 
 - **[simplefoc/Arduino-FOC](https://github.com/simplefoc/Arduino-FOC)** ![Stars](https://img.shields.io/github/stars/simplefoc/Arduino-FOC?style=flat-square&label=Stars)
@@ -368,6 +405,8 @@ flowchart LR
   - `伺服驱动` `STM32` `高精度` | 开源高性能无刷伺服电机控制器，覆盖位置/速度/力矩闭环控制，常用于机器人与 CNC。
 - **[jsphuebner/stm32-sine](https://github.com/jsphuebner/stm32-sine)** ![Stars](https://img.shields.io/github/stars/jsphuebner/stm32-sine?style=flat-square&label=Stars)
   - `车规逆变器` `OpenInverter` `STM32` `EV改装` | OpenInverter 项目核心主控固件，面向三相电机驱动及新能源车逆变器（如 Prius / Leaf / BMW）改装控制。
+- **[Eomys/pyleecan](https://github.com/Eomys/pyleecan)** ![Stars](https://img.shields.io/github/stars/Eomys/pyleecan?style=flat-square&label=Stars)
+  - `Python` `电机多物理场` `损耗优化` | 开源电机设计与分析框架，可联动 FEMM / Elmer / Gmsh 实现电磁-热-振多物理场建模与优化。
 
 ---
 
@@ -456,6 +495,10 @@ flowchart LR
   - `英文元合集` `学术/仿真` | 帕德博恩大学 LEA 组维护的电力电子开源工具总汇。
 - **[GaetanoLongo/PowerElectronics](https://github.com/GaetanoLongo/PowerElectronics)** ![Stars](https://img.shields.io/github/stars/GaetanoLongo/PowerElectronics?style=flat-square&label=Stars)
   - `英文元合集` `SMPS/SPICE/磁学` | 偏综合学习资料、Python 辅助脚本、EMC/EMI 与 SPICE 模型索引的电力电子合集。
+- **[mindar/awesome-pcb](https://github.com/mindar/awesome-pcb)** ![Stars](https://img.shields.io/github/stars/mindar/awesome-pcb?style=flat-square&label=Stars)
+  - `元合集` `PCB/常用器件` | PCB 设计精选资源合集，含常见基础元器件与电源设计参考。
+- **[piyushbag/awesome-pcb-workflow](https://github.com/piyushbag/awesome-pcb-workflow)** ![Stars](https://img.shields.io/github/stars/piyushbag/awesome-pcb-workflow?style=flat-square&label=Stars)
+  - `元合集` `EDA/DFM/CI` | 覆盖 AI 辅助 EDA、SPICE 仿真到 DFM/制造 CI/CD 的 PCB 全链路工具合集。
 
 ---
 
