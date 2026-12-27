@@ -8,7 +8,7 @@
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg" alt="License: CC0-1.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"></a>
-  <img src="https://img.shields.io/badge/Repos-161%20Verified-00bcd4.svg" alt="Verified Repos">
+  <img src="https://img.shields.io/badge/Repos-162%20Verified-00bcd4.svg" alt="Verified Repos">
 </p>
 
 <p align="center">
@@ -150,8 +150,10 @@ flowchart LR
   - `权威合集` `IEEE PELS` `ML/RL` | IEEE 电力电子学会维护的开源 AI 工具导航，汇集数据集（MagNet 等）、PE-GPT、深度强化学习 MPC 与参数辨识工具。
 - **[tusharpathaknyu/PowerElecLLM](https://github.com/tusharpathaknyu/PowerElecLLM)** ![Stars](https://img.shields.io/github/stars/tusharpathaknyu/PowerElecLLM?style=flat-square&label=Stars)
   - `LLM基准` `SPICE验证` `LangGraph` | 面向电力电子电路设计的 LLM 评测框架，以 SPICE 仿真作为端到端真值，包含微调流水线与设计修复 Agent 工作流。
+- **[XinzeLee/PE-GPT](https://github.com/XinzeLee/PE-GPT)** ![Stars](https://img.shields.io/github/stars/XinzeLee/PE-GPT?style=flat-square&label=Stars)
+  - `IEEE TIE` `LLM` `电力电子设计` | IEEE TIE 论文《PE-GPT: a New Paradigm for Power Electronics Design》官方开源仓库，探索大模型驱动的电力电子设计新范式。
 - **[XinzeLee/PANN](https://github.com/XinzeLee/PANN)** ![Stars](https://img.shields.io/github/stars/XinzeLee/PANN?style=flat-square&label=Stars)
-  - `PANN` `PE-GPT` `建模教程` | 物理信息人工神经网络（PANN）与 PE-GPT 相关代码和教程，面向可解释、轻量化及跨域迁移的电力电子建模与设计。
+  - `PANN` `建模教程` `迁移学习` | 物理信息人工神经网络（PANN）相关代码和教程，面向可解释、轻量化及跨域迁移的电力电子建模与设计。
 - **[ms140429/PIML_Converter](https://github.com/ms140429/PIML_Converter)** ![Stars](https://img.shields.io/github/stars/ms140429/PIML_Converter?style=flat-square&label=Stars)
   - `PIML` `参数辨识` `DC-DC` | IEEE TPEL 论文《Parameter Estimation of Power Electronic Converters with Physics-informed Machine Learning》官方代码与数据。
 - **[PrincetonUniversity/magnet](https://github.com/PrincetonUniversity/magnet)** ![Stars](https://img.shields.io/github/stars/PrincetonUniversity/magnet?style=flat-square&label=Stars)

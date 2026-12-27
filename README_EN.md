@@ -8,7 +8,7 @@
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg" alt="License: CC0-1.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"></a>
-  <img src="https://img.shields.io/badge/Repos-161%20Verified-00bcd4.svg" alt="Verified Repos">
+  <img src="https://img.shields.io/badge/Repos-162%20Verified-00bcd4.svg" alt="Verified Repos">
 </p>
 
 <p align="center">
@@ -149,8 +149,10 @@ flowchart LR
   - `Curated List` `IEEE PELS` `ML/RL` | Official IEEE PELS hub indexing open-source AI/ML tools, datasets (e.g., MagNet), PE-GPT, and RL-based MPC for power electronics.
 - **[tusharpathaknyu/PowerElecLLM](https://github.com/tusharpathaknyu/PowerElecLLM)** ![Stars](https://img.shields.io/github/stars/tusharpathaknyu/PowerElecLLM?style=flat-square&label=Stars)
   - `LLM Benchmark` `SPICE` `LangGraph` | Benchmark and evaluation framework for LLM-driven power electronics design verified end-to-end against SPICE simulations, with fine-tuning and design-repair agent pipelines.
+- **[XinzeLee/PE-GPT](https://github.com/XinzeLee/PE-GPT)** ![Stars](https://img.shields.io/github/stars/XinzeLee/PE-GPT?style=flat-square&label=Stars)
+  - `IEEE TIE` `LLM` `Power Electronics` | Official repository for the IEEE TIE paper *"PE-GPT: a New Paradigm for Power Electronics Design"* exploring LLM-driven converter design.
 - **[XinzeLee/PANN](https://github.com/XinzeLee/PANN)** ![Stars](https://img.shields.io/github/stars/XinzeLee/PANN?style=flat-square&label=Stars)
-  - `PANN` `PE-GPT` `Tutorials` | Physics-Informed Artificial Neural Networks and PE-GPT tutorials for lightweight, explainable power electronics modeling and transfer learning.
+  - `PANN` `Tutorials` `Transfer Learning` | Physics-Informed Artificial Neural Networks tutorials and code for lightweight, explainable power electronics modeling and transfer learning.
 - **[ms140429/PIML_Converter](https://github.com/ms140429/PIML_Converter)** ![Stars](https://img.shields.io/github/stars/ms140429/PIML_Converter?style=flat-square&label=Stars)
   - `PIML` `Estimation` `DC-DC` | Official code and data for the IEEE TPEL paper *"Parameter Estimation of Power Electronic Converters with Physics-informed Machine Learning"*.
 - **[PrincetonUniversity/magnet](https://github.com/PrincetonUniversity/magnet)** ![Stars](https://img.shields.io/github/stars/PrincetonUniversity/magnet?style=flat-square&label=Stars)
