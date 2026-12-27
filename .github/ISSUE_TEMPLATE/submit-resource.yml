@@ -25,9 +25,10 @@ body:
         - AI × 电力电子 / AI4EDA / MCP / Agent
         - 代码即硬件 (Code-as-Hardware)
         - PINN / PANN / LLM 基准 / 数据集
-        - 仿真、建模与自动计算工具
+        - 开源 EDA 与 PCB 工程生态
+        - 仿真引擎与模型库 (SPICE / LTspice / QSPICE / PLECS / Simulink)
         - 磁性元件设计与标准
-        - 开源电源硬件
+        - 开源电源硬件与 USB PD
         - 数字电源与构网/并网控制
         - 电机驱动与电驱生态
         - 新能源、储能与 BMS

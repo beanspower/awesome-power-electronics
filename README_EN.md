@@ -6,7 +6,7 @@
 
 [中文](README.md) | [English](README_EN.md)
 
-A curated list of open-source repositories, simulation engines, magnetics platforms, digital power & motor control ecosystems, energy storage/BMS projects, and **AI-integrated tools** for power electronics.
+A curated list of open-source repositories covering **AI × Power Electronics / AI4EDA**, **open-source EDA & PCB ecosystems**, **simulation engines & model libraries (LTspice / QSPICE / PLECS / Simulink / SPICE)**, **magnetics**, **power supply hardware & USB PD**, **digital power**, **motor drives**, and **renewables/BMS**.
 
 > **Curation Principles**: Quality over quantity, practical reproducibility, clear tool/maturity tags, and active link maintenance. Contributions via Issues or Pull Requests are warmly welcome!
 
@@ -18,9 +18,18 @@ A curated list of open-source repositories, simulation engines, magnetics platfo
   - [AI-Native Workbenches, Agents & MCP](#ai-native-workbenches-agents--mcp)
   - [Code-as-Hardware](#code-as-hardware)
   - [PINN / PANN, LLM Benchmarks & Magnetics Datasets](#pinn--pann-llm-benchmarks--magnetics-datasets)
-- [Simulation, Modeling & Computation Tools](#simulation-modeling--computation-tools)
+- [Open-Source EDA & PCB Ecosystem](#open-source-eda--pcb-ecosystem)
+  - [Core EDA Suites](#core-eda-suites)
+  - [KiCad Automation, Routing, Manufacturing & Viewers](#kicad-automation-routing-manufacturing--viewers)
+  - [Electromagnetic Simulation (EM / EMI)](#electromagnetic-simulation-em--emi)
+- [Simulation Engines & Model Libraries](#simulation-engines--model-libraries)
+  - [General Open-Source Simulators & Python APIs](#general-open-source-simulators--python-apis)
+  - [LTspice Power Models](#ltspice-power-models)
+  - [QSPICE Power Models](#qspice-power-models)
+  - [PLECS Power Models](#plecs-power-models)
+  - [Simulink / Simscape Power Models](#simulink--simscape-power-models)
 - [Magnetics Design & Standards](#magnetics-design--standards)
-- [Open-Source Power Supply Hardware](#open-source-power-supply-hardware)
+- [Open-Source Power Supply Hardware & USB PD](#open-source-power-supply-hardware--usb-pd)
 - [Digital Power & Grid-Forming Control](#digital-power--grid-forming-control)
 - [Motor Drives & E-Mobility](#motor-drives--e-mobility)
 - [Renewables, Energy Storage & BMS](#renewables-energy-storage--bms)
@@ -35,8 +44,20 @@ A curated list of open-source repositories, simulation engines, magnetics platfo
 
 - **[Open-Power-Electronics/OpenPE](https://github.com/Open-Power-Electronics/OpenPE)** ![Stars](https://img.shields.io/github/stars/Open-Power-Electronics/OpenPE?style=flat-square&label=Stars)
   - `AI Workbench` `KiCad` `ngspice` `Pulsim` | AI-native desktop workbench for power electronics engineers built around KiCad files, bundling `ngspice` transient simulation, `Pulsim` sampled control-loop simulation, and AI agent integration.
+- **[mixelpixx/KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server)** ![Stars](https://img.shields.io/github/stars/mixelpixx/KiCAD-MCP-Server?style=flat-square&label=Stars)
+  - `MCP` `KiCad` `End-to-End` | Popular MCP server enabling AI assistants to interact with KiCad for schematic design, symbol/footprint generation, routing, ERC/DRC checks, and manufacturing outputs.
+- **[aklofas/kicad-happy](https://github.com/aklofas/kicad-happy)** ![Stars](https://img.shields.io/github/stars/aklofas/kicad-happy?style=flat-square&label=Stars)
+  - `Agent Skills` `Design Review` `EMC/SPICE/Thermal` | AI coding agent skills and automated design-review pipelines for KiCad that parse schematics/PCBs into structured data and cross-check EMC/SPICE/thermal behavior.
+- **[Seeed-Studio/kicad-mcp-server](https://github.com/Seeed-Studio/kicad-mcp-server)** ![Stars](https://img.shields.io/github/stars/Seeed-Studio/kicad-mcp-server?style=flat-square&label=Stars)
+  - `MCP` `Seeed Official` `KiCad` | Official Seeed Studio MCP server for analyzing KiCad schematics/PCBs, tracing pin-level netlists, and running headless validations.
+- **[oaslananka/kicad-mcp-pro](https://github.com/oaslananka/kicad-mcp-pro)** ![Stars](https://img.shields.io/github/stars/oaslananka/kicad-mcp-pro?style=flat-square&label=Stars)
+  - `MCP` `DFM/ERC/DRC` `BOM` | Enhanced KiCad MCP server and skill set with DFM/ERC/DRC checks, BOM analysis, and human-gated workflows.
+- **[paul356/KiCad-AI-Assistant](https://github.com/paul356/KiCad-AI-Assistant)** ![Stars](https://img.shields.io/github/stars/paul356/KiCad-AI-Assistant?style=flat-square&label=Stars)
+  - `KiCad Plugin` `Built-in MCP` | Native KiCad action plugin embedding an LLM chat panel and integrated MCP server directly inside KiCad.
 - **[circuit-synth/mcp-kicad-sch-api](https://github.com/circuit-synth/mcp-kicad-sch-api)** ![Stars](https://img.shields.io/github/stars/circuit-synth/mcp-kicad-sch-api?style=flat-square&label=Stars)
-  - `MCP` `KiCad` `AI Agent` | Model Context Protocol server exposing KiCad schematic manipulation tools so AI agents can search symbols, place components, and wire schematics programmatically.
+  - `MCP` `KiCad` `Schematic API` | Model Context Protocol server exposing KiCad schematic manipulation tools so AI agents can search symbols, place parts, and route wires.
+- **[Cognitohazard/ltspice-mcp](https://github.com/Cognitohazard/ltspice-mcp)** ![Stars](https://img.shields.io/github/stars/Cognitohazard/ltspice-mcp?style=flat-square&label=Stars)
+  - `MCP` `LTspice` `Ngspice` | MCP server allowing LLMs to design, simulate, and analyze SPICE circuits using LTspice and Ngspice.
 - **[PINN-agent/PINN-trainer](https://github.com/PINN-agent/PINN-trainer)** ![Stars](https://img.shields.io/github/stars/PINN-agent/PINN-trainer?style=flat-square&label=Stars)
   - `PINN` `Agent` `RAG` | Agentic LLM + RAG workflow for configuring, tuning, and solving physics-informed neural network problems.
 
@@ -48,6 +69,8 @@ A curated list of open-source repositories, simulation engines, magnetics platfo
   - `DSL` `KiCad` `AI-Friendly` | Declarative `.ato` language for designing circuit boards with code, parameter constraints, automated part selection, and KiCad layout integration.
 - **[tscircuit/tscircuit](https://github.com/tscircuit/tscircuit)** ![Stars](https://img.shields.io/github/stars/tscircuit/tscircuit?style=flat-square&label=Stars)
   - `TypeScript/React` `Circuit JSON` `AI-Friendly` | Code electronics in React/TypeScript compiling to Circuit JSON with schematic, PCB, and 3D rendering—built for agentic workflows.
+- **[devbisme/skidl](https://github.com/devbisme/skidl)** ![Stars](https://img.shields.io/github/stars/devbisme/skidl?style=flat-square&label=Stars)
+  - `Python` `KiCad` | Procedural Python library for describing electronic circuits as code and exporting netlists to KiCad.
 
 ### PINN / PANN, LLM Benchmarks & Magnetics Datasets
 
@@ -68,16 +91,99 @@ A curated list of open-source repositories, simulation engines, magnetics platfo
 
 ---
 
-## Simulation, Modeling & Computation Tools
+## Open-Source EDA & PCB Ecosystem
+
+### Core EDA Suites
+
+- **[KiCad/kicad-source-mirror](https://github.com/KiCad/kicad-source-mirror)** ![Stars](https://img.shields.io/github/stars/KiCad/kicad-source-mirror?style=flat-square&label=Stars)
+  - `KiCad` `EDA` `Schematic+PCB+SPICE` | Official mirror of the leading open-source PCB EDA suite featuring schematic capture, layout, 3D viewer, Python API, and Ngspice integration.
+- **[LibrePCB/LibrePCB](https://github.com/LibrePCB/LibrePCB)** ![Stars](https://img.shields.io/github/stars/LibrePCB/LibrePCB?style=flat-square&label=Stars)
+  - `Cross-Platform` `Library Mgmt` | Intuitive, cross-platform open-source EDA suite with a clean modern library architecture.
+- **[horizon-eda/horizon](https://github.com/horizon-eda/horizon)** ![Stars](https://img.shields.io/github/stars/horizon-eda/horizon?style=flat-square&label=Stars)
+  - `Constraint-Driven` `EDA` | Feature-rich open-source EDA tool emphasizing modern UI, constraint-driven workflows, and tag-based part management.
+
+### KiCad Automation, Routing, Manufacturing & Viewers
+
+- **[freerouting/freerouting](https://github.com/freerouting/freerouting)** ![Stars](https://img.shields.io/github/stars/freerouting/freerouting?style=flat-square&label=Stars)
+  - `Autorouter` `KiCad` `DSN/SES` | Widely used open-source PCB autorouter integrated frequently with KiCad.
+- **[drandyhaas/KiCadRoutingTools](https://github.com/drandyhaas/KiCadRoutingTools)** ![Stars](https://img.shields.io/github/stars/drandyhaas/KiCadRoutingTools?style=flat-square&label=Stars)
+  - `Rust+Python` `Routing` `KiCad` | Rust/Python-accelerated routing utilities for KiCad.
+- **[INTI-CMNB/KiBot](https://github.com/INTI-CMNB/KiBot)** ![Stars](https://img.shields.io/github/stars/INTI-CMNB/KiBot?style=flat-square&label=Stars)
+  - `CI/CD` `Gerber/BOM` `KiCad` | Powerful CLI/CI automation suite for generating Gerbers, drills, BOMs, schematic PDFs, and 3D STEP files from KiCad projects.
+- **[yaqwsx/KiKit](https://github.com/yaqwsx/KiKit)** ![Stars](https://img.shields.io/github/stars/yaqwsx/KiKit?style=flat-square&label=Stars)
+  - `Panelization` `KiCad` `Automation` | Comprehensive KiCad automation and panelization toolkit supporting mouse-bites, rails, and manufacturing exports.
+- **[Bouni/kicad-jlcpcb-tools](https://github.com/Bouni/kicad-jlcpcb-tools)** ![Stars](https://img.shields.io/github/stars/Bouni/kicad-jlcpcb-tools?style=flat-square&label=Stars)
+  - `JLCPCB SMT` `BOM/CPL` `LCSC` | KiCad plugin to search JLCPCB/LCSC parts, assign part numbers, and export SMT-ready BOM and CPL files.
+- **[openscopeproject/InteractiveHtmlBom](https://github.com/openscopeproject/InteractiveHtmlBom)** ![Stars](https://img.shields.io/github/stars/openscopeproject/InteractiveHtmlBom?style=flat-square&label=Stars)
+  - `Hand-Soldering` `HTML BOM` | Generates self-contained interactive HTML BOMs visually mapping parts on PCB layouts for prototyping and assembly.
+- **[theacodes/kicanvas](https://github.com/theacodes/kicanvas)** ![Stars](https://img.shields.io/github/stars/theacodes/kicanvas?style=flat-square&label=Stars)
+  - `WebGL` `Browser Viewer` | Interactive browser-based viewer for KiCad schematics and PCBs built with TypeScript and WebGL.
+
+### Electromagnetic Simulation (EM / EMI)
+
+- **[thliebig/openEMS-Project](https://github.com/thliebig/openEMS-Project)** ![Stars](https://img.shields.io/github/stars/thliebig/openEMS-Project?style=flat-square&label=Stars)
+  - `FDTD` `EMI/RF` `Python/Octave` | Free and open-source FDTD electromagnetic field solver with Python and Octave/MATLAB scripting interfaces.
+
+---
+
+## Simulation Engines & Model Libraries
+
+### General Open-Source Simulators & Python APIs
 
 - **[lgili/Pulsim](https://github.com/lgili/Pulsim)** ![Stars](https://img.shields.io/github/stars/lgili/Pulsim?style=flat-square&label=Stars)
   - `C++23` `Python` `Switched-Mode` | High-performance piecewise-linear state-space simulator for power electronics that caches switch-state representations instead of redoing full SPICE LU factorizations.
 - **[GeckoCIRCUITS](https://github.com/GeckoCIRCUITS)**
   - `GPLv3` `Electro-Thermal` `Interactive` | Fast open-source circuit simulator optimized specifically for power electronics, combining electrical, thermal, and control modeling.
+- **[ra3xdh/qucs_s](https://github.com/ra3xdh/qucs_s)** ![Stars](https://img.shields.io/github/stars/ra3xdh/qucs_s?style=flat-square&label=Stars)
+  - `GUI` `Ngspice` `Xyce` | Qucs spin-off providing a modern Qt graphical front-end for SPICE backends including Ngspice and Xyce.
+- **[Xyce/Xyce](https://github.com/Xyce/Xyce)** ![Stars](https://img.shields.io/github/stars/Xyce/Xyce?style=flat-square&label=Stars)
+  - `Parallel SPICE` `Sandia Labs` | High-performance parallel open-source SPICE circuit simulator designed for large-scale systems.
+- **[nunobrum/spicelib](https://github.com/nunobrum/spicelib)** ![Stars](https://img.shields.io/github/stars/nunobrum/spicelib?style=flat-square&label=Stars)
+  - `Python` `LTspice/QSPICE/Ngspice/Xyce` | Robust Python toolchain to automate SPICE simulations, multi-core sweeps, and `.raw` waveform parsing across multiple simulators.
 - **[PySpice-org/PySpice](https://github.com/PySpice-org/PySpice)** ![Stars](https://img.shields.io/github/stars/PySpice-org/PySpice?style=flat-square&label=Stars)
   - `Python` `Ngspice` `Xyce` | Object-oriented Python interface to Ngspice and Xyce for scripted sweeps, batch simulation, and NumPy/Matplotlib post-processing.
 - **[Leandro-Bertoluzzi/pyspice-power-electronics](https://github.com/Leandro-Bertoluzzi/pyspice-power-electronics)** ![Stars](https://img.shields.io/github/stars/Leandro-Bertoluzzi/pyspice-power-electronics?style=flat-square&label=Stars)
   - `Examples` `PySpice` `Docker` | Power electronics converter definition and simulation scripts using PySpice, Ngspice, and Matplotlib.
+- **[Aalto-Electric-Drives/motulator](https://github.com/Aalto-Electric-Drives/motulator)** ![Stars](https://img.shields.io/github/stars/Aalto-Electric-Drives/motulator?style=flat-square&label=Stars)
+  - `Python` `Motor Drives` `Grid Converters` | Python simulator with continuous-time plant models and discrete-time control algorithms for electric drives and grid converters.
+
+### LTspice Power Models
+
+- **[kosokno/LTspicePowerSim](https://github.com/kosokno/LTspicePowerSim)** ![Stars](https://img.shields.io/github/stars/kosokno/LTspicePowerSim?style=flat-square&label=Stars)
+  - `LTspice` `Library` `SMPS Topologies` | Simulink-like reusable model library built on LTspice with convergence-optimized `.asc` circuits for Buck/Boost (PCM), Flyback (CrCM), LLC, PSFB, Totem-Pole PFC, and chargers.
+
+### QSPICE Power Models
+
+- **[QSpice-Circuits/Qspice-examples](https://github.com/QSpice-Circuits/Qspice-examples)** ![Stars](https://img.shields.io/github/stars/QSpice-Circuits/Qspice-examples?style=flat-square&label=Stars)
+  - `QSPICE` `Examples` | Curated collection of QSPICE example circuits, custom models, and ported power electronics demos from PLECS/LTspice.
+- **[KSKelvin-Github/Qspice](https://github.com/KSKelvin-Github/Qspice)** ![Stars](https://img.shields.io/github/stars/KSKelvin-Github/Qspice?style=flat-square&label=Stars)
+  - `QSPICE` `Symbols` `C++ Control` | Unofficial QSPICE guide, `.qsym` symbol libraries, and C++-based digital power control examples.
+- **[HereIsAnatolii/QSpice-Power-Electronics](https://github.com/HereIsAnatolii/QSpice-Power-Electronics)** ![Stars](https://img.shields.io/github/stars/HereIsAnatolii/QSpice-Power-Electronics?style=flat-square&label=Stars)
+  - `QSPICE` `Topologies` | Collection of power electronics converter topologies modeled natively in QSPICE.
+- **[marcosalonsoelectronics/Qspice-3](https://github.com/marcosalonsoelectronics/Qspice-3)** ![Stars](https://img.shields.io/github/stars/marcosalonsoelectronics/Qspice-3?style=flat-square&label=Stars)
+  - `QSPICE` `Tutorial` `Digital Loop` | Educational QSPICE repository by Prof. Marcos Alonso featuring closed-loop digital DC-DC converter simulations.
+
+### PLECS Power Models
+
+- **[owntech-foundation/OwnModels](https://github.com/owntech-foundation/OwnModels)** ![Stars](https://img.shields.io/github/stars/owntech-foundation/OwnModels?style=flat-square&label=Stars)
+  - `PLECS` `Digital Twin` `OwnTech` | Digital twin PLECS models for OwnTech modular power hardware including closed-loop and averaged buck converters.
+- **[Gueni/OBC](https://github.com/Gueni/OBC)** ![Stars](https://img.shields.io/github/stars/Gueni/OBC?style=flat-square&label=Stars)
+  - `PLECS` `OBC` `PFC+LLC` | PLECS simulation models for EV Onboard Chargers combining PFC and LLC resonant stages.
+- **[Gueni/0049_SP_BTP_PFC_1KW](https://github.com/Gueni/0049_SP_BTP_PFC_1KW)** ![Stars](https://img.shields.io/github/stars/Gueni/0049_SP_BTP_PFC_1KW?style=flat-square&label=Stars)
+  - `PLECS` `Totem-Pole PFC` `Python` | 1kW single-phase bridgeless totem-pole PFC PLECS model automated via Python scripts.
+- **[rahulbhadani/PLECS_model](https://github.com/rahulbhadani/PLECS_model)** ![Stars](https://img.shields.io/github/stars/rahulbhadani/PLECS_model?style=flat-square&label=Stars)
+  - `PLECS` `Buck` | Fundamental open-loop and closed-loop buck converter PLECS models.
+- **[leocallegaro/Start_up_PV_system_microconverters_PLECS](https://github.com/leocallegaro/Start_up_PV_system_microconverters_PLECS)** ![Stars](https://img.shields.io/github/stars/leocallegaro/Start_up_PV_system_microconverters_PLECS?style=flat-square&label=Stars)
+  - `PLECS` `PV` `Grid-Connected` | Grid-connected photovoltaic microconverter startup simulation models in PLECS.
+
+### Simulink / Simscape Power Models
+
+- **[simscape/Power-Converter-Circuit-Control-Simscape](https://github.com/simscape/Power-Converter-Circuit-Control-Simscape)** ![Stars](https://img.shields.io/github/stars/simscape/Power-Converter-Circuit-Control-Simscape?style=flat-square&label=Stars)
+  - `MathWorks Official` `Simscape` `LLC/Inverter` | Official architectural examples for power converter circuits and closed-loop controls including LLC resonant converters and inverters.
+- **[simscape/Modeling-Power-Electronics-Systems-in-Simscape](https://github.com/simscape/Modeling-Power-Electronics-Systems-in-Simscape)** ![Stars](https://img.shields.io/github/stars/simscape/Modeling-Power-Electronics-Systems-in-Simscape?style=flat-square&label=Stars)
+  - `MathWorks Official` `Simscape` `Solver/PWM` | Official guide to balancing simulation fidelity and speed, solver setup, PWM, and ADC modeling in Simscape.
+- **[ATayebi/GridFormingConverters](https://github.com/ATayebi/GridFormingConverters)** ![Stars](https://img.shields.io/github/stars/ATayebi/GridFormingConverters?style=flat-square&label=Stars)
+  - `Simulink` `Grid-Forming` `IEEE 9-Bus` | MATLAB/Simulink benchmarks for Droop, Virtual Synchronous Machine (VSM), and dVOC grid-forming converter controls.
 
 ---
 
@@ -87,24 +193,30 @@ A curated list of open-source repositories, simulation engines, magnetics platfo
   - `C++ Engine` `Loss/Thermal` `Magnetics` | Core C++ simulation engine of OpenMagnetics for designing and analyzing transformers, inductors, and chokes.
 - **[OpenMagnetics/PyOpenMagnetics](https://github.com/OpenMagnetics/PyOpenMagnetics)** ![Stars](https://img.shields.io/github/stars/OpenMagnetics/PyOpenMagnetics?style=flat-square&label=Stars)
   - `Python` `Wizards` `SPICE Export` | Python bindings for OpenMagnetics covering Flyback, LLC, Buck, Boost, and DAB design wizards plus loss/thermal calculators.
+- **[upb-lea/FEM_Magnetics_Toolbox](https://github.com/upb-lea/FEM_Magnetics_Toolbox)** ![Stars](https://img.shields.io/github/stars/upb-lea/FEM_Magnetics_Toolbox?style=flat-square&label=Stars)
+  - `FEMMT` `Python` `FEM` | Open-source Python toolbox from Paderborn University (LEA) automating finite-element simulations for power electronic magnetics.
 - **[Power-Supply-Manufacturers-Association/MAS](https://github.com/Power-Supply-Manufacturers-Association/MAS)** ![Stars](https://img.shields.io/github/stars/Power-Supply-Manufacturers-Association/MAS?style=flat-square&label=Stars)
   - `Schema` `PSMA` `Vendor-Neutral` | Open vendor-neutral data model standard for magnetic component analysis and simulation.
 
 ---
 
-## Open-Source Power Supply Hardware
+## Open-Source Power Supply Hardware & USB PD
 
 - **[eez-open/modular-psu](https://github.com/eez-open/modular-psu)** ![Stars](https://img.shields.io/github/stars/eez-open/modular-psu?style=flat-square&label=Stars)
   - `Bench PSU` `Modular` `T&M` | Well-known open-source modular programmable bench power supply and test & measurement platform.
 - **[Staok/PowerBar](https://github.com/Staok/PowerBar)** ![Stars](https://img.shields.io/github/stars/Staok/PowerBar?style=flat-square&label=Stars)
   - `SMPS` `Chinese Community` `Simulations` | Popular open-source multi-output adjustable high-power SMPS with Multisim models, dual-loop control simulation, and schematics.
+- **[LeoDJ/USB-C_PD_PSU](https://github.com/LeoDJ/USB-C_PD_PSU)** ![Stars](https://img.shields.io/github/stars/LeoDJ/USB-C_PD_PSU?style=flat-square&label=Stars)
+  - `240W` `USB PD EPR` `Bidirectional` | Bidirectional buck-boost DC-DC converter targeting 240W USB PD EPR (48V/5A) across 5–60V.
+- **[Tim4769/usb-c-pd31-epr-charger](https://github.com/Tim4769/usb-c-pd31-epr-charger)** ![Stars](https://img.shields.io/github/stars/Tim4769/usb-c-pd31-epr-charger?style=flat-square&label=Stars)
+  - `KiCad` `240W` `PD 3.1 EPR` `FW+Validation` | Open-source KiCad hardware, firmware, and validation docs for a bidirectional 240W USB-C PD 3.1 EPR charger.
+- **[STM32-Hotspot/CKB-STM32-USBPD-Source-Baremetal](https://github.com/STM32-Hotspot/CKB-STM32-USBPD-Source-Baremetal)** ![Stars](https://img.shields.io/github/stars/STM32-Hotspot/CKB-STM32-USBPD-Source-Baremetal?style=flat-square&label=Stars)
+  - `STM32` `USB PD Source` `Bare-Metal` | Bare-metal USB Power Delivery Source implementation and application guide for STM32.
 
 ---
 
 ## Digital Power & Grid-Forming Control
 
-- **[ATayebi/GridFormingConverters](https://github.com/ATayebi/GridFormingConverters)** ![Stars](https://img.shields.io/github/stars/ATayebi/GridFormingConverters?style=flat-square&label=Stars)
-  - `Grid-Forming` `Simulink` `IEEE 9-Bus` | MATLAB/Simulink benchmarks for Droop, Virtual Synchronous Machine (VSM), and dVOC grid-forming converter controls.
 - **[microchip-pic-avr-solutions/mchv230vac1.5kw-33ck64mc105-pmsm-foc-pll-pfc](https://github.com/microchip-pic-avr-solutions/mchv230vac1.5kw-33ck64mc105-pmsm-foc-pll-pfc)** ![Stars](https://img.shields.io/github/stars/microchip-pic-avr-solutions/mchv230vac1.5kw-33ck64mc105-pmsm-foc-pll-pfc?style=flat-square&label=Stars)
   - `Vendor Ref` `1.5kW` `PFC+FOC` `dsPIC` | Official Microchip 230VAC/1.5kW reference design combining digital PFC and sensorless PMSM FOC.
 - **[mathworks/FOC-of-PMSM](https://github.com/mathworks/FOC-of-PMSM)** ![Stars](https://img.shields.io/github/stars/mathworks/FOC-of-PMSM?style=flat-square&label=Stars)
