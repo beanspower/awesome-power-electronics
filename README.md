@@ -30,6 +30,12 @@
   - [Simulink / Simscape 电源模型库](#simulink--simscape-电源模型库)
 - [磁性元件设计与标准](#磁性元件设计与标准)
 - [开源电源硬件与 USB PD](#开源电源硬件与-usb-pd)
+- [原厂官方 SDK 与参考设计](#原厂官方-sdk-与参考设计)
+  - [Texas Instruments (TI)](#texas-instruments-ti)
+  - [STMicroelectronics (ST)](#stmicroelectronics-st)
+  - [Infineon](#infineon)
+  - [Analog Devices (ADI)](#analog-devices-adi)
+  - [Microchip](#microchip)
 - [数字电源与构网/并网控制](#数字电源与构网并网控制)
 - [电机驱动与电驱生态](#电机驱动与电驱生态)
 - [新能源、储能与 BMS](#新能源储能与-bms)
@@ -119,6 +125,10 @@
   - `手焊神器` `交互式BOM` | 生成可离线交互的单文件 HTML BOM，高亮器件在 PCB 上的精确位置，极大提升样板手工焊接与调试效率。
 - **[theacodes/kicanvas](https://github.com/theacodes/kicanvas)** ![Stars](https://img.shields.io/github/stars/theacodes/kicanvas?style=flat-square&label=Stars)
   - `WebGL` `浏览器查看器` `文档嵌入` | 基于 WebGL 的 KiCad 原理图与 PCB 网页端交互式查看器，方便在项目文档或博客中直接嵌入展示。
+- **[EasyKiConverter/EasyKiConverter](https://github.com/EasyKiConverter/EasyKiConverter)** ![Stars](https://img.shields.io/github/stars/EasyKiConverter/EasyKiConverter?style=flat-square&label=Stars)
+  - `立创EDA/EasyEDA` `LCSC` `KiCad/Altium` | 基于 Qt 6/C++17 的工具，可将立创商城/EasyEDA 元件库与封装转换为 KiCad、Altium、Xpedition 格式。
+- **[RigoLigoRLC/LC2KiCad](https://github.com/RigoLigoRLC/LC2KiCad)** ![Stars](https://img.shields.io/github/stars/RigoLigoRLC/LC2KiCad?style=flat-square&label=Stars)
+  - `立创EDA/LCEDA` `KiCad` `格式迁移` | 用于将立创 EDA / EasyEDA 工程与原理图文件迁移转换为 KiCad 格式的 C++ 工具。
 
 ### 电磁场仿真（EM / EMI）
 
@@ -150,6 +160,8 @@
 
 ### LTspice 电源模型库
 
+- **[analogdevicesinc/ltspice-reference](https://github.com/analogdevicesinc/ltspice-reference)** ![Stars](https://img.shields.io/github/stars/analogdevicesinc/ltspice-reference?style=flat-square&label=Stars)
+  - `ADI官方` `LTspice` `AI参考文档` | Analog Devices 官方维护的 LTspice 结构化 Markdown 文档、AI 参考指南与资源索引。
 - **[kosokno/LTspicePowerSim](https://github.com/kosokno/LTspicePowerSim)** ![Stars](https://img.shields.io/github/stars/kosokno/LTspicePowerSim?style=flat-square&label=Stars)
   - `LTspice` `收敛优化` `多拓扑` | 类似 Simulink 的 LTspice 电力电子仿真环境与可复用模型库，含 Buck/Boost（峰值电流模式）、Flyback（CrCM）、LLC、PSFB、图腾柱 PFC 与充电器 `.asc` 工程。
 
@@ -183,6 +195,14 @@
   - `MathWorks官方` `Simscape` `LLC/逆变器` | MathWorks 官方维护的功率变换电路与闭环控制架构示例，涵盖 LLC 谐振变换器、构网/逆变系统等。
 - **[simscape/Modeling-Power-Electronics-Systems-in-Simscape](https://github.com/simscape/Modeling-Power-Electronics-Systems-in-Simscape)** ![Stars](https://img.shields.io/github/stars/simscape/Modeling-Power-Electronics-Systems-in-Simscape?style=flat-square&label=Stars)
   - `MathWorks官方` `Simscape` `求解器与保真度` | 展示如何在 Simscape 中平衡仿真速度与精度、配置求解器、PWM 与 ADC 建模的官方示例。
+- **[mathworks/Simscape_Electrical_Support_Library](https://github.com/mathworks/Simscape_Electrical_Support_Library)** ![Stars](https://img.shields.io/github/stars/mathworks/Simscape_Electrical_Support_Library?style=flat-square&label=Stars)
+  - `MathWorks官方` `支持库` `电力系统` | 为电力系统与电力电子工程师整理的 Simscape Electrical 原生组件集合与示例入口。
+- **[mathworks/Design-motor-controllers-with-Simscape-Electrical](https://github.com/mathworks/Design-motor-controllers-with-Simscape-Electrical)** ![Stars](https://img.shields.io/github/stars/mathworks/Design-motor-controllers-with-Simscape-Electrical?style=flat-square&label=Stars)
+  - `MathWorks官方` `BLDC` `电机控制` | 使用 Simscape Electrical 实现无刷直流电机六步换相与 PWM 控制的官方参考仓库。
+- **[mathworks/Battery-Pack-Model-Simscape](https://github.com/mathworks/Battery-Pack-Model-Simscape)** ![Stars](https://img.shields.io/github/stars/mathworks/Battery-Pack-Model-Simscape?style=flat-square&label=Stars)
+  - `MathWorks官方` `电池包` `EKF/NN` | 车规电池包热管理、基于 EKF 的 SoC 估算与神经网络温度预测模型。
+- **[MathWorks-Teaching-Resources/Battery-Systems](https://github.com/MathWorks-Teaching-Resources/Battery-Systems)** ![Stars](https://img.shields.io/github/stars/MathWorks-Teaching-Resources/Battery-Systems?style=flat-square&label=Stars)
+  - `MathWorks官方` `教学模块` `BMS` | 交互式 Live Script 教学模块，覆盖电芯建模、电池包设计与 BMS 控制。
 - **[ATayebi/GridFormingConverters](https://github.com/ATayebi/GridFormingConverters)** ![Stars](https://img.shields.io/github/stars/ATayebi/GridFormingConverters?style=flat-square&label=Stars)
   - `Simulink` `构网型` `IEEE 9节点` | 构网型变流器（Droop、VSM、dVOC）控制策略实现与仿真基准模型。
 
@@ -207,6 +227,10 @@
   - `可调程控电源` `模块化` `测试测量` | 知名的开源模块化实验室电源与测控平台（EEZ BB3 / H24005 生态）。
 - **[Staok/PowerBar](https://github.com/Staok/PowerBar)** ![Stars](https://img.shields.io/github/stars/Staok/PowerBar?style=flat-square&label=Stars)
   - `中文开源` `开关电源` `含仿真与原理图` | 大功率多路输出可调开关电源项目，包含 Multisim 模拟、双环控制仿真与硬件原理图资料。
+- **[zeruns/Synchronous-Rectification-Buck-Boost-Digital-Power-Supply-Based-on-STM32](https://github.com/zeruns/Synchronous-Rectification-Buck-Boost-Digital-Power-Supply-Based-on-STM32)** ![Stars](https://img.shields.io/github/stars/zeruns/Synchronous-Rectification-Buck-Boost-Digital-Power-Supply-Based-on-STM32?style=flat-square&label=Stars)
+  - `中文开源` `450W` `STM32G4` `同步整流Buck-Boost` | 基于 STM32G4 的 450W 同步整流升降压数字电源，支持 PID 控制、OLED 显示与 VOFA+ 上位机调参。
+- **[Aleksei327/STM32G474-Power-Charger](https://github.com/Aleksei327/STM32G474-Power-Charger)** ![Stars](https://img.shields.io/github/stars/Aleksei327/STM32G474-Power-Charger?style=flat-square&label=Stars)
+  - `KiCad` `STM32G474` `同步Buck充电器` | 基于 STM32G474 的可编程大电流同步 Buck 电源/充电器，含 KiCad 硬件与 STM32CubeIDE 固件。
 - **[LeoDJ/USB-C_PD_PSU](https://github.com/LeoDJ/USB-C_PD_PSU)** ![Stars](https://img.shields.io/github/stars/LeoDJ/USB-C_PD_PSU?style=flat-square&label=Stars)
   - `240W` `USB PD EPR` `双向Buck-Boost` | 支持 240W USB PD EPR（48V/5A）与 5–60V 宽范围的双向 Buck-Boost 电源开源项目。
 - **[Tim4769/usb-c-pd31-epr-charger](https://github.com/Tim4769/usb-c-pd31-epr-charger)** ![Stars](https://img.shields.io/github/stars/Tim4769/usb-c-pd31-epr-charger?style=flat-square&label=Stars)
@@ -216,10 +240,57 @@
 
 ---
 
-## 数字电源与构网/并网控制
+## 原厂官方 SDK 与参考设计
+
+### Texas Instruments (TI)
+
+- **[TexasInstruments/c2000ware-core-sdk](https://github.com/TexasInstruments/c2000ware-core-sdk)** ![Stars](https://img.shields.io/github/stars/TexasInstruments/c2000ware-core-sdk?style=flat-square&label=Stars)
+  - `TI官方` `C2000` `核心SDK` | TI C2000 实时控制 MCU（数字电源/电驱主力平台）官方核心软件开发包。
+- **[TexasInstruments/c2000ware-c2000-academy](https://github.com/TexasInstruments/c2000ware-c2000-academy)** ![Stars](https://img.shields.io/github/stars/TexasInstruments/c2000ware-c2000-academy?style=flat-square&label=Stars)
+  - `TI官方` `C2000` `互动教程` | 官方交互式实验课程与培训文档，覆盖 C2000 外设配置与数字控制入门。
+- **[TexasInstruments/c2000ware-FreeRTOS](https://github.com/TexasInstruments/c2000ware-FreeRTOS)** ![Stars](https://img.shields.io/github/stars/TexasInstruments/c2000ware-FreeRTOS?style=flat-square&label=Stars)
+  - `TI官方` `C2000` `FreeRTOS` | 针对 C2000 实时控制芯片移植的 FreeRTOS 内核源码与示例工程。
+- **[TexasInstruments/C2000-IDEA](https://github.com/TexasInstruments/C2000-IDEA)** ![Stars](https://img.shields.io/github/stars/TexasInstruments/C2000-IDEA?style=flat-square&label=Stars)
+  - `TI官方` `AI辅助` `VS Code/CCS` | C2000 IDE Assist 官方扩展，提供 AI 辅助器件迁移、指令手册片段与开发效率工具。
+- **[TexasInstruments/motor-control-sdk](https://github.com/TexasInstruments/motor-control-sdk)** ![Stars](https://img.shields.io/github/stars/TexasInstruments/motor-control-sdk?style=flat-square&label=Stars)
+  - `TI官方` `电机控制` `PRU-ICSS` | 面向 AM243x / AM263Px / AM261x 等实时处理器的官方电机控制与位置/电流采样固件 SDK。
+
+### STMicroelectronics (ST)
+
+- **[STMicroelectronics/STM32CubeG4](https://github.com/STMicroelectronics/STM32CubeG4)** ![Stars](https://img.shields.io/github/stars/STMicroelectronics/STM32CubeG4?style=flat-square&label=Stars)
+  - `ST官方` `STM32G4` `HRTIM` `B-G474E-DPOW1` | STM32G4 全套固件包，内含面向数字电源开发板 `B-G474E-DPOW1` 的 HRTIM 同步 Buck/Buck-Boost、逐周期限流等官方示例。
+- **[STMicroelectronics/STM32CubeF3](https://github.com/STMicroelectronics/STM32CubeF3)** ![Stars](https://img.shields.io/github/stars/STMicroelectronics/STM32CubeF3?style=flat-square&label=Stars)
+  - `ST官方` `STM32F334` `HRTIM` | STM32F3 全套固件包，涵盖经典数字电源型号 F334 系列驱动与示例。
+- **[STMicroelectronics/stm32-mw-usbpd-core](https://github.com/STMicroelectronics/stm32-mw-usbpd-core)** ![Stars](https://img.shields.io/github/stars/STMicroelectronics/stm32-mw-usbpd-core?style=flat-square&label=Stars)
+  - `ST官方` `USB PD` `协议栈` | ST 官方模块化 USB Power Delivery 核心协议栈组件。
+- **[STMicroelectronics/stm32-mw-usbpd-device-g4](https://github.com/STMicroelectronics/stm32-mw-usbpd-device-g4)** ![Stars](https://img.shields.io/github/stars/STMicroelectronics/stm32-mw-usbpd-device-g4?style=flat-square&label=Stars)
+  - `ST官方` `USB PD` `STM32G4` | 针对 STM32G4 物理层与 Type-C 配置的官方 USB-PD 中间件库。
+
+### Infineon
+
+- **[Infineon/mtb-example-ce243361-ref_mtr_48v30a_psc3_gan](https://github.com/Infineon/mtb-example-ce243361-ref_mtr_48v30a_psc3_gan)** ![Stars](https://img.shields.io/github/stars/Infineon/mtb-example-ce243361-ref_mtr_48v30a_psc3_gan?style=flat-square&label=Stars)
+  - `Infineon官方` `GaN` `48V/30A` `PSoC Control` | 氮化镓（GaN）功率级配合 PSoC Control MCU 的 48V/30A 电机控制参考设计代码。
+- **[Infineon/mtb-example-ce240243-foc-3-shunt](https://github.com/Infineon/mtb-example-ce240243-foc-3-shunt)** ![Stars](https://img.shields.io/github/stars/Infineon/mtb-example-ce240243-foc-3-shunt?style=flat-square&label=Stars)
+  - `Infineon官方` `三电阻FOC` `PSoC Control` | 基于 PSoC Control MCU 的 PMSM 三电阻采样磁场定向控制（FOC）官方示例。
+- **[Infineon/mtb-example-ce241001-pmsm-foc-sl](https://github.com/Infineon/mtb-example-ce241001-pmsm-foc-sl)** ![Stars](https://img.shields.io/github/stars/Infineon/mtb-example-ce241001-pmsm-foc-sl?style=flat-square&label=Stars)
+  - `Infineon官方` `XMC4400` `无感FOC` | 面向 XMC MCU（ModusToolbox）的无感 PMSM FOC 参考工程。
+- **[Infineon/mtb-example-xmc48-pmsm-foc-sl](https://github.com/Infineon/mtb-example-xmc48-pmsm-foc-sl)** ![Stars](https://img.shields.io/github/stars/Infineon/mtb-example-xmc48-pmsm-foc-sl?style=flat-square&label=Stars)
+  - `Infineon官方` `XMC4800` `无感FOC` | 面向 XMC4000/XMC4800 架构的无感 PMSM FOC 示例与应用指南。
+
+### Analog Devices (ADI)
+
+- **[analogdevicesinc/Linduino](https://github.com/analogdevicesinc/Linduino)** ![Stars](https://img.shields.io/github/stars/analogdevicesinc/Linduino?style=flat-square&label=Stars)
+  - `ADI官方` `评估板固件` `LTSketchbook` | Analog Devices 兼容 Arduino 的官方评估板控制固件与驱动示例库（覆盖大量电源管理、BMS 与 ADC 芯片）。
+
+### Microchip
 
 - **[microchip-pic-avr-solutions/mchv230vac1.5kw-33ck64mc105-pmsm-foc-pll-pfc](https://github.com/microchip-pic-avr-solutions/mchv230vac1.5kw-33ck64mc105-pmsm-foc-pll-pfc)** ![Stars](https://img.shields.io/github/stars/microchip-pic-avr-solutions/mchv230vac1.5kw-33ck64mc105-pmsm-foc-pll-pfc?style=flat-square&label=Stars)
-  - `原厂参考设计` `1.5kW` `PFC+FOC` `dsPIC` | Microchip 官方 230VAC/1.5kW 数字 PFC 与无感 PMSM FOC 联合控制方案。
+  - `Microchip官方` `1.5kW` `PFC+FOC` `dsPIC` | 官方 230VAC/1.5kW 数字 PFC 与无感 PMSM FOC 联合控制参考设计。
+
+---
+
+## 数字电源与构网/并网控制
+
 - **[mathworks/FOC-of-PMSM](https://github.com/mathworks/FOC-of-PMSM)** ![Stars](https://img.shields.io/github/stars/mathworks/FOC-of-PMSM?style=flat-square&label=Stars)
   - `MBD` `Simulink` `C2000/STM32` | 面向嵌入式代码生成的永磁同步电机 FOC 参考模型与工程模板。
 

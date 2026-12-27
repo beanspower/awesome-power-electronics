@@ -30,6 +30,12 @@ A curated list of open-source repositories covering **AI × Power Electronics / 
   - [Simulink / Simscape Power Models](#simulink--simscape-power-models)
 - [Magnetics Design & Standards](#magnetics-design--standards)
 - [Open-Source Power Supply Hardware & USB PD](#open-source-power-supply-hardware--usb-pd)
+- [Official Vendor SDKs & Reference Designs](#official-vendor-sdks--reference-designs)
+  - [Texas Instruments (TI)](#texas-instruments-ti)
+  - [STMicroelectronics (ST)](#stmicroelectronics-st)
+  - [Infineon](#infineon)
+  - [Analog Devices (ADI)](#analog-devices-adi)
+  - [Microchip](#microchip)
 - [Digital Power & Grid-Forming Control](#digital-power--grid-forming-control)
 - [Motor Drives & E-Mobility](#motor-drives--e-mobility)
 - [Renewables, Energy Storage & BMS](#renewables-energy-storage--bms)
@@ -118,6 +124,10 @@ A curated list of open-source repositories covering **AI × Power Electronics / 
   - `Hand-Soldering` `HTML BOM` | Generates self-contained interactive HTML BOMs visually mapping parts on PCB layouts for prototyping and assembly.
 - **[theacodes/kicanvas](https://github.com/theacodes/kicanvas)** ![Stars](https://img.shields.io/github/stars/theacodes/kicanvas?style=flat-square&label=Stars)
   - `WebGL` `Browser Viewer` | Interactive browser-based viewer for KiCad schematics and PCBs built with TypeScript and WebGL.
+- **[EasyKiConverter/EasyKiConverter](https://github.com/EasyKiConverter/EasyKiConverter)** ![Stars](https://img.shields.io/github/stars/EasyKiConverter/EasyKiConverter?style=flat-square&label=Stars)
+  - `EasyEDA/LCSC` `KiCad/Altium` `Qt6/C++17` | Converts LCSC and EasyEDA component libraries/footprints into KiCad, Altium, and Xpedition formats.
+- **[RigoLigoRLC/LC2KiCad](https://github.com/RigoLigoRLC/LC2KiCad)** ![Stars](https://img.shields.io/github/stars/RigoLigoRLC/LC2KiCad?style=flat-square&label=Stars)
+  - `LCEDA/EasyEDA` `KiCad` | C++ utility to migrate EasyEDA/LCEDA project and schematic files into KiCad format.
 
 ### Electromagnetic Simulation (EM / EMI)
 
@@ -149,6 +159,8 @@ A curated list of open-source repositories covering **AI × Power Electronics / 
 
 ### LTspice Power Models
 
+- **[analogdevicesinc/ltspice-reference](https://github.com/analogdevicesinc/ltspice-reference)** ![Stars](https://img.shields.io/github/stars/analogdevicesinc/ltspice-reference?style=flat-square&label=Stars)
+  - `ADI Official` `LTspice` `AI Reference` | Official Analog Devices repository with structured LTspice markdown guides, AI reference docs, and resources.
 - **[kosokno/LTspicePowerSim](https://github.com/kosokno/LTspicePowerSim)** ![Stars](https://img.shields.io/github/stars/kosokno/LTspicePowerSim?style=flat-square&label=Stars)
   - `LTspice` `Library` `SMPS Topologies` | Simulink-like reusable model library built on LTspice with convergence-optimized `.asc` circuits for Buck/Boost (PCM), Flyback (CrCM), LLC, PSFB, Totem-Pole PFC, and chargers.
 
@@ -182,6 +194,14 @@ A curated list of open-source repositories covering **AI × Power Electronics / 
   - `MathWorks Official` `Simscape` `LLC/Inverter` | Official architectural examples for power converter circuits and closed-loop controls including LLC resonant converters and inverters.
 - **[simscape/Modeling-Power-Electronics-Systems-in-Simscape](https://github.com/simscape/Modeling-Power-Electronics-Systems-in-Simscape)** ![Stars](https://img.shields.io/github/stars/simscape/Modeling-Power-Electronics-Systems-in-Simscape?style=flat-square&label=Stars)
   - `MathWorks Official` `Simscape` `Solver/PWM` | Official guide to balancing simulation fidelity and speed, solver setup, PWM, and ADC modeling in Simscape.
+- **[mathworks/Simscape_Electrical_Support_Library](https://github.com/mathworks/Simscape_Electrical_Support_Library)** ![Stars](https://img.shields.io/github/stars/mathworks/Simscape_Electrical_Support_Library?style=flat-square&label=Stars)
+  - `MathWorks Official` `Support Library` | Focused entry points, native Simscape Electrical assemblies, and curated shipping examples for power engineers.
+- **[mathworks/Design-motor-controllers-with-Simscape-Electrical](https://github.com/mathworks/Design-motor-controllers-with-Simscape-Electrical)** ![Stars](https://img.shields.io/github/stars/mathworks/Design-motor-controllers-with-Simscape-Electrical?style=flat-square&label=Stars)
+  - `MathWorks Official` `BLDC` `Motor Control` | Official Simscape Electrical guide implementing BLDC six-step commutation and PWM control.
+- **[mathworks/Battery-Pack-Model-Simscape](https://github.com/mathworks/Battery-Pack-Model-Simscape)** ![Stars](https://img.shields.io/github/stars/mathworks/Battery-Pack-Model-Simscape?style=flat-square&label=Stars)
+  - `MathWorks Official` `Battery Pack` `EKF/NN` | Automotive battery pack thermal model with EKF SoC estimation and neural-network temperature prediction.
+- **[MathWorks-Teaching-Resources/Battery-Systems](https://github.com/MathWorks-Teaching-Resources/Battery-Systems)** ![Stars](https://img.shields.io/github/stars/MathWorks-Teaching-Resources/Battery-Systems?style=flat-square&label=Stars)
+  - `MathWorks Official` `Teaching` `BMS` | Interactive live-script curriculum covering cell modeling, battery pack design, and BMS control.
 - **[ATayebi/GridFormingConverters](https://github.com/ATayebi/GridFormingConverters)** ![Stars](https://img.shields.io/github/stars/ATayebi/GridFormingConverters?style=flat-square&label=Stars)
   - `Simulink` `Grid-Forming` `IEEE 9-Bus` | MATLAB/Simulink benchmarks for Droop, Virtual Synchronous Machine (VSM), and dVOC grid-forming converter controls.
 
@@ -206,6 +226,10 @@ A curated list of open-source repositories covering **AI × Power Electronics / 
   - `Bench PSU` `Modular` `T&M` | Well-known open-source modular programmable bench power supply and test & measurement platform.
 - **[Staok/PowerBar](https://github.com/Staok/PowerBar)** ![Stars](https://img.shields.io/github/stars/Staok/PowerBar?style=flat-square&label=Stars)
   - `SMPS` `Chinese Community` `Simulations` | Popular open-source multi-output adjustable high-power SMPS with Multisim models, dual-loop control simulation, and schematics.
+- **[zeruns/Synchronous-Rectification-Buck-Boost-Digital-Power-Supply-Based-on-STM32](https://github.com/zeruns/Synchronous-Rectification-Buck-Boost-Digital-Power-Supply-Based-on-STM32)** ![Stars](https://img.shields.io/github/stars/zeruns/Synchronous-Rectification-Buck-Boost-Digital-Power-Supply-Based-on-STM32?style=flat-square&label=Stars)
+  - `450W` `STM32G4` `Sync Buck-Boost` | 450W synchronous rectification buck-boost digital power supply with PID control, OLED UI, and VOFA+ tuning.
+- **[Aleksei327/STM32G474-Power-Charger](https://github.com/Aleksei327/STM32G474-Power-Charger)** ![Stars](https://img.shields.io/github/stars/Aleksei327/STM32G474-Power-Charger?style=flat-square&label=Stars)
+  - `KiCad` `STM32G474` `Sync Buck` | Programmable high-current synchronous buck power supply and charger with KiCad hardware and STM32CubeIDE firmware.
 - **[LeoDJ/USB-C_PD_PSU](https://github.com/LeoDJ/USB-C_PD_PSU)** ![Stars](https://img.shields.io/github/stars/LeoDJ/USB-C_PD_PSU?style=flat-square&label=Stars)
   - `240W` `USB PD EPR` `Bidirectional` | Bidirectional buck-boost DC-DC converter targeting 240W USB PD EPR (48V/5A) across 5–60V.
 - **[Tim4769/usb-c-pd31-epr-charger](https://github.com/Tim4769/usb-c-pd31-epr-charger)** ![Stars](https://img.shields.io/github/stars/Tim4769/usb-c-pd31-epr-charger?style=flat-square&label=Stars)
@@ -215,10 +239,57 @@ A curated list of open-source repositories covering **AI × Power Electronics / 
 
 ---
 
-## Digital Power & Grid-Forming Control
+## Official Vendor SDKs & Reference Designs
+
+### Texas Instruments (TI)
+
+- **[TexasInstruments/c2000ware-core-sdk](https://github.com/TexasInstruments/c2000ware-core-sdk)** ![Stars](https://img.shields.io/github/stars/TexasInstruments/c2000ware-core-sdk?style=flat-square&label=Stars)
+  - `TI Official` `C2000` `Core SDK` | Core software development components for TI C2000 real-time digital power and motor control MCUs.
+- **[TexasInstruments/c2000ware-c2000-academy](https://github.com/TexasInstruments/c2000ware-c2000-academy)** ![Stars](https://img.shields.io/github/stars/TexasInstruments/c2000ware-c2000-academy?style=flat-square&label=Stars)
+  - `TI Official` `C2000` `Academy` | Official interactive lab exercises and training modules for C2000 real-time controllers.
+- **[TexasInstruments/c2000ware-FreeRTOS](https://github.com/TexasInstruments/c2000ware-FreeRTOS)** ![Stars](https://img.shields.io/github/stars/TexasInstruments/c2000ware-FreeRTOS?style=flat-square&label=Stars)
+  - `TI Official` `C2000` `FreeRTOS` | FreeRTOS kernel source, C2000 ports, and reference demo projects.
+- **[TexasInstruments/C2000-IDEA](https://github.com/TexasInstruments/C2000-IDEA)** ![Stars](https://img.shields.io/github/stars/TexasInstruments/C2000-IDEA?style=flat-square&label=Stars)
+  - `TI Official` `AI-Assisted` `VS Code/CCS` | Official C2000 IDE Assist extension offering AI-assisted device migration helpers and manual snippets.
+- **[TexasInstruments/motor-control-sdk](https://github.com/TexasInstruments/motor-control-sdk)** ![Stars](https://img.shields.io/github/stars/TexasInstruments/motor-control-sdk?style=flat-square&label=Stars)
+  - `TI Official` `Motor Control` `PRU-ICSS` | Real-time motor control libraries and sensing firmware for TI AM243x / AM263Px / AM261x devices.
+
+### STMicroelectronics (ST)
+
+- **[STMicroelectronics/STM32CubeG4](https://github.com/STMicroelectronics/STM32CubeG4)** ![Stars](https://img.shields.io/github/stars/STMicroelectronics/STM32CubeG4?style=flat-square&label=Stars)
+  - `ST Official` `STM32G4` `HRTIM` `B-G474E-DPOW1` | Complete STM32G4 firmware package featuring HRTIM synchronous buck/buck-boost and cycle-by-cycle current control examples for `B-G474E-DPOW1`.
+- **[STMicroelectronics/STM32CubeF3](https://github.com/STMicroelectronics/STM32CubeF3)** ![Stars](https://img.shields.io/github/stars/STMicroelectronics/STM32CubeF3?style=flat-square&label=Stars)
+  - `ST Official` `STM32F334` `HRTIM` | Complete STM32F3 firmware package covering the classic F334 HRTIM digital power series.
+- **[STMicroelectronics/stm32-mw-usbpd-core](https://github.com/STMicroelectronics/stm32-mw-usbpd-core)** ![Stars](https://img.shields.io/github/stars/STMicroelectronics/stm32-mw-usbpd-core?style=flat-square&label=Stars)
+  - `ST Official` `USB PD` `Stack` | Modular official STM32 USB Power Delivery core protocol stack.
+- **[STMicroelectronics/stm32-mw-usbpd-device-g4](https://github.com/STMicroelectronics/stm32-mw-usbpd-device-g4)** ![Stars](https://img.shields.io/github/stars/STMicroelectronics/stm32-mw-usbpd-device-g4?style=flat-square&label=Stars)
+  - `ST Official` `USB PD` `STM32G4` | Device-specific USB-PD middleware and PHY wrapper for STM32G4.
+
+### Infineon
+
+- **[Infineon/mtb-example-ce243361-ref_mtr_48v30a_psc3_gan](https://github.com/Infineon/mtb-example-ce243361-ref_mtr_48v30a_psc3_gan)** ![Stars](https://img.shields.io/github/stars/Infineon/mtb-example-ce243361-ref_mtr_48v30a_psc3_gan?style=flat-square&label=Stars)
+  - `Infineon Official` `GaN` `48V/30A` `PSoC Control` | 48V/30A motor control reference design pairing GaN power stages with PSoC Control MCUs.
+- **[Infineon/mtb-example-ce240243-foc-3-shunt](https://github.com/Infineon/mtb-example-ce240243-foc-3-shunt)** ![Stars](https://img.shields.io/github/stars/Infineon/mtb-example-ce240243-foc-3-shunt?style=flat-square&label=Stars)
+  - `Infineon Official` `3-Shunt FOC` `PSoC Control` | Official 3-shunt PMSM Field-Oriented Control example on PSoC Control MCUs.
+- **[Infineon/mtb-example-ce241001-pmsm-foc-sl](https://github.com/Infineon/mtb-example-ce241001-pmsm-foc-sl)** ![Stars](https://img.shields.io/github/stars/Infineon/mtb-example-ce241001-pmsm-foc-sl?style=flat-square&label=Stars)
+  - `Infineon Official` `XMC4400` `Sensorless FOC` | Sensorless PMSM FOC example for XMC MCUs using ModusToolbox.
+- **[Infineon/mtb-example-xmc48-pmsm-foc-sl](https://github.com/Infineon/mtb-example-xmc48-pmsm-foc-sl)** ![Stars](https://img.shields.io/github/stars/Infineon/mtb-example-xmc48-pmsm-foc-sl?style=flat-square&label=Stars)
+  - `Infineon Official` `XMC4800` `Sensorless FOC` | Sensorless PMSM FOC application guide and code for XMC4000/XMC4800.
+
+### Analog Devices (ADI)
+
+- **[analogdevicesinc/Linduino](https://github.com/analogdevicesinc/Linduino)** ![Stars](https://img.shields.io/github/stars/analogdevicesinc/Linduino?style=flat-square&label=Stars)
+  - `ADI Official` `LTSketchbook` `Eval Firmware` | Arduino-compatible firmware and driver library for Analog Devices power management, BMS, and converter evaluation boards.
+
+### Microchip
 
 - **[microchip-pic-avr-solutions/mchv230vac1.5kw-33ck64mc105-pmsm-foc-pll-pfc](https://github.com/microchip-pic-avr-solutions/mchv230vac1.5kw-33ck64mc105-pmsm-foc-pll-pfc)** ![Stars](https://img.shields.io/github/stars/microchip-pic-avr-solutions/mchv230vac1.5kw-33ck64mc105-pmsm-foc-pll-pfc?style=flat-square&label=Stars)
-  - `Vendor Ref` `1.5kW` `PFC+FOC` `dsPIC` | Official Microchip 230VAC/1.5kW reference design combining digital PFC and sensorless PMSM FOC.
+  - `Microchip Official` `1.5kW` `PFC+FOC` `dsPIC` | Official 230VAC/1.5kW reference design combining digital PFC and sensorless PMSM FOC.
+
+---
+
+## Digital Power & Grid-Forming Control
+
 - **[mathworks/FOC-of-PMSM](https://github.com/mathworks/FOC-of-PMSM)** ![Stars](https://img.shields.io/github/stars/mathworks/FOC-of-PMSM?style=flat-square&label=Stars)
   - `MBD` `Simulink` `C2000/STM32` | Production-intent Simulink models and embedded code generation templates for PMSM FOC.
 
