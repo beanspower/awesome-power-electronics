@@ -8,7 +8,7 @@
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg" alt="License: CC0-1.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"></a>
-  <img src="https://img.shields.io/badge/Repos-123%20Verified-00bcd4.svg" alt="Verified Repos">
+  <img src="https://img.shields.io/badge/Repos-129%20Verified-00bcd4.svg" alt="Verified Repos">
 </p>
 
 <p align="center">
@@ -23,7 +23,7 @@
 
 ```mermaid
 flowchart LR
-    AI["AI × Power Electronics\n(OpenPE / MCP / Code-as-Hardware / PINN)"]
+    AI["AI × Power Electronics\n(OpenPE / PWR_SIM_YS / MCP / Skills / PINN)"]
     SIM["仿真与环路计算\n(Pulsim / LTspice / QSPICE / PLECS / Simscape)"]
     MAG["磁性元件与 EM/EMI\n(OpenMagnetics / FEMMT / openEMS / emcvisual)"]
     EDA["开源 EDA 与 PCB\n(KiCad / Freerouting / KiBot / KiKit / LC2KiCad)"]
@@ -45,6 +45,7 @@ flowchart LR
 
 - [AI × 电力电子与 AI4EDA](#ai--电力电子与-ai4eda)
   - [AI 原生工作台、Agent 与 MCP](#ai-原生工作台agent-与-mcp)
+  - [AI Skills 与设计评审/工作流](#ai-skills-与设计评审工作流)
   - [代码即硬件（Code-as-Hardware）](#代码即硬件code-as-hardware)
   - [PINN / PANN、LLM 基准与磁学数据集](#pinn--pannllm-基准与磁学数据集)
 - [开源 EDA 与 PCB 工程生态](#开源-eda-与-pcb-工程生态)
@@ -86,10 +87,10 @@ flowchart LR
 
 - **[Open-Power-Electronics/OpenPE](https://github.com/Open-Power-Electronics/OpenPE)** ![Stars](https://img.shields.io/github/stars/Open-Power-Electronics/OpenPE?style=flat-square&label=Stars)
   - `AI原生工作台` `KiCad` `ngspice` `Pulsim` | 面向电力电子工程师的 AI 原生桌面工作台，围绕 KiCad 工程构建，内置 `ngspice` 瞬态仿真与 `Pulsim` 采样控制环路仿真，支持主流 AI Agent 协同设计。
+- **[yangshuai2022-star/PWR_SIM_YS](https://github.com/yangshuai2022-star/PWR_SIM_YS)** ![Stars](https://img.shields.io/github/stars/yangshuai2022-star/PWR_SIM_YS?style=flat-square&label=Stars)
+  - `AI原生平台` `变步长仿真` `Virtual FRA` `MCP` `Open-Core非商用免费` | AI 原生电力电子开发验证平台，含 DSP 外设层、Scope/Bode UI、C 控制代码仿真、AI Agent `mcp/` 与 15 个 TI 参考案例（非商用免费，商用需授权）。
 - **[mixelpixx/KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server)** ![Stars](https://img.shields.io/github/stars/mixelpixx/KiCAD-MCP-Server?style=flat-square&label=Stars)
   - `MCP` `KiCad` `端到端自动化` | 高星 KiCad MCP Server，让 AI 助手直接参与原理图设计、符号/封装生成、布线、ERC/DRC 校验与生产文件输出。
-- **[aklofas/kicad-happy](https://github.com/aklofas/kicad-happy)** ![Stars](https://img.shields.io/github/stars/aklofas/kicad-happy?style=flat-square&label=Stars)
-  - `Agent Skills` `Design Review` `EMC/SPICE/热` | 面向 KiCad 的 AI 编程助手技能集与自动设计审查流水线，将原理图/PCB 解析为结构化数据，并核对器件参数与 EMC/SPICE/热分析。
 - **[Seeed-Studio/kicad-mcp-server](https://github.com/Seeed-Studio/kicad-mcp-server)** ![Stars](https://img.shields.io/github/stars/Seeed-Studio/kicad-mcp-server?style=flat-square&label=Stars)
   - `MCP` `Seeed官方` `KiCad` | 矽递科技官方推出的 KiCad MCP Server，支持原理图/PCB 分析、引脚级网表追踪与无头设计检查。
 - **[oaslananka/kicad-mcp-pro](https://github.com/oaslananka/kicad-mcp-pro)** ![Stars](https://img.shields.io/github/stars/oaslananka/kicad-mcp-pro?style=flat-square&label=Stars)
@@ -102,6 +103,23 @@ flowchart LR
   - `MCP` `LTspice` `Ngspice` | 让 LLM 能够调用 LTspice 与 Ngspice 设计、仿真和分析 SPICE 电路的 MCP 服务器。
 - **[PINN-agent/PINN-trainer](https://github.com/PINN-agent/PINN-trainer)** ![Stars](https://img.shields.io/github/stars/PINN-agent/PINN-trainer?style=flat-square&label=Stars)
   - `PINN` `Agent` `RAG` | 探索使用 LLM + RAG 决策闭环自动配置与调优物理信息神经网络（PINN），应对损失不平衡与多尺度 PDE 求解问题。
+
+### AI Skills 与设计评审/工作流
+
+> 面向 Claude Code / Codex 等 AI 编程助手的领域技能包（Skills）与工程门禁工作流，聚焦拓扑识别、仿真排错、原理图评审与 EDA 制造交付。
+
+- **[aklofas/kicad-happy](https://github.com/aklofas/kicad-happy)** ![Stars](https://img.shields.io/github/stars/aklofas/kicad-happy?style=flat-square&label=Stars)
+  - `Agent Skills` `Design Review` `EMC/SPICE/热` | 面向 KiCad 的 AI 编程助手技能集与自动设计审查流水线，将原理图/PCB 解析为结构化数据，并核对器件参数与 EMC/SPICE/热分析。
+- **[npuzsy/simulink-power-electronics](https://github.com/npuzsy/simulink-power-electronics)** ![Stars](https://img.shields.io/github/stars/npuzsy/simulink-power-electronics?style=flat-square&label=Stars)
+  - `Apache-2.0` `Codex Skill` `Simulink/Simscape` | 面向 Simulink / Simscape Electrical 的电力电子 Skill，涵盖拓扑识别、控制链路与波形调试、布局走线优化与可复查仿真验证。
+- **[huanhyougo/matlab-power-electronics-skill](https://github.com/huanhyougo/matlab-power-electronics-skill)** ![Stars](https://img.shields.io/github/stars/huanhyougo/matlab-power-electronics-skill?style=flat-square&label=Stars)
+  - `Simulink Skill` `49个模型` `MATLAB MCP` | Claude Code / Codex 电力电子仿真 Skill，附带 49 个模型（DC-DC/逆变/PFC/LLC/DAB/PMSM/MMC/SOC 等）。*注：仓库未声明显式 License，且包含 `.exe` 二进制文件，运行前请自行核验。*
+- **[jackwang988/kicad-pcb-ai-workflow](https://github.com/jackwang988/kicad-pcb-ai-workflow)** ![Stars](https://img.shields.io/github/stars/jackwang988/kicad-pcb-ai-workflow?style=flat-square&label=Stars)
+  - `MIT` `KiCad` `DFX/NPI门禁` `Freerouting` | 规则约束下的 KiCad AI 电子设计工作流，涵盖 GND 优先铺铜、Freerouting 保护、原生 ERC/DRC、制造交付与单板验收记录。
+- **[jackwang988/jlceda-pcb-ai-workflow](https://github.com/jackwang988/jlceda-pcb-ai-workflow)** ![Stars](https://img.shields.io/github/stars/jackwang988/jlceda-pcb-ai-workflow?style=flat-square&label=Stars)
+  - `MIT` `嘉立创EDA专业版` `G1–G5门禁` | 面向 LCEDA / EasyEDA Pro 的 AI 设计流程与制板规范门禁 Skill，覆盖原理图规格检查、制板规则核对与 Gerber/BOM/坐标导出（离线仅依赖 Python 标准库）。
+- **[jackwang988/schematic-review-expert](https://github.com/jackwang988/schematic-review-expert)** ![Stars](https://img.shields.io/github/stars/jackwang988/schematic-review-expert?style=flat-square&label=Stars)
+  - `MIT` `原理图评审` `Python标准库` | 六阶段原理图辅助评审 Skill，按“图纸 → 连线 → 手册 → 证据”输出含位号、页码、规则依据与待确认项的结构化报告。
 
 ### 代码即硬件（Code-as-Hardware）
 
@@ -246,7 +264,7 @@ flowchart LR
 ### 环路补偿与电源计算器
 
 - **[yangshuai2022-star/power-design-toolkit](https://github.com/yangshuai2022-star/power-design-toolkit)** ![Stars](https://img.shields.io/github/stars/yangshuai2022-star/power-design-toolkit?style=flat-square&label=Stars)
-  - `Python` `2P2Z/3P3Z` `Type-II/III` `LLC/Flyback` | 电力电子综合设计与环路计算工具箱，覆盖 Buck/Boost/Flyback/LLC 解析模型、1P1Z/2P2Z/3P3Z/PI/PID 补偿器、Tustin 离散化及波特图/阶跃响应绘制。
+  - `GPL-3.0` `Python` `LLC/DAB/PFC` `C99代码生成` `Web/MCP` | 综合电力电子 CAE 与数字控制平台，串联 Power Stage、LLC、DAB、图腾柱/Vienna PFC、磁设计、FRA、1P1Z/2P2Z/3P3Z 补偿器、C99 代码生成、ngspice 验证与 Web/MCP 接口。
 - **[whileman133/fastZ](https://github.com/whileman133/fastZ)** ![Stars](https://img.shields.io/github/stars/whileman133/fastZ?style=flat-square&label=Stars)
   - `Python` `阻抗分析` `补偿器绘图` | 集总参数阻抗计算与频域绘图工具，适合分析开关电源输出阻抗及运放型 PID/超前滞后补偿网络。
 

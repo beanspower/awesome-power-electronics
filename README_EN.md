@@ -8,7 +8,7 @@
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg" alt="License: CC0-1.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"></a>
-  <img src="https://img.shields.io/badge/Repos-123%20Verified-00bcd4.svg" alt="Verified Repos">
+  <img src="https://img.shields.io/badge/Repos-129%20Verified-00bcd4.svg" alt="Verified Repos">
 </p>
 
 <p align="center">
@@ -23,7 +23,7 @@ A curated list of open-source repositories covering **AI × Power Electronics / 
 
 ```mermaid
 flowchart LR
-    AI["AI × Power Electronics\n(OpenPE / MCP / Code-as-Hardware / PINN)"]
+    AI["AI × Power Electronics\n(OpenPE / PWR_SIM_YS / MCP / Skills / PINN)"]
     SIM["Simulation & Loop Design\n(Pulsim / LTspice / QSPICE / PLECS / Simscape)"]
     MAG["Magnetics & EM/EMI\n(OpenMagnetics / FEMMT / openEMS / emcvisual)"]
     EDA["Open-Source EDA & PCB\n(KiCad / Freerouting / KiBot / KiKit / LC2KiCad)"]
@@ -45,6 +45,7 @@ flowchart LR
 
 - [AI × Power Electronics & AI4EDA](#ai--power-electronics--ai4eda)
   - [AI-Native Workbenches, Agents & MCP](#ai-native-workbenches-agents--mcp)
+  - [AI Skills, Design Review & Workflows](#ai-skills-design-review--workflows)
   - [Code-as-Hardware](#code-as-hardware)
   - [PINN / PANN, LLM Benchmarks & Magnetics Datasets](#pinn--pann-llm-benchmarks--magnetics-datasets)
 - [Open-Source EDA & PCB Ecosystem](#open-source-eda--pcb-ecosystem)
@@ -85,10 +86,10 @@ flowchart LR
 
 - **[Open-Power-Electronics/OpenPE](https://github.com/Open-Power-Electronics/OpenPE)** ![Stars](https://img.shields.io/github/stars/Open-Power-Electronics/OpenPE?style=flat-square&label=Stars)
   - `AI Workbench` `KiCad` `ngspice` `Pulsim` | AI-native desktop workbench for power electronics engineers built around KiCad files, bundling `ngspice` transient simulation, `Pulsim` sampled control-loop simulation, and AI agent integration.
+- **[yangshuai2022-star/PWR_SIM_YS](https://github.com/yangshuai2022-star/PWR_SIM_YS)** ![Stars](https://img.shields.io/github/stars/yangshuai2022-star/PWR_SIM_YS?style=flat-square&label=Stars)
+  - `AI Platform` `Variable-Step` `Virtual FRA` `MCP` `Non-Commercial` | Open-core variable-step power electronics simulator with DSP peripheral layer, Scope/Bode UI, C-code validation, AI Agent `mcp/`, and 15 TI reference demos (free for non-commercial use).
 - **[mixelpixx/KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server)** ![Stars](https://img.shields.io/github/stars/mixelpixx/KiCAD-MCP-Server?style=flat-square&label=Stars)
   - `MCP` `KiCad` `End-to-End` | Popular MCP server enabling AI assistants to interact with KiCad for schematic design, symbol/footprint generation, routing, ERC/DRC checks, and manufacturing outputs.
-- **[aklofas/kicad-happy](https://github.com/aklofas/kicad-happy)** ![Stars](https://img.shields.io/github/stars/aklofas/kicad-happy?style=flat-square&label=Stars)
-  - `Agent Skills` `Design Review` `EMC/SPICE/Thermal` | AI coding agent skills and automated design-review pipelines for KiCad that parse schematics/PCBs into structured data and cross-check EMC/SPICE/thermal behavior.
 - **[Seeed-Studio/kicad-mcp-server](https://github.com/Seeed-Studio/kicad-mcp-server)** ![Stars](https://img.shields.io/github/stars/Seeed-Studio/kicad-mcp-server?style=flat-square&label=Stars)
   - `MCP` `Seeed Official` `KiCad` | Official Seeed Studio MCP server for analyzing KiCad schematics/PCBs, tracing pin-level netlists, and running headless validations.
 - **[oaslananka/kicad-mcp-pro](https://github.com/oaslananka/kicad-mcp-pro)** ![Stars](https://img.shields.io/github/stars/oaslananka/kicad-mcp-pro?style=flat-square&label=Stars)
@@ -101,6 +102,23 @@ flowchart LR
   - `MCP` `LTspice` `Ngspice` | MCP server allowing LLMs to design, simulate, and analyze SPICE circuits using LTspice and Ngspice.
 - **[PINN-agent/PINN-trainer](https://github.com/PINN-agent/PINN-trainer)** ![Stars](https://img.shields.io/github/stars/PINN-agent/PINN-trainer?style=flat-square&label=Stars)
   - `PINN` `Agent` `RAG` | Agentic LLM + RAG workflow for configuring, tuning, and solving physics-informed neural network problems.
+
+### AI Skills, Design Review & Workflows
+
+> Domain-specific skills and gated engineering workflows for AI coding agents (Claude Code / Codex) covering topology recognition, debugging, schematic review, and EDA manufacturing handoff.
+
+- **[aklofas/kicad-happy](https://github.com/aklofas/kicad-happy)** ![Stars](https://img.shields.io/github/stars/aklofas/kicad-happy?style=flat-square&label=Stars)
+  - `Agent Skills` `Design Review` `EMC/SPICE/Thermal` | AI coding agent skills and automated design-review pipelines for KiCad that parse schematics/PCBs into structured data and cross-check EMC/SPICE/thermal behavior.
+- **[npuzsy/simulink-power-electronics](https://github.com/npuzsy/simulink-power-electronics)** ![Stars](https://img.shields.io/github/stars/npuzsy/simulink-power-electronics?style=flat-square&label=Stars)
+  - `Apache-2.0` `Codex Skill` `Simulink/Simscape` | Power-electronics skill for Simulink/Simscape Electrical covering topology recognition, signal/control debugging, layout cleanup, and simulation evidence.
+- **[huanhyougo/matlab-power-electronics-skill](https://github.com/huanhyougo/matlab-power-electronics-skill)** ![Stars](https://img.shields.io/github/stars/huanhyougo/matlab-power-electronics-skill?style=flat-square&label=Stars)
+  - `Simulink Skill` `49 Models` `MATLAB MCP` | Claude Code/Codex skill bundling 49 Simulink models across DC-DC, inverters, PFC, LLC, DAB, PMSM, MMC, and SOC estimation. *Note: no explicit license; includes a prebuilt `.exe` binary—verify before running.*
+- **[jackwang988/kicad-pcb-ai-workflow](https://github.com/jackwang988/kicad-pcb-ai-workflow)** ![Stars](https://img.shields.io/github/stars/jackwang988/kicad-pcb-ai-workflow?style=flat-square&label=Stars)
+  - `MIT` `KiCad` `DFX/NPI Gates` `Freerouting` | Rule-constrained KiCad AI design workflow featuring GND-first copper pour, Freerouting protection, native ERC/DRC, and fabrication handoff.
+- **[jackwang988/jlceda-pcb-ai-workflow](https://github.com/jackwang988/jlceda-pcb-ai-workflow)** ![Stars](https://img.shields.io/github/stars/jackwang988/jlceda-pcb-ai-workflow?style=flat-square&label=Stars)
+  - `MIT` `JLCEDA/EasyEDA Pro` `G1–G5 Gates` | AI-agent workflow wrapping schematic checks, JLCPCB process gates, and Gerber/BOM/CPL export for EasyEDA Pro (stdlib-only offline checks).
+- **[jackwang988/schematic-review-expert](https://github.com/jackwang988/schematic-review-expert)** ![Stars](https://img.shields.io/github/stars/jackwang988/schematic-review-expert?style=flat-square&label=Stars)
+  - `MIT` `Schematic Review` `Python stdlib` | Six-stage schematic review skill producing structured, evidence-backed reports with designators, sheet numbers, and datasheet citations.
 
 ### Code-as-Hardware
 
@@ -245,7 +263,7 @@ flowchart LR
 ### Loop Compensation & Power Calculators
 
 - **[yangshuai2022-star/power-design-toolkit](https://github.com/yangshuai2022-star/power-design-toolkit)** ![Stars](https://img.shields.io/github/stars/yangshuai2022-star/power-design-toolkit?style=flat-square&label=Stars)
-  - `Python` `2P2Z/3P3Z` `Type-II/III` `LLC/Flyback` | Analytical power-stage and control-loop toolkit supporting 1P1Z/2P2Z/3P3Z/PI/PID compensators, Tustin discretization, and Bode/step plots.
+  - `GPL-3.0` `Python` `LLC/DAB/PFC` `C99 Codegen` `Web/MCP` | Comprehensive power-electronics CAE toolkit connecting Power Stage, LLC, DAB, Totem-Pole/Vienna PFC, magnetics, FRA, 1P1Z/2P2Z/3P3Z control, C99 codegen, ngspice verification, and Web/MCP interfaces.
 - **[whileman133/fastZ](https://github.com/whileman133/fastZ)** ![Stars](https://img.shields.io/github/stars/whileman133/fastZ?style=flat-square&label=Stars)
   - `Python` `Impedance` `Compensator` | Lumped-element impedance calculator and frequency-domain plotter for SMPS output impedance and op-amp compensator networks.
 
