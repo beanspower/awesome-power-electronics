@@ -8,14 +8,14 @@
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg" alt="License: CC0-1.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"></a>
-  <img src="https://img.shields.io/badge/Repos-144%20Verified-00bcd4.svg" alt="Verified Repos">
+  <img src="https://img.shields.io/badge/Repos-161%20Verified-00bcd4.svg" alt="Verified Repos">
 </p>
 
 <p align="center">
   <a href="README.md">中文</a> | <a href="README_EN.md">English</a>
 </p>
 
-精选**泛电力电子**领域高质量开源项目，覆盖 **AI × 电力电子 / AI4EDA**、**开源 EDA 与 PCB 生态**、**电源仿真引擎与模型库（LTspice / QSPICE / PLECS / Simulink / SPICE）**、**环路补偿与计算器**、**磁性元件**、**开关电源硬件与 USB PD**、**原厂官方 SDK**、**数字电源**、**电机驱动**、**光储/BMS** 以及 **仪器自动化控制 / 示波器与逻辑分析仪生态**。
+精选**泛电力电子**领域高质量开源项目，覆盖 **AI × 电力电子 / AI4EDA**、**开源 EDA 与 PCB 生态**、**PMIC / 模拟与数字 IC 设计**、**电源仿真引擎与模型库（LTspice / QSPICE / PLECS / Simulink / SPICE）**、**环路补偿与计算器**、**磁性元件**、**开关电源硬件与 USB PD**、**原厂官方 SDK**、**数字电源**、**控制理论与 MPC**、**电机驱动**、**光储/BMS** 以及 **仪器自动化控制 / 示波器与逻辑分析仪生态**。
 
 > **收录原则**：重质不重量、面向工程落地与科研复现、尽量标注工具链/完整度与核心标签，避免沦为“死链书签夹”。欢迎通过 Issue 或 PR 补充你验证过的优秀项目！
 
@@ -27,16 +27,19 @@ flowchart LR
     SIM["仿真与环路计算\n(Pulsim / LTspice / QSPICE / PLECS / Simscape)"]
     MAG["磁性元件与 EM/EMI\n(OpenMagnetics / FEMMT / openEMS / emcvisual)"]
     EDA["开源 EDA 与 PCB\n(KiCad / Freerouting / KiBot / KiKit / LC2KiCad)"]
+    IC["PMIC / 模拟与数字 IC\n(SKY130 / xschem / OpenLane / Yosys / Verilator)"]
     CTRL["控制理论与算法\n(python-control / CasADi / OSQP / acados)"]
     HW["电源硬件 / 数字电源 / 电驱 / BMS\n(USB PD / STM32G4 / TI C2000 / FOC / foxBMS)"]
     ATE["仪器自动化与调试测试\n(PyVISA / SCPI / OpenHTF / Sigrok / ngscopeclient)"]
 
     AI --> SIM
     AI --> EDA
+    AI --> IC
     AI --> ATE
     SIM --> MAG
     SIM --> CTRL
     MAG --> EDA
+    IC --> HW
     CTRL --> HW
     EDA --> HW
     HW --> ATE
@@ -56,6 +59,10 @@ flowchart LR
   - [KiCad 自动化、布线、打板与可视化](#kicad-自动化布线打板与可视化)
   - [硬件设计清单与工程规范](#硬件设计清单与工程规范)
   - [电磁场、寄生参数与多物理场仿真（EM / EMI / 热）](#电磁场寄生参数与多物理场仿真em--emi--热)
+- [电源管理芯片（PMIC）、模拟与数字 IC 设计](#电源管理芯片pmic模拟与数字-ic-设计)
+  - [开源 IC 工具链与 PDK](#开源-ic-工具链与-pdk)
+  - [PMIC / 模拟电路设计（LDO、带隙基准与 IP）](#pmic--模拟电路设计ldo带隙基准与-ip)
+  - [数字电路设计、RTL 与 FPGA 工具链](#数字电路设计rtl-与-fpga-工具链)
 - [电源仿真引擎与模型库](#电源仿真引擎与模型库)
   - [通用开源仿真器与 Python 接口](#通用开源仿真器与-python-接口)
   - [LTspice 电源模型库](#ltspice-电源模型库)
@@ -209,6 +216,53 @@ flowchart LR
   - `3D寄生电感` `电阻提取` `MIT经典` | 源自 MIT 的准静态 3D 导体电感与电阻提取金标准，适合分析母排、功率回路与高频变压器寄生参数。
 - **[ElmerCSC/elmerfem](https://github.com/ElmerCSC/elmerfem)** ![Stars](https://img.shields.io/github/stars/ElmerCSC/elmerfem?style=flat-square&label=Stars)
   - `多物理场FEM` `电热磁耦合` `开源求解器` | 开源多物理场有限元套件，常用于大功率器件、磁件与散热结构的电-热-磁耦合分析。
+
+---
+
+## 电源管理芯片（PMIC）、模拟与数字 IC 设计
+
+### 开源 IC 工具链与 PDK
+
+- **[iic-jku/IIC-OSIC-TOOLS](https://github.com/iic-jku/IIC-OSIC-TOOLS)** ![Stars](https://img.shields.io/github/stars/iic-jku/IIC-OSIC-TOOLS?style=flat-square&label=Stars)
+  - `一站式Docker` `模拟/数字IC` `SKY130/IHP/GF180` | 约翰内斯开普勒大学维护的全能开源 IC 设计容器，预装 Xschem、Ngspice、Magic、KLayout、OpenLane、OpenROAD 及主流开源 PDK。
+- **[google/skywater-pdk](https://github.com/google/skywater-pdk)** ![Stars](https://img.shields.io/github/stars/google/skywater-pdk?style=flat-square&label=Stars)
+  - `开源PDK` `130nm CMOS` `Google/SkyWater` | 里程碑式的可流片开源 130nm CMOS 工艺设计套件（SKY130），支撑大量开源 PMIC / LDO / 带隙基准实验。
+- **[IHP-GmbH/IHP-Open-PDK](https://github.com/IHP-GmbH/IHP-Open-PDK)** ![Stars](https://img.shields.io/github/stars/IHP-GmbH/IHP-Open-PDK?style=flat-square&label=Stars)
+  - `开源PDK` `130nm SiGe BiCMOS` `模拟/RF` | IHP 开源 130nm SiGe BiCMOS PDK，非常适合高性能模拟、混合信号与射频电路设计。
+- **[StefanSchippers/xschem](https://github.com/StefanSchippers/xschem)** ![Stars](https://img.shields.io/github/stars/StefanSchippers/xschem?style=flat-square&label=Stars)
+  - `原理图捕获` `Ngspice/Xyce` `模拟IC` | 开源模拟/混合信号 IC 设计最主流的层次化原理图编辑器，无缝导出 Ngspice / Xyce 网表。
+- **[The-OpenROAD-Project/OpenROAD](https://github.com/The-OpenROAD-Project/OpenROAD)** ![Stars](https://img.shields.io/github/stars/The-OpenROAD-Project/OpenROAD?style=flat-square&label=Stars)
+  - `数字ASIC` `RTL-to-GDSII` `开源EDA` | 开源全流程数字 IC 实现工具，涵盖综合、布局规划、时钟树综合、布线与签核。
+- **[The-OpenROAD-Project/OpenLane](https://github.com/The-OpenROAD-Project/OpenLane)** ![Stars](https://img.shields.io/github/stars/The-OpenROAD-Project/OpenLane?style=flat-square&label=Stars)
+  - `自动化流片` `RTL-to-GDSII` | 基于 OpenROAD、Yosys、Magic、KLayout、Netgen 构建的自动化数字 ASIC 实现流程。
+
+### PMIC / 模拟电路设计（LDO、带隙基准与 IP）
+
+- **[shalan/Awesome-Sky130-IPs](https://github.com/shalan/Awesome-Sky130-IPs)** ![Stars](https://img.shields.io/github/stars/shalan/Awesome-Sky130-IPs?style=flat-square&label=Stars)
+  - `IP合集` `LDO/Buck/BGR` `SKY130` | 精选 SKY130 开源模拟与数字 IP 清单，涵盖 1.8V/3.3V LDO、Buck 变换器、带隙基准与数据转换器。
+- **[ChrisZonghaoLi/sky130_ldo_rl](https://github.com/ChrisZonghaoLi/sky130_ldo_rl)** ![Stars](https://img.shields.io/github/stars/ChrisZonghaoLi/sky130_ldo_rl?style=flat-square&label=Stars)
+  - `AI×PMIC` `LDO` `RL+GNN` `SKY130` | 结合强化学习（RL）与图神经网络（GNN）在 SKY130 工艺下自动优化 LDO 架构的开源代码。
+- **[johnkustin/bandgapReferenceCircuit](https://github.com/johnkustin/bandgapReferenceCircuit)** ![Stars](https://img.shields.io/github/stars/johnkustin/bandgapReferenceCircuit?style=flat-square&label=Stars)
+  - `带隙基准` `CTAT/PTAT` `SKY130` | 基于 SKY130 的带隙电压基准核心电路实现与 CTAT/PTAT 分析。
+- **[vsdip/avsdbgp_3v3_sky130_v1](https://github.com/vsdip/avsdbgp_3v3_sky130_v1)** ![Stars](https://img.shields.io/github/stars/vsdip/avsdbgp_3v3_sky130_v1?style=flat-square&label=Stars)
+  - `3.3V BGR` `前仿/后仿` `SKY130` | 通用 3.3V 带隙基准开源前/后仿真验证工作区。
+- **[piyushgos21/sky130-analog-design](https://github.com/piyushgos21/sky130-analog-design)** ![Stars](https://img.shields.io/github/stars/piyushgos21/sky130-analog-design?style=flat-square&label=Stars)
+  - `全定制模拟` `电流镜/运放` `Xschem+Magic` | 演示从 MOS 特性分析、电流镜到运放的全定制模拟 IC 开源流程（Xschem / Ngspice / Magic / Netgen）。
+
+### 数字电路设计、RTL 与 FPGA 工具链
+
+- **[YosysHQ/yosys](https://github.com/YosysHQ/yosys)** ![Stars](https://img.shields.io/github/stars/YosysHQ/yosys?style=flat-square&label=Stars)
+  - `RTL综合` `Verilog` `FPGA/ASIC` | 开源硬件综合工具链基石，广泛用于数字电源控制逻辑/PWM/状态机的 FPGA 与 ASIC 综合。
+- **[YosysHQ/nextpnr](https://github.com/YosysHQ/nextpnr)** ![Stars](https://img.shields.io/github/stars/YosysHQ/nextpnr?style=flat-square&label=Stars)
+  - `FPGA布局布线` `开源工具链` | 跨平台、厂商中立的开源 FPGA 布局布线工具。
+- **[verilator/verilator](https://github.com/verilator/verilator)** ![Stars](https://img.shields.io/github/stars/verilator/verilator?style=flat-square&label=Stars)
+  - `SystemVerilog` `高速仿真` `Lint` | 将 Verilog/SystemVerilog 编译为 C++/SystemC 的超高速开源仿真器与静态检查工具。
+- **[steveicarus/iverilog](https://github.com/steveicarus/iverilog)** ![Stars](https://img.shields.io/github/stars/steveicarus/iverilog?style=flat-square&label=Stars)
+  - `Verilog` `轻量仿真` `IEEE 1364` | 经典轻量级开源 Verilog 仿真器，适合教学与日常 RTL 模块快速验证。
+- **[cocotb/cocotb](https://github.com/cocotb/cocotb)** ![Stars](https://img.shields.io/github/stars/cocotb/cocotb?style=flat-square&label=Stars)
+  - `Python验证` `Testbench` `RTL` | 基于 Python 协程的 RTL 协同仿真验证框架，非常适合将数字控制算法验证接入 pytest / CI。
+- **[amaranth-lang/amaranth](https://github.com/amaranth-lang/amaranth)** ![Stars](https://img.shields.io/github/stars/amaranth-lang/amaranth?style=flat-square&label=Stars)
+  - `Python HDL` `现代数字设计` | 基于 Python 的现代硬件描述语言与工具链（原 nMigen），易于生成参数化数字电源外设与控制器。
 
 ---
 

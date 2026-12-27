@@ -26,6 +26,7 @@ body:
         - 代码即硬件 (Code-as-Hardware)
         - PINN / PANN / LLM 基准 / 数据集
         - 开源 EDA 与 PCB 工程生态
+        - 电源管理芯片 (PMIC) / 模拟与数字 IC 设计
         - 仿真引擎与模型库 (SPICE / LTspice / QSPICE / PLECS / Simulink)
         - 磁性元件设计与标准
         - 开源电源硬件与 USB PD

@@ -8,14 +8,14 @@
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg" alt="License: CC0-1.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"></a>
-  <img src="https://img.shields.io/badge/Repos-144%20Verified-00bcd4.svg" alt="Verified Repos">
+  <img src="https://img.shields.io/badge/Repos-161%20Verified-00bcd4.svg" alt="Verified Repos">
 </p>
 
 <p align="center">
   <a href="README.md">中文</a> | <a href="README_EN.md">English</a>
 </p>
 
-A curated list of open-source repositories covering **AI × Power Electronics / AI4EDA**, **open-source EDA & PCB ecosystems**, **simulation engines & model libraries (LTspice / QSPICE / PLECS / Simulink / SPICE)**, **control-loop calculators**, **magnetics**, **power supply hardware & USB PD**, **official vendor SDKs**, **digital power**, **motor drives**, **renewables/BMS**, and **instrument automation / oscilloscope & logic analyzer ecosystems**.
+A curated list of open-source repositories covering **AI × Power Electronics / AI4EDA**, **open-source EDA & PCB ecosystems**, **PMIC / analog & digital IC design**, **simulation engines & model libraries (LTspice / QSPICE / PLECS / Simulink / SPICE)**, **control-loop calculators**, **magnetics**, **power supply hardware & USB PD**, **official vendor SDKs**, **digital power**, **control theory & MPC**, **motor drives**, **renewables/BMS**, and **instrument automation / oscilloscope & logic analyzer ecosystems**.
 
 > **Curation Principles**: Quality over quantity, practical reproducibility, clear tool/maturity tags, and active link maintenance. Contributions via Issues or Pull Requests are warmly welcome!
 
@@ -27,16 +27,19 @@ flowchart LR
     SIM["Simulation & Loop Design\n(Pulsim / LTspice / QSPICE / PLECS / Simscape)"]
     MAG["Magnetics & EM/EMI\n(OpenMagnetics / FEMMT / openEMS / emcvisual)"]
     EDA["Open-Source EDA & PCB\n(KiCad / Freerouting / KiBot / KiKit / LC2KiCad)"]
+    IC["PMIC / Analog & Digital IC\n(SKY130 / xschem / OpenLane / Yosys / Verilator)"]
     CTRL["Control Theory & MPC\n(python-control / CasADi / OSQP / acados)"]
     HW["Hardware / Digital Power / Drives / BMS\n(USB PD / STM32G4 / TI C2000 / FOC / foxBMS)"]
     ATE["Lab Automation & Debug\n(PyVISA / SCPI / OpenHTF / Sigrok / ngscopeclient)"]
 
     AI --> SIM
     AI --> EDA
+    AI --> IC
     AI --> ATE
     SIM --> MAG
     SIM --> CTRL
     MAG --> EDA
+    IC --> HW
     CTRL --> HW
     EDA --> HW
     HW --> ATE
@@ -56,6 +59,10 @@ flowchart LR
   - [KiCad Automation, Routing, Manufacturing & Viewers](#kicad-automation-routing-manufacturing--viewers)
   - [Hardware Design Checklists & Guidelines](#hardware-design-checklists--guidelines)
   - [Electromagnetics, Parasitics & Multiphysics (EM / EMI / Thermal)](#electromagnetics-parasitics--multiphysics-em--emi--thermal)
+- [PMIC, Analog & Digital IC Design](#pmic-analog--digital-ic-design)
+  - [Open-Source IC Toolchains & PDKs](#open-source-ic-toolchains--pdks)
+  - [PMIC & Analog IC Blocks (LDO, Bandgap & IPs)](#pmic--analog-ic-blocks-ldo-bandgap--ips)
+  - [Digital IC, RTL & FPGA Toolchains](#digital-ic-rtl--fpga-toolchains)
 - [Simulation Engines & Model Libraries](#simulation-engines--model-libraries)
   - [General Open-Source Simulators & Python APIs](#general-open-source-simulators--python-apis)
   - [LTspice Power Models](#ltspice-power-models)
@@ -208,6 +215,53 @@ flowchart LR
   - `3D Inductance` `Resistance` `MIT` | Classic MIT quasi-static 3D inductance and resistance extractor ideal for busbars, loops, and magnetics parasitics.
 - **[ElmerCSC/elmerfem](https://github.com/ElmerCSC/elmerfem)** ![Stars](https://img.shields.io/github/stars/ElmerCSC/elmerfem?style=flat-square&label=Stars)
   - `Multiphysics FEM` `Electro-Thermal-Mag` | Open-source multiphysics FEM suite widely used for coupled electro-thermal and magnetodynamic simulations.
+
+---
+
+## PMIC, Analog & Digital IC Design
+
+### Open-Source IC Toolchains & PDKs
+
+- **[iic-jku/IIC-OSIC-TOOLS](https://github.com/iic-jku/IIC-OSIC-TOOLS)** ![Stars](https://img.shields.io/github/stars/iic-jku/IIC-OSIC-TOOLS?style=flat-square&label=Stars)
+  - `All-in-One Docker` `Analog/Digital IC` `PDKs` | Comprehensive container image bundling Xschem, Ngspice, Magic, KLayout, OpenLane, OpenROAD, and open PDKs (SKY130/GF180/IHP).
+- **[google/skywater-pdk](https://github.com/google/skywater-pdk)** ![Stars](https://img.shields.io/github/stars/google/skywater-pdk?style=flat-square&label=Stars)
+  - `Open PDK` `130nm CMOS` `Google/SkyWater` | Landmark manufacturable open-source 130nm CMOS PDK powering open PMIC, LDO, and bandgap designs.
+- **[IHP-GmbH/IHP-Open-PDK](https://github.com/IHP-GmbH/IHP-Open-PDK)** ![Stars](https://img.shields.io/github/stars/IHP-GmbH/IHP-Open-PDK?style=flat-square&label=Stars)
+  - `Open PDK` `130nm SiGe BiCMOS` `Analog/RF` | Open-source 130nm SiGe BiCMOS PDK tailored for analog, mixed-signal, and RF IC design.
+- **[StefanSchippers/xschem](https://github.com/StefanSchippers/xschem)** ![Stars](https://img.shields.io/github/stars/StefanSchippers/xschem?style=flat-square&label=Stars)
+  - `Schematic Capture` `Ngspice/Xyce` `Analog IC` | Widely used open-source hierarchical schematic editor exporting netlists for Ngspice and Xyce.
+- **[The-OpenROAD-Project/OpenROAD](https://github.com/The-OpenROAD-Project/OpenROAD)** ![Stars](https://img.shields.io/github/stars/The-OpenROAD-Project/OpenROAD?style=flat-square&label=Stars)
+  - `Digital ASIC` `RTL-to-GDSII` | Autonomous full-flow open-source digital IC implementation engine from synthesis to signoff.
+- **[The-OpenROAD-Project/OpenLane](https://github.com/The-OpenROAD-Project/OpenLane)** ![Stars](https://img.shields.io/github/stars/The-OpenROAD-Project/OpenLane?style=flat-square&label=Stars)
+  - `Automated Flow` `RTL-to-GDSII` | Turnkey digital ASIC tapeout flow orchestrating OpenROAD, Yosys, Magic, KLayout, and Netgen.
+
+### PMIC & Analog IC Blocks (LDO, Bandgap & IPs)
+
+- **[shalan/Awesome-Sky130-IPs](https://github.com/shalan/Awesome-Sky130-IPs)** ![Stars](https://img.shields.io/github/stars/shalan/Awesome-Sky130-IPs?style=flat-square&label=Stars)
+  - `IP List` `LDO/Buck/BGR` `SKY130` | Curated directory of open-source SKY130 analog and digital IPs including LDOs, buck converters, bandgaps, and converters.
+- **[ChrisZonghaoLi/sky130_ldo_rl](https://github.com/ChrisZonghaoLi/sky130_ldo_rl)** ![Stars](https://img.shields.io/github/stars/ChrisZonghaoLi/sky130_ldo_rl?style=flat-square&label=Stars)
+  - `AI×PMIC` `LDO` `RL+GNN` `SKY130` | Reinforcement learning and GNN optimization framework for LDO design in SKY130.
+- **[johnkustin/bandgapReferenceCircuit](https://github.com/johnkustin/bandgapReferenceCircuit)** ![Stars](https://img.shields.io/github/stars/johnkustin/bandgapReferenceCircuit?style=flat-square&label=Stars)
+  - `Bandgap` `CTAT/PTAT` `SKY130` | Open-source bandgap voltage reference core with CTAT/PTAT analysis on SKY130.
+- **[vsdip/avsdbgp_3v3_sky130_v1](https://github.com/vsdip/avsdbgp_3v3_sky130_v1)** ![Stars](https://img.shields.io/github/stars/vsdip/avsdbgp_3v3_sky130_v1?style=flat-square&label=Stars)
+  - `3.3V BGR` `Pre/Post-Layout` `SKY130` | Pre-layout and post-layout verification workspace for a 3.3V bandgap voltage reference.
+- **[piyushgos21/sky130-analog-design](https://github.com/piyushgos21/sky130-analog-design)** ![Stars](https://img.shields.io/github/stars/piyushgos21/sky130-analog-design?style=flat-square&label=Stars)
+  - `Full-Custom` `Op-Amp/Current Mirror` | Practical full-custom analog IC tutorials using Xschem, Ngspice, Magic, and Netgen on SKY130.
+
+### Digital IC, RTL & FPGA Toolchains
+
+- **[YosysHQ/yosys](https://github.com/YosysHQ/yosys)** ![Stars](https://img.shields.io/github/stars/YosysHQ/yosys?style=flat-square&label=Stars)
+  - `RTL Synthesis` `Verilog` `FPGA/ASIC` | Core open-source Verilog RTL synthesis suite for digital power controllers, PWM, and ASICs.
+- **[YosysHQ/nextpnr](https://github.com/YosysHQ/nextpnr)** ![Stars](https://img.shields.io/github/stars/YosysHQ/nextpnr?style=flat-square&label=Stars)
+  - `FPGA P&R` `Portable` | Portable, vendor-neutral open-source FPGA place-and-route tool.
+- **[verilator/verilator](https://github.com/verilator/verilator)** ![Stars](https://img.shields.io/github/stars/verilator/verilator?style=flat-square&label=Stars)
+  - `SystemVerilog` `Fast Sim` `Lint` | High-speed open-source simulator and linter compiling Verilog/SystemVerilog into C++/SystemC.
+- **[steveicarus/iverilog](https://github.com/steveicarus/iverilog)** ![Stars](https://img.shields.io/github/stars/steveicarus/iverilog?style=flat-square&label=Stars)
+  - `Verilog` `Simulation` `IEEE 1364` | Lightweight open-source Verilog simulator ideal for fast RTL unit checks.
+- **[cocotb/cocotb](https://github.com/cocotb/cocotb)** ![Stars](https://img.shields.io/github/stars/cocotb/cocotb?style=flat-square&label=Stars)
+  - `Python TB` `RTL Verification` | Coroutine-based Python verification framework for RTL simulations and CI integration.
+- **[amaranth-lang/amaranth](https://github.com/amaranth-lang/amaranth)** ![Stars](https://img.shields.io/github/stars/amaranth-lang/amaranth?style=flat-square&label=Stars)
+  - `Python HDL` `Modern RTL` | Modern Python-based hardware definition language and toolchain (formerly nMigen).
 
 ---
 
