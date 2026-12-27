@@ -1,0 +1,58 @@
+name: 推荐资源 / Submit a Resource
+description: 推荐一个优质的电力电子、电源或 AI × 电力电子开源项目 / 工具
+title: "[Resource]: "
+labels: ["resource-submission"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: 项目名称 / Project Name
+      placeholder: owner/repo
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: 项目链接 / URL
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 所属分类 / Category
+      options:
+        - AI × 电力电子 / AI4EDA / MCP / Agent
+        - 代码即硬件 (Code-as-Hardware)
+        - PINN / PANN / LLM 基准 / 数据集
+        - 仿真、建模与自动计算工具
+        - 磁性元件设计与标准
+        - 开源电源硬件
+        - 数字电源与构网/并网控制
+        - 电机驱动与电驱生态
+        - 新能源、储能与 BMS
+        - 学习资料、课程笔记与元合集
+        - 其他 (请补充说明)
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: 关键标签 / Tags
+      placeholder: 例如：LLC, KiCad, STM32G4, 含PCB, 含源码, 含实测波形
+  - type: textarea
+    id: description
+    attributes:
+      label: 一句话介绍与推荐理由 / Description & Why It's Awesome
+      placeholder: 简要说明核心功能、拓扑/功率等级、工具链，以及是否亲自复现或使用过。
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认 / Checklist
+      options:
+        - label: 该链接公开可访问且无强制付费墙
+          required: true
+        - label: 我已确认仓库中尚未收录该项目
+          required: true

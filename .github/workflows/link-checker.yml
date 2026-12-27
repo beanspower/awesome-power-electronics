@@ -1,0 +1,42 @@
+name: Link Checker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "README.md"
+      - "README_EN.md"
+      - "CONTRIBUTING.md"
+  pull_request:
+    branches: [main]
+    paths:
+      - "README.md"
+      - "README_EN.md"
+      - "CONTRIBUTING.md"
+  schedule:
+    # Run every Monday at 02:00 UTC
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  link-checker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check links with Lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --verbose
+            --no-progress
+            --accept 200..299,429
+            --exclude 'img\.shields\.io'
+            --exclude 'awesome\.re'
+            --exclude 'licensebuttons\.net'
+            ./README.md ./README_EN.md ./CONTRIBUTING.md
+          fail: true
