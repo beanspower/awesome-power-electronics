@@ -6,7 +6,7 @@
 
 [中文](README.md) | [English](README_EN.md)
 
-精选**泛电力电子**领域高质量开源项目，覆盖 **AI × 电力电子 / AI4EDA**、**开源 EDA 与 PCB 生态**、**电源仿真引擎与模型库（LTspice / QSPICE / PLECS / Simulink / SPICE）**、**磁性元件**、**开关电源硬件与 USB PD**、**数字电源**、**电机驱动**及**光储/BMS**。
+精选**泛电力电子**领域高质量开源项目，覆盖 **AI × 电力电子 / AI4EDA**、**开源 EDA 与 PCB 生态**、**电源仿真引擎与模型库（LTspice / QSPICE / PLECS / Simulink / SPICE）**、**磁性元件**、**开关电源硬件与 USB PD**、**原厂官方 SDK**、**数字电源**、**电机驱动**、**光储/BMS** 以及 **仪器自动化控制与 ATE（VISA / SCPI）**。
 
 > **收录原则**：重质不重量、面向工程落地与科研复现、尽量标注工具链/完整度与核心标签，避免沦为“死链书签夹”。欢迎通过 Issue 或 PR 补充你验证过的优秀项目！
 
@@ -39,6 +39,10 @@
 - [数字电源与构网/并网控制](#数字电源与构网并网控制)
 - [电机驱动与电驱生态](#电机驱动与电驱生态)
 - [新能源、储能与 BMS](#新能源储能与-bms)
+- [仪器自动化控制与 ATE 测试（VISA / SCPI）](#仪器自动化控制与-ate-测试visa--scpi)
+  - [VISA / SCPI 控制与自动测试框架](#visa--scpi-控制与自动测试框架)
+  - [AI × 实验室仪器（MCP）](#ai--实验室仪器mcp)
+  - [仪器端 SCPI 解析与常用电源上位机](#仪器端-scpi-解析与常用电源上位机)
 - [学习资料、课程笔记与元合集](#学习资料课程笔记与元合集)
 - [国内生态与待补充方向](#国内生态与待补充方向)
 - [参与贡献](#参与贡献)
@@ -319,6 +323,53 @@
   - `BMS` `bq769x0/bq769x2` `开源固件` | 面向中小功率储能电池组的开源 BMS 固件项目。
 - **[owntech](https://github.com/owntech)**
   - `模块化变换器` `智能微网` `教学/科研` | 面向可再生能源与微电网研究的可堆叠模块化开源电力电子硬件与软件生态。
+
+---
+
+## 仪器自动化控制与 ATE 测试（VISA / SCPI）
+
+### VISA / SCPI 控制与自动测试框架
+
+- **[pyvisa/pyvisa](https://github.com/pyvisa/pyvisa)** ![Stars](https://img.shields.io/github/stars/pyvisa/pyvisa?style=flat-square&label=Stars)
+  - `Python` `VISA` `GPIB/USB/LAN/串口` | Python 仪器控制事实标准，封装 VISA 库以统一控制电源、电子负载、示波器与万用表。
+- **[pyvisa/pyvisa-py](https://github.com/pyvisa/pyvisa-py)** ![Stars](https://img.shields.io/github/stars/pyvisa/pyvisa-py?style=flat-square&label=Stars)
+  - `纯Python后端` `免NI-VISA` | PyVISA 的纯 Python 后端实现，无需安装庞大的 NI-VISA 驱动即可通过 USB/TCPIP/串口通信。
+- **[pymeasure/pymeasure](https://github.com/pymeasure/pymeasure)** ![Stars](https://img.shields.io/github/stars/pymeasure/pymeasure?style=flat-square&label=Stars)
+  - `自动测试` `数据采集` `实时绘图` | 科研与工程测控库，内置大量电源/表头/分析仪驱动，简化自动化实验、扫参测量与实时曲线展示。
+- **[google/openhtf](https://github.com/google/openhtf)** ![Stars](https://img.shields.io/github/stars/google/openhtf?style=flat-square&label=Stars)
+  - `Google开源` `产线ATE` `测试框架` | Google 开源的硬件自动化测试框架（Hardware Testing Framework），适合构建结构化的板卡/电源产线自动测试流。
+- **[tektronix/tm_devices](https://github.com/tektronix/tm_devices)** ![Stars](https://img.shields.io/github/stars/tektronix/tm_devices?style=flat-square&label=Stars)
+  - `Tektronix官方` `PyVISA` `示波器/源表` | 泰克官方设备管理库，基于 PyVISA 为示波器、源表、电源等测试仪器提供强类型 Python 控制接口。
+- **[microsoft/Qcodes](https://github.com/microsoft/Qcodes)** ![Stars](https://img.shields.io/github/stars/microsoft/Qcodes?style=flat-square&label=Stars)
+  - `数据采集` `驱动生态` | 微软与高校联合维护的模块化 Python 实验数据采集与仪器控制框架，驱动生态极其丰富。
+- **[python-ivi/python-vxi11](https://github.com/python-ivi/python-vxi11)** ![Stars](https://img.shields.io/github/stars/python-ivi/python-vxi11?style=flat-square&label=Stars)
+  - `VXI-11` `网口控制` `纯Python` | 纯 Python VXI-11 驱动，无需 VISA 环境即可通过以太网直接控制台式仪器。
+- **[python-ivi/python-ivi](https://github.com/python-ivi/python-ivi)** ![Stars](https://img.shields.io/github/stars/python-ivi/python-ivi?style=flat-square&label=Stars)
+  - `IVI标准` `跨品牌抽象` | 可互换虚拟仪器（IVI）规范的 Python 实现，便于在不同品牌电源/示波器间统一控制接口。
+- **[little-did-I-know/SCPI-Instrument-Control](https://github.com/little-did-I-know/SCPI-Instrument-Control)** ![Stars](https://img.shields.io/github/stars/little-did-I-know/SCPI-Instrument-Control?style=flat-square&label=Stars)
+  - `SCPI` `自动报告` `仿真Mock` | 通用测试仪器 Python 控制框架，支持网口/USB/GPIB/串口、自动测试报告生成、Web/GUI 网关及无硬件 Mock 模式。
+- **[eelab-dev/pyscpi](https://github.com/eelab-dev/pyscpi)** ![Stars](https://img.shields.io/github/stars/eelab-dev/pyscpi?style=flat-square&label=Stars)
+  - `轻量SCPI` `Keysight` `USBTMC/TCP` | 轻量级 Python SCPI 通信库，支持 PyVISA、USBTMC 与原生 TCP/IP Socket。
+
+### AI × 实验室仪器（MCP）
+
+- **[mp911de/siglent-scpi-mcp](https://github.com/mp911de/siglent-scpi-mcp)** ![Stars](https://img.shields.io/github/stars/mp911de/siglent-scpi-mcp?style=flat-square&label=Stars)
+  - `MCP` `鼎阳Siglent` `SCPI/TCP` | 面向鼎阳（Siglent）示波器与可编程电源的 MCP Server，支持流式 HTTP 传输与可观测性。
+- **[K-Dense-AI/lab-instrument-mcps](https://github.com/K-Dense-AI/lab-instrument-mcps)** ![Stars](https://img.shields.io/github/stars/K-Dense-AI/lab-instrument-mcps?style=flat-square&label=Stars)
+  - `MCP` `安全门控` `审计日志` | 面向真实实验室仪器的 MCP 服务集合，内置安全参数边界、只读模式、审计日志与仿真模拟。
+- **[armchairdeity/mcp-server-scpi](https://github.com/armchairdeity/mcp-server-scpi)** ![Stars](https://img.shields.io/github/stars/armchairdeity/mcp-server-scpi?style=flat-square&label=Stars)
+  - `MCP` `SCPI/VISA` `目标级指令` | 让 AI Agent 以目标级指令安全操控示波器与实验室仪器的 SCPI/VISA MCP Server。
+
+### 仪器端 SCPI 解析与常用电源上位机
+
+- **[j123b567/scpi-parser](https://github.com/j123b567/scpi-parser)** ![Stars](https://img.shields.io/github/stars/j123b567/scpi-parser?style=flat-square&label=Stars)
+  - `C库` `IEEE 488.2` `SCPI-99` | 最经典的嵌入式仪器端 SCPI 命令解析 C 库（libscpi），广泛应用于自制程控电源与电子负载固件。
+- **[Vrekrer/Vrekrer_scpi_parser](https://github.com/Vrekrer/Vrekrer_scpi_parser)** ![Stars](https://img.shields.io/github/stars/Vrekrer/Vrekrer_scpi_parser?style=flat-square&label=Stars)
+  - `Arduino/MCU` `轻量解析` | 面向 Arduino 及轻量 MCU 的简易 SCPI 解析库，适合快速给 DIY 电源/仪表加上上位机指令。
+- **[Baldanos/rd6006](https://github.com/Baldanos/rd6006)** ![Stars](https://img.shields.io/github/stars/Baldanos/rd6006?style=flat-square&label=Stars)
+  - `睿登RD6006` `Modbus` `Python` | 通过 USB/串口 Modbus 控制睿登 RD6006 系列数控电源的 Python 模块（电压/电流/保护设置）。
+- **[attie/koradctl](https://github.com/attie/koradctl)** ![Stars](https://img.shields.io/github/stars/attie/koradctl?style=flat-square&label=Stars)
+  - `Korad` `程控电源` `CLI/Python` | 控制与自动化 Korad KA 系列（及 Tenma 等贴牌）程控直流电源的 Python 库与命令行工具。
 
 ---
 

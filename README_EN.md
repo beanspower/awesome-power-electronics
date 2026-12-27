@@ -6,7 +6,7 @@
 
 [中文](README.md) | [English](README_EN.md)
 
-A curated list of open-source repositories covering **AI × Power Electronics / AI4EDA**, **open-source EDA & PCB ecosystems**, **simulation engines & model libraries (LTspice / QSPICE / PLECS / Simulink / SPICE)**, **magnetics**, **power supply hardware & USB PD**, **digital power**, **motor drives**, and **renewables/BMS**.
+A curated list of open-source repositories covering **AI × Power Electronics / AI4EDA**, **open-source EDA & PCB ecosystems**, **simulation engines & model libraries (LTspice / QSPICE / PLECS / Simulink / SPICE)**, **magnetics**, **power supply hardware & USB PD**, **official vendor SDKs**, **digital power**, **motor drives**, **renewables/BMS**, and **instrument automation & ATE (VISA / SCPI)**.
 
 > **Curation Principles**: Quality over quantity, practical reproducibility, clear tool/maturity tags, and active link maintenance. Contributions via Issues or Pull Requests are warmly welcome!
 
@@ -39,6 +39,10 @@ A curated list of open-source repositories covering **AI × Power Electronics / 
 - [Digital Power & Grid-Forming Control](#digital-power--grid-forming-control)
 - [Motor Drives & E-Mobility](#motor-drives--e-mobility)
 - [Renewables, Energy Storage & BMS](#renewables-energy-storage--bms)
+- [Instrument Automation & ATE Testing (VISA / SCPI)](#instrument-automation--ate-testing-visa--scpi)
+  - [VISA / SCPI Control & ATE Frameworks](#visa--scpi-control--ate-frameworks)
+  - [AI × Lab Instruments (MCP)](#ai--lab-instruments-mcp)
+  - [Instrument-Side SCPI Parsers & Bench PSU Tools](#instrument-side-scpi-parsers--bench-psu-tools)
 - [Learning Resources & Meta-Lists](#learning-resources--meta-lists)
 - [Contributing](#contributing)
 
@@ -318,6 +322,53 @@ A curated list of open-source repositories covering **AI × Power Electronics / 
   - `BMS` `bq769x0/bq769x2` | Open-source BMS firmware tailored for modular lithium battery packs.
 - **[owntech](https://github.com/owntech)**
   - `Modular Converters` `Microgrid` `Research` | Stackable modular open-source power converter hardware and software ecosystem for smart microgrids.
+
+---
+
+## Instrument Automation & ATE Testing (VISA / SCPI)
+
+### VISA / SCPI Control & ATE Frameworks
+
+- **[pyvisa/pyvisa](https://github.com/pyvisa/pyvisa)** ![Stars](https://img.shields.io/github/stars/pyvisa/pyvisa?style=flat-square&label=Stars)
+  - `Python` `VISA` `GPIB/USB/LAN/Serial` | De facto standard Python binding to VISA for controlling power supplies, electronic loads, scopes, and DMMs.
+- **[pyvisa/pyvisa-py](https://github.com/pyvisa/pyvisa-py)** ![Stars](https://img.shields.io/github/stars/pyvisa/pyvisa-py?style=flat-square&label=Stars)
+  - `Pure Python` `No NI-VISA` | Pure-Python backend for PyVISA eliminating the need to install proprietary NI-VISA runtimes.
+- **[pymeasure/pymeasure](https://github.com/pymeasure/pymeasure)** ![Stars](https://img.shields.io/github/stars/pymeasure/pymeasure?style=flat-square&label=Stars)
+  - `Automation` `DAQ` `Live Plot` | Scientific measurement library with extensive instrument drivers, experiment automation, and live plotting.
+- **[google/openhtf](https://github.com/google/openhtf)** ![Stars](https://img.shields.io/github/stars/google/openhtf?style=flat-square&label=Stars)
+  - `Google` `Production ATE` | Open-source hardware testing framework built by Google for structured board and power-supply test automation.
+- **[tektronix/tm_devices](https://github.com/tektronix/tm_devices)** ![Stars](https://img.shields.io/github/stars/tektronix/tm_devices?style=flat-square&label=Stars)
+  - `Tektronix Official` `PyVISA` | Official Tektronix Python package providing typed control over oscilloscopes, SMUs, and power instruments.
+- **[microsoft/Qcodes](https://github.com/microsoft/Qcodes)** ![Stars](https://img.shields.io/github/stars/microsoft/Qcodes?style=flat-square&label=Stars)
+  - `DAQ` `Driver Ecosystem` | Modular Python data acquisition and instrument control framework with a rich driver catalog.
+- **[python-ivi/python-vxi11](https://github.com/python-ivi/python-vxi11)** ![Stars](https://img.shields.io/github/stars/python-ivi/python-vxi11?style=flat-square&label=Stars)
+  - `VXI-11` `Ethernet` `Pure Python` | Pure-Python VXI-11 driver for LAN-connected bench instruments without installing VISA.
+- **[python-ivi/python-ivi](https://github.com/python-ivi/python-ivi)** ![Stars](https://img.shields.io/github/stars/python-ivi/python-ivi?style=flat-square&label=Stars)
+  - `IVI Standard` | Python implementation of the Interchangeable Virtual Instruments specification for vendor-agnostic control.
+- **[little-did-I-know/SCPI-Instrument-Control](https://github.com/little-did-I-know/SCPI-Instrument-Control)** ![Stars](https://img.shields.io/github/stars/little-did-I-know/SCPI-Instrument-Control?style=flat-square&label=Stars)
+  - `SCPI` `Reports` `Mocking` | Universal Python SCPI framework featuring LAN/USB/GPIB/serial control, automated reports, web/GUI gateway, and simulation mocks.
+- **[eelab-dev/pyscpi](https://github.com/eelab-dev/pyscpi)** ![Stars](https://img.shields.io/github/stars/eelab-dev/pyscpi?style=flat-square&label=Stars)
+  - `Lightweight` `Keysight` `USBTMC/TCP` | Lightweight Python library for SCPI communication over PyVISA, USBTMC, or raw TCP/IP sockets.
+
+### AI × Lab Instruments (MCP)
+
+- **[mp911de/siglent-scpi-mcp](https://github.com/mp911de/siglent-scpi-mcp)** ![Stars](https://img.shields.io/github/stars/mp911de/siglent-scpi-mcp?style=flat-square&label=Stars)
+  - `MCP` `Siglent` `SCPI/TCP` | MCP server for Siglent oscilloscopes and power supplies over TCP with streamable HTTP and OpenTelemetry support.
+- **[K-Dense-AI/lab-instrument-mcps](https://github.com/K-Dense-AI/lab-instrument-mcps)** ![Stars](https://img.shields.io/github/stars/K-Dense-AI/lab-instrument-mcps?style=flat-square&label=Stars)
+  - `MCP` `Safety Limits` `Audit Log` | Open-source MCP servers for real lab instruments with safety limits, read-only modes, audit logging, and simulation mode.
+- **[armchairdeity/mcp-server-scpi](https://github.com/armchairdeity/mcp-server-scpi)** ![Stars](https://img.shields.io/github/stars/armchairdeity/mcp-server-scpi?style=flat-square&label=Stars)
+  - `MCP` `SCPI/VISA` | Python SCPI/VISA MCP server exposing goal-level commands for safe agentic control of oscilloscopes and lab gear.
+
+### Instrument-Side SCPI Parsers & Bench PSU Tools
+
+- **[j123b567/scpi-parser](https://github.com/j123b567/scpi-parser)** ![Stars](https://img.shields.io/github/stars/j123b567/scpi-parser?style=flat-square&label=Stars)
+  - `C Library` `IEEE 488.2` `SCPI-99` | Canonical open-source C parser (`libscpi`) for embedded instrument firmware in DIY power supplies and loads.
+- **[Vrekrer/Vrekrer_scpi_parser](https://github.com/Vrekrer/Vrekrer_scpi_parser)** ![Stars](https://img.shields.io/github/stars/Vrekrer/Vrekrer_scpi_parser?style=flat-square&label=Stars)
+  - `Arduino/MCU` `Lightweight` | Simple SCPI command parser tailored for Arduino and lightweight MCU-based lab instruments.
+- **[Baldanos/rd6006](https://github.com/Baldanos/rd6006)** ![Stars](https://img.shields.io/github/stars/Baldanos/rd6006?style=flat-square&label=Stars)
+  - `Riden RD6006` `Modbus` `Python` | Python module controlling Riden RD6006 programmable power supplies over USB/serial Modbus.
+- **[attie/koradctl](https://github.com/attie/koradctl)** ![Stars](https://img.shields.io/github/stars/attie/koradctl?style=flat-square&label=Stars)
+  - `Korad` `CLI/Python` | Python library and CLI tool for automating Korad KA-series (and rebadged Tenma) programmable DC power supplies.
 
 ---
 
