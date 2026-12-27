@@ -15,91 +15,94 @@
   <a href="README.md">中文</a> | <a href="README_EN.md">English</a>
 </p>
 
-A curated list of open-source repositories covering **AI × Power Electronics / AI4EDA**, **open-source EDA & PCB ecosystems**, **PMIC / analog & digital IC design**, **simulation engines & model libraries (LTspice / QSPICE / PLECS / Simulink / SPICE)**, **control-loop calculators**, **magnetics**, **power supply hardware & USB PD**, **official vendor SDKs**, **digital power**, **control theory & MPC**, **motor drives**, **renewables/BMS**, and **instrument automation / oscilloscope & logic analyzer ecosystems**.
+A curated list of high-signal open-source repositories for **power electronics**, structured into **7 clear layers**: **AI × Power Electronics → Modeling, Simulation & Control → EDA/PCB → Chip-Level IC → System Hardware & Vendor SDKs → Lab Automation & Debug → Learning & Meta-Lists**.
 
-> **Curation Principles**: Quality over quantity, practical reproducibility, clear tool/maturity tags, and active link maintenance. Contributions via Issues or Pull Requests are warmly welcome!
+> **Curation Principles**: Quality over quantity, verified live links, transparent license/tool/maturity tags, and continuous maintenance. Contributions via Issues or Pull Requests are warmly welcome!
 
 ## Ecosystem Overview
 
 ```mermaid
 flowchart LR
-    AI["AI × Power Electronics\n(OpenPE / PWR_SIM_YS / MCP / Skills / PINN)"]
-    SIM["Simulation & Loop Design\n(Pulsim / LTspice / QSPICE / PLECS / Simscape)"]
-    MAG["Magnetics & EM/EMI\n(OpenMagnetics / FEMMT / openEMS / emcvisual)"]
-    EDA["Open-Source EDA & PCB\n(KiCad / Freerouting / KiBot / KiKit / LC2KiCad)"]
-    IC["PMIC / Analog & Digital IC\n(SKY130 / xschem / OpenLane / Yosys / Verilator)"]
-    CTRL["Control Theory & MPC\n(python-control / CasADi / OSQP / acados)"]
-    HW["Hardware / Digital Power / Drives / BMS\n(USB PD / STM32G4 / TI C2000 / FOC / foxBMS)"]
-    ATE["Lab Automation & Debug\n(PyVISA / SCPI / OpenHTF / Sigrok / ngscopeclient)"]
+    P1["1. AI × Power Electronics
+(OpenPE / PWR_SIM_YS / MCP / Skills / PINN)"]
+    P2["2. Modeling, Sim, Physics & Control
+(Pulsim / LTspice / QSPICE / PLECS / Simscape / MPC)"]
+    P3["3. EDA, PCB & Manufacturing
+(KiCad / Freerouting / KiBot / Safety Checklists)"]
+    P4["4. Chip-Level: PMIC / Analog / Digital IC
+(SKY130 / xschem / OpenLane / Yosys / Verilator)"]
+    P5["5. Systems, Drives, BMS & Vendor SDKs
+(USB PD / STM32G4 / TI C2000 / FOC / foxBMS)"]
+    P6["6. Lab Testing, ATE & Debug
+(PyVISA / SCPI / OpenHTF / Sigrok / ngscopeclient)"]
 
-    AI --> SIM
-    AI --> EDA
-    AI --> IC
-    AI --> ATE
-    SIM --> MAG
-    SIM --> CTRL
-    MAG --> EDA
-    IC --> HW
-    CTRL --> HW
-    EDA --> HW
-    HW --> ATE
+    P1 --> P2
+    P1 --> P3
+    P1 --> P4
+    P1 --> P6
+    P2 --> P3
+    P3 --> P5
+    P4 --> P5
+    P5 --> P6
 ```
-
----
 
 ## Contents
 
-- [AI × Power Electronics & AI4EDA](#ai--power-electronics--ai4eda)
-  - [AI-Native Workbenches, Agents & MCP](#ai-native-workbenches-agents--mcp)
+- [1. AI × Power Electronics & AI4EDA](#1-ai--power-electronics--ai4eda) (29)
+  - [AI-Native Workbenches & Platforms](#ai-native-workbenches--platforms)
+  - [MCP Servers: EDA / SPICE / Lab Instruments](#mcp-servers-eda--spice--lab-instruments)
   - [AI Skills, Design Review & Workflows](#ai-skills-design-review--workflows)
   - [Code-as-Hardware](#code-as-hardware)
   - [PINN / PANN, LLM Benchmarks & Magnetics Datasets](#pinn--pann-llm-benchmarks--magnetics-datasets)
-- [Open-Source EDA & PCB Ecosystem](#open-source-eda--pcb-ecosystem)
-  - [Core EDA Suites](#core-eda-suites)
-  - [KiCad Automation, Routing, Manufacturing & Viewers](#kicad-automation-routing-manufacturing--viewers)
-  - [Hardware Design Checklists & Guidelines](#hardware-design-checklists--guidelines)
-  - [Electromagnetics, Parasitics & Multiphysics (EM / EMI / Thermal)](#electromagnetics-parasitics--multiphysics-em--emi--thermal)
-- [PMIC, Analog & Digital IC Design](#pmic-analog--digital-ic-design)
-  - [Open-Source IC Toolchains & PDKs](#open-source-ic-toolchains--pdks)
-  - [PMIC & Analog IC Blocks (LDO, Bandgap & IPs)](#pmic--analog-ic-blocks-ldo-bandgap--ips)
-  - [Digital IC, RTL & FPGA Toolchains](#digital-ic-rtl--fpga-toolchains)
-- [Simulation Engines & Model Libraries](#simulation-engines--model-libraries)
+- [2. Modeling, Simulation, Physics & Control Theory](#2-modeling-simulation-physics--control-theory) (42)
   - [General Open-Source Simulators & Python APIs](#general-open-source-simulators--python-apis)
   - [LTspice Power Models](#ltspice-power-models)
   - [QSPICE Power Models](#qspice-power-models)
   - [PLECS Power Models](#plecs-power-models)
   - [Simulink / Simscape Power Models](#simulink--simscape-power-models)
   - [Loop Compensation & Power Calculators](#loop-compensation--power-calculators)
-- [Magnetics Optimization, Loss Calculation & Standards](#magnetics-optimization-loss-calculation--standards)
-- [Open-Source Power Supply Hardware & USB PD](#open-source-power-supply-hardware--usb-pd)
-- [Official Vendor SDKs & Reference Designs](#official-vendor-sdks--reference-designs)
-  - [Texas Instruments (TI)](#texas-instruments-ti)
-  - [STMicroelectronics (ST)](#stmicroelectronics-st)
-  - [Infineon](#infineon)
-  - [Analog Devices (ADI)](#analog-devices-adi)
-  - [Microchip](#microchip)
-- [Digital Power & Grid-Forming Control](#digital-power--grid-forming-control)
-- [Control Theory & Modern Control Algorithms](#control-theory--modern-control-algorithms)
-- [Motor Drives & E-Mobility](#motor-drives--e-mobility)
-- [Renewables, Energy Storage & BMS](#renewables-energy-storage--bms)
-- [Instrument Automation & ATE Testing (VISA / SCPI)](#instrument-automation--ate-testing-visa--scpi)
+  - [Magnetics Optimization, Loss Calculation & Standards](#magnetics-optimization-loss-calculation--standards)
+  - [Electromagnetics, Parasitics & Multiphysics (EM / EMI / Thermal)](#electromagnetics-parasitics--multiphysics-em--emi--thermal)
+  - [Control Theory & Modern Control Algorithms](#control-theory--modern-control-algorithms)
+- [3. EDA, PCB Design & Manufacturing](#3-eda-pcb-design--manufacturing) (16)
+  - [Core Open-Source EDA Suites](#core-open-source-eda-suites)
+  - [KiCad / EasyEDA Automation, Routing, Manufacturing & Viewers](#kicad--easyeda-automation-routing-manufacturing--viewers)
+  - [Clearance, Ampacity & Hardware Design Checklists](#clearance-ampacity--hardware-design-checklists)
+- [4. Chip-Level Design: PMIC, Analog & Digital IC](#4-chip-level-design-pmic-analog--digital-ic) (17)
+  - [Open-Source IC Toolchains & PDKs](#open-source-ic-toolchains--pdks)
+  - [PMIC & Analog IC Blocks (LDO, Bandgap & IPs)](#pmic--analog-ic-blocks-ldo-bandgap--ips)
+  - [Digital IC, RTL & FPGA Toolchains](#digital-ic-rtl--fpga-toolchains)
+- [5. System Hardware, Drives, Energy Storage & Vendor SDKs](#5-system-hardware-drives-energy-storage--vendor-sdks) (32)
+  - [Open-Source SMPS, Bench PSUs & USB PD](#open-source-smps-bench-psus--usb-pd)
+  - [Motor Drives & E-Mobility](#motor-drives--e-mobility)
+  - [Renewables, Energy Storage & BMS](#renewables-energy-storage--bms)
+  - [Vendor SDKs & Reference Designs: Texas Instruments (TI)](#vendor-sdks--reference-designs-texas-instruments-ti)
+  - [Vendor SDKs & Reference Designs: STMicroelectronics (ST)](#vendor-sdks--reference-designs-stmicroelectronics-st)
+  - [Vendor SDKs & Reference Designs: Infineon](#vendor-sdks--reference-designs-infineon)
+  - [Vendor SDKs & Reference Designs: Analog Devices (ADI)](#vendor-sdks--reference-designs-analog-devices-adi)
+  - [Vendor SDKs & Reference Designs: Microchip](#vendor-sdks--reference-designs-microchip)
+- [6. Lab Testing, Instrument Automation & Debug](#6-lab-testing-instrument-automation--debug) (21)
   - [VISA / SCPI Control & ATE Frameworks](#visa--scpi-control--ate-frameworks)
-  - [AI × Lab Instruments (MCP)](#ai--lab-instruments-mcp)
   - [Instrument-Side SCPI Parsers & Bench PSU Tools](#instrument-side-scpi-parsers--bench-psu-tools)
-  - [Oscilloscope, Logic Analyzer & Debug Ecosystem](#oscilloscope-logic-analyzer--debug-ecosystem)
-- [Learning Resources & Meta-Lists](#learning-resources--meta-lists)
-- [Contributing](#contributing)
+  - [Oscilloscopes, Logic Analyzers & Protocol Decoders](#oscilloscopes-logic-analyzers--protocol-decoders)
+- [7. Learning Resources, Meta-Lists & Contributing](#7-learning-resources-meta-lists--contributing) (5)
+  - [Study Notes & Meta-Lists](#study-notes--meta-lists)
 
 ---
 
-## AI × Power Electronics & AI4EDA
+## 1. AI × Power Electronics & AI4EDA
 
-### AI-Native Workbenches, Agents & MCP
+### AI-Native Workbenches & Platforms
 
 - **[Open-Power-Electronics/OpenPE](https://github.com/Open-Power-Electronics/OpenPE)** ![Stars](https://img.shields.io/github/stars/Open-Power-Electronics/OpenPE?style=flat-square&label=Stars)
   - `AI Workbench` `KiCad` `ngspice` `Pulsim` | AI-native desktop workbench for power electronics engineers built around KiCad files, bundling `ngspice` transient simulation, `Pulsim` sampled control-loop simulation, and AI agent integration.
 - **[yangshuai2022-star/PWR_SIM_YS](https://github.com/yangshuai2022-star/PWR_SIM_YS)** ![Stars](https://img.shields.io/github/stars/yangshuai2022-star/PWR_SIM_YS?style=flat-square&label=Stars)
   - `AI Platform` `Variable-Step` `Virtual FRA` `MCP` `Non-Commercial` | Open-core variable-step power electronics simulator with DSP peripheral layer, Scope/Bode UI, C-code validation, AI Agent `mcp/`, and 15 TI reference demos (free for non-commercial use).
+
+### MCP Servers: EDA / SPICE / Lab Instruments
+
+> Unified index of Model Context Protocol (MCP) servers bridging AI agents with KiCad, LTspice/Ngspice, and real bench instruments.
+
 - **[mixelpixx/KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server)** ![Stars](https://img.shields.io/github/stars/mixelpixx/KiCAD-MCP-Server?style=flat-square&label=Stars)
   - `MCP` `KiCad` `End-to-End` | Popular MCP server enabling AI assistants to interact with KiCad for schematic design, symbol/footprint generation, routing, ERC/DRC checks, and manufacturing outputs.
 - **[Seeed-Studio/kicad-mcp-server](https://github.com/Seeed-Studio/kicad-mcp-server)** ![Stars](https://img.shields.io/github/stars/Seeed-Studio/kicad-mcp-server?style=flat-square&label=Stars)
@@ -112,8 +115,12 @@ flowchart LR
   - `MCP` `KiCad` `Schematic API` | Model Context Protocol server exposing KiCad schematic manipulation tools so AI agents can search symbols, place parts, and route wires.
 - **[Cognitohazard/ltspice-mcp](https://github.com/Cognitohazard/ltspice-mcp)** ![Stars](https://img.shields.io/github/stars/Cognitohazard/ltspice-mcp?style=flat-square&label=Stars)
   - `MCP` `LTspice` `Ngspice` | MCP server allowing LLMs to design, simulate, and analyze SPICE circuits using LTspice and Ngspice.
-- **[PINN-agent/PINN-trainer](https://github.com/PINN-agent/PINN-trainer)** ![Stars](https://img.shields.io/github/stars/PINN-agent/PINN-trainer?style=flat-square&label=Stars)
-  - `PINN` `Agent` `RAG` | Agentic LLM + RAG workflow for configuring, tuning, and solving physics-informed neural network problems.
+- **[mp911de/siglent-scpi-mcp](https://github.com/mp911de/siglent-scpi-mcp)** ![Stars](https://img.shields.io/github/stars/mp911de/siglent-scpi-mcp?style=flat-square&label=Stars)
+  - `MCP` `Siglent` `SCPI/TCP` | MCP server for Siglent oscilloscopes and power supplies over TCP with streamable HTTP and OpenTelemetry support.
+- **[K-Dense-AI/lab-instrument-mcps](https://github.com/K-Dense-AI/lab-instrument-mcps)** ![Stars](https://img.shields.io/github/stars/K-Dense-AI/lab-instrument-mcps?style=flat-square&label=Stars)
+  - `MCP` `Safety Limits` `Audit Log` | Open-source MCP servers for real lab instruments with safety limits, read-only modes, audit logging, and simulation mode.
+- **[armchairdeity/mcp-server-scpi](https://github.com/armchairdeity/mcp-server-scpi)** ![Stars](https://img.shields.io/github/stars/armchairdeity/mcp-server-scpi?style=flat-square&label=Stars)
+  - `MCP` `SCPI/VISA` | Python SCPI/VISA MCP server exposing goal-level commands for safe agentic control of oscilloscopes and lab gear.
 
 ### AI Skills, Design Review & Workflows
 
@@ -131,6 +138,8 @@ flowchart LR
   - `MIT` `JLCEDA/EasyEDA Pro` `G1–G5 Gates` | AI-agent workflow wrapping schematic checks, JLCPCB process gates, and Gerber/BOM/CPL export for EasyEDA Pro (stdlib-only offline checks).
 - **[jackwang988/schematic-review-expert](https://github.com/jackwang988/schematic-review-expert)** ![Stars](https://img.shields.io/github/stars/jackwang988/schematic-review-expert?style=flat-square&label=Stars)
   - `MIT` `Schematic Review` `Python stdlib` | Six-stage schematic review skill producing structured, evidence-backed reports with designators, sheet numbers, and datasheet citations.
+- **[PINN-agent/PINN-trainer](https://github.com/PINN-agent/PINN-trainer)** ![Stars](https://img.shields.io/github/stars/PINN-agent/PINN-trainer?style=flat-square&label=Stars)
+  - `PINN` `Agent` `RAG` | Agentic LLM + RAG workflow for configuring, tuning, and solving physics-informed neural network problems.
 
 ### Code-as-Hardware
 
@@ -147,10 +156,10 @@ flowchart LR
 
 - **[IEEE-PELS/awesome-PELS-open-source-ai-tools](https://github.com/IEEE-PELS/awesome-PELS-open-source-ai-tools)** ![Stars](https://img.shields.io/github/stars/IEEE-PELS/awesome-PELS-open-source-ai-tools?style=flat-square&label=Stars)
   - `Curated List` `IEEE PELS` `ML/RL` | Official IEEE PELS hub indexing open-source AI/ML tools, datasets (e.g., MagNet), PE-GPT, and RL-based MPC for power electronics.
-- **[tusharpathaknyu/PowerElecLLM](https://github.com/tusharpathaknyu/PowerElecLLM)** ![Stars](https://img.shields.io/github/stars/tusharpathaknyu/PowerElecLLM?style=flat-square&label=Stars)
-  - `LLM Benchmark` `SPICE` `LangGraph` | Benchmark and evaluation framework for LLM-driven power electronics design verified end-to-end against SPICE simulations, with fine-tuning and design-repair agent pipelines.
 - **[XinzeLee/PE-GPT](https://github.com/XinzeLee/PE-GPT)** ![Stars](https://img.shields.io/github/stars/XinzeLee/PE-GPT?style=flat-square&label=Stars)
   - `IEEE TIE` `LLM` `Power Electronics` | Official repository for the IEEE TIE paper *"PE-GPT: a New Paradigm for Power Electronics Design"* exploring LLM-driven converter design.
+- **[tusharpathaknyu/PowerElecLLM](https://github.com/tusharpathaknyu/PowerElecLLM)** ![Stars](https://img.shields.io/github/stars/tusharpathaknyu/PowerElecLLM?style=flat-square&label=Stars)
+  - `LLM Benchmark` `SPICE` `LangGraph` | Benchmark and evaluation framework for LLM-driven power electronics design verified end-to-end against SPICE simulations, with fine-tuning and design-repair agent pipelines.
 - **[XinzeLee/PANN](https://github.com/XinzeLee/PANN)** ![Stars](https://img.shields.io/github/stars/XinzeLee/PANN?style=flat-square&label=Stars)
   - `PANN` `Tutorials` `Transfer Learning` | Physics-Informed Artificial Neural Networks tutorials and code for lightweight, explainable power electronics modeling and transfer learning.
 - **[ms140429/PIML_Converter](https://github.com/ms140429/PIML_Converter)** ![Stars](https://img.shields.io/github/stars/ms140429/PIML_Converter?style=flat-square&label=Stars)
@@ -164,110 +173,7 @@ flowchart LR
 
 ---
 
-## Open-Source EDA & PCB Ecosystem
-
-### Core EDA Suites
-
-- **[KiCad/kicad-source-mirror](https://github.com/KiCad/kicad-source-mirror)** ![Stars](https://img.shields.io/github/stars/KiCad/kicad-source-mirror?style=flat-square&label=Stars)
-  - `KiCad` `EDA` `Schematic+PCB+SPICE` | Official mirror of the leading open-source PCB EDA suite featuring schematic capture, layout, 3D viewer, Python API, and Ngspice integration.
-- **[LibrePCB/LibrePCB](https://github.com/LibrePCB/LibrePCB)** ![Stars](https://img.shields.io/github/stars/LibrePCB/LibrePCB?style=flat-square&label=Stars)
-  - `Cross-Platform` `Library Mgmt` | Intuitive, cross-platform open-source EDA suite with a clean modern library architecture.
-- **[horizon-eda/horizon](https://github.com/horizon-eda/horizon)** ![Stars](https://img.shields.io/github/stars/horizon-eda/horizon?style=flat-square&label=Stars)
-  - `Constraint-Driven` `EDA` | Feature-rich open-source EDA tool emphasizing modern UI, constraint-driven workflows, and tag-based part management.
-
-### KiCad Automation, Routing, Manufacturing & Viewers
-
-- **[freerouting/freerouting](https://github.com/freerouting/freerouting)** ![Stars](https://img.shields.io/github/stars/freerouting/freerouting?style=flat-square&label=Stars)
-  - `Autorouter` `KiCad` `DSN/SES` | Widely used open-source PCB autorouter integrated frequently with KiCad.
-- **[drandyhaas/KiCadRoutingTools](https://github.com/drandyhaas/KiCadRoutingTools)** ![Stars](https://img.shields.io/github/stars/drandyhaas/KiCadRoutingTools?style=flat-square&label=Stars)
-  - `Rust+Python` `Routing` `KiCad` | Rust/Python-accelerated routing utilities for KiCad.
-- **[INTI-CMNB/KiBot](https://github.com/INTI-CMNB/KiBot)** ![Stars](https://img.shields.io/github/stars/INTI-CMNB/KiBot?style=flat-square&label=Stars)
-  - `CI/CD` `Gerber/BOM` `KiCad` | Powerful CLI/CI automation suite for generating Gerbers, drills, BOMs, schematic PDFs, and 3D STEP files from KiCad projects.
-- **[yaqwsx/KiKit](https://github.com/yaqwsx/KiKit)** ![Stars](https://img.shields.io/github/stars/yaqwsx/KiKit?style=flat-square&label=Stars)
-  - `Panelization` `KiCad` `Automation` | Comprehensive KiCad automation and panelization toolkit supporting mouse-bites, rails, and manufacturing exports.
-- **[Bouni/kicad-jlcpcb-tools](https://github.com/Bouni/kicad-jlcpcb-tools)** ![Stars](https://img.shields.io/github/stars/Bouni/kicad-jlcpcb-tools?style=flat-square&label=Stars)
-  - `JLCPCB SMT` `BOM/CPL` `LCSC` | KiCad plugin to search JLCPCB/LCSC parts, assign part numbers, and export SMT-ready BOM and CPL files.
-- **[openscopeproject/InteractiveHtmlBom](https://github.com/openscopeproject/InteractiveHtmlBom)** ![Stars](https://img.shields.io/github/stars/openscopeproject/InteractiveHtmlBom?style=flat-square&label=Stars)
-  - `Hand-Soldering` `HTML BOM` | Generates self-contained interactive HTML BOMs visually mapping parts on PCB layouts for prototyping and assembly.
-- **[theacodes/kicanvas](https://github.com/theacodes/kicanvas)** ![Stars](https://img.shields.io/github/stars/theacodes/kicanvas?style=flat-square&label=Stars)
-  - `WebGL` `Browser Viewer` | Interactive browser-based viewer for KiCad schematics and PCBs built with TypeScript and WebGL.
-- **[EasyKiConverter/EasyKiConverter](https://github.com/EasyKiConverter/EasyKiConverter)** ![Stars](https://img.shields.io/github/stars/EasyKiConverter/EasyKiConverter?style=flat-square&label=Stars)
-  - `EasyEDA/LCSC` `KiCad/Altium` `Qt6/C++17` | Converts LCSC and EasyEDA component libraries/footprints into KiCad, Altium, and Xpedition formats.
-- **[RigoLigoRLC/LC2KiCad](https://github.com/RigoLigoRLC/LC2KiCad)** ![Stars](https://img.shields.io/github/stars/RigoLigoRLC/LC2KiCad?style=flat-square&label=Stars)
-  - `LCEDA/EasyEDA` `KiCad` | C++ utility to migrate EasyEDA/LCEDA project and schematic files into KiCad format.
-- **[upb-lea/KiClearance](https://github.com/upb-lea/KiClearance)** ![Stars](https://img.shields.io/github/stars/upb-lea/KiClearance?style=flat-square&label=Stars)
-  - `HV Safety` `Clearance` `KiCad` | Paderborn University (LEA) tool generating KiCad clearance/spacing rules from human-readable tables.
-- **[ymic9963/twc](https://github.com/ymic9963/twc)** ![Stars](https://img.shields.io/github/stars/ymic9963/twc?style=flat-square&label=Stars)
-  - `IPC-2152` `IPC-2221` `Trace Width` | Offline CLI PCB trace-width and ampacity calculator supporting both IPC-2221 and IPC-2152.
-
-### Hardware Design Checklists & Guidelines
-
-- **[azonenberg/pcb-checklist](https://github.com/azonenberg/pcb-checklist)** ![Stars](https://img.shields.io/github/stars/azonenberg/pcb-checklist?style=flat-square&label=Stars)
-  - `Sign-Off Checklist` `Schematic/PCB` | Practical PCB review checklist distilled from real-world hardware design lessons.
-- **[grosdode/PCB-design](https://github.com/grosdode/PCB-design)** ![Stars](https://img.shields.io/github/stars/grosdode/PCB-design?style=flat-square&label=Stars)
-  - `DFM` `Pre-Fab` `Assembly` | Thorough schematic, PCB layout, and SMT assembly pre-manufacturing checklist.
-
-### Electromagnetics, Parasitics & Multiphysics (EM / EMI / Thermal)
-
-- **[thliebig/openEMS-Project](https://github.com/thliebig/openEMS-Project)** ![Stars](https://img.shields.io/github/stars/thliebig/openEMS-Project?style=flat-square&label=Stars)
-  - `FDTD` `EMI/RF` `Python/Octave` | Free and open-source FDTD electromagnetic field solver with Python and Octave/MATLAB scripting interfaces.
-- **[tombueng/emcvisual](https://github.com/tombueng/emcvisual)** ![Stars](https://img.shields.io/github/stars/tombueng/emcvisual?style=flat-square&label=Stars)
-  - `EMC/EMI` `KiCad` `CISPR 32` `Browser` | Browser-based EMC/EMI near-field simulator for KiCad PCBs featuring 3D field maps, virtual probes, spectrum plots, and CISPR 32 estimation.
-- **[ediloren/FastHenry2](https://github.com/ediloren/FastHenry2)** ![Stars](https://img.shields.io/github/stars/ediloren/FastHenry2?style=flat-square&label=Stars)
-  - `3D Inductance` `Resistance` `MIT` | Classic MIT quasi-static 3D inductance and resistance extractor ideal for busbars, loops, and magnetics parasitics.
-- **[ElmerCSC/elmerfem](https://github.com/ElmerCSC/elmerfem)** ![Stars](https://img.shields.io/github/stars/ElmerCSC/elmerfem?style=flat-square&label=Stars)
-  - `Multiphysics FEM` `Electro-Thermal-Mag` | Open-source multiphysics FEM suite widely used for coupled electro-thermal and magnetodynamic simulations.
-
----
-
-## PMIC, Analog & Digital IC Design
-
-### Open-Source IC Toolchains & PDKs
-
-- **[iic-jku/IIC-OSIC-TOOLS](https://github.com/iic-jku/IIC-OSIC-TOOLS)** ![Stars](https://img.shields.io/github/stars/iic-jku/IIC-OSIC-TOOLS?style=flat-square&label=Stars)
-  - `All-in-One Docker` `Analog/Digital IC` `PDKs` | Comprehensive container image bundling Xschem, Ngspice, Magic, KLayout, OpenLane, OpenROAD, and open PDKs (SKY130/GF180/IHP).
-- **[google/skywater-pdk](https://github.com/google/skywater-pdk)** ![Stars](https://img.shields.io/github/stars/google/skywater-pdk?style=flat-square&label=Stars)
-  - `Open PDK` `130nm CMOS` `Google/SkyWater` | Landmark manufacturable open-source 130nm CMOS PDK powering open PMIC, LDO, and bandgap designs.
-- **[IHP-GmbH/IHP-Open-PDK](https://github.com/IHP-GmbH/IHP-Open-PDK)** ![Stars](https://img.shields.io/github/stars/IHP-GmbH/IHP-Open-PDK?style=flat-square&label=Stars)
-  - `Open PDK` `130nm SiGe BiCMOS` `Analog/RF` | Open-source 130nm SiGe BiCMOS PDK tailored for analog, mixed-signal, and RF IC design.
-- **[StefanSchippers/xschem](https://github.com/StefanSchippers/xschem)** ![Stars](https://img.shields.io/github/stars/StefanSchippers/xschem?style=flat-square&label=Stars)
-  - `Schematic Capture` `Ngspice/Xyce` `Analog IC` | Widely used open-source hierarchical schematic editor exporting netlists for Ngspice and Xyce.
-- **[The-OpenROAD-Project/OpenROAD](https://github.com/The-OpenROAD-Project/OpenROAD)** ![Stars](https://img.shields.io/github/stars/The-OpenROAD-Project/OpenROAD?style=flat-square&label=Stars)
-  - `Digital ASIC` `RTL-to-GDSII` | Autonomous full-flow open-source digital IC implementation engine from synthesis to signoff.
-- **[The-OpenROAD-Project/OpenLane](https://github.com/The-OpenROAD-Project/OpenLane)** ![Stars](https://img.shields.io/github/stars/The-OpenROAD-Project/OpenLane?style=flat-square&label=Stars)
-  - `Automated Flow` `RTL-to-GDSII` | Turnkey digital ASIC tapeout flow orchestrating OpenROAD, Yosys, Magic, KLayout, and Netgen.
-
-### PMIC & Analog IC Blocks (LDO, Bandgap & IPs)
-
-- **[shalan/Awesome-Sky130-IPs](https://github.com/shalan/Awesome-Sky130-IPs)** ![Stars](https://img.shields.io/github/stars/shalan/Awesome-Sky130-IPs?style=flat-square&label=Stars)
-  - `IP List` `LDO/Buck/BGR` `SKY130` | Curated directory of open-source SKY130 analog and digital IPs including LDOs, buck converters, bandgaps, and converters.
-- **[ChrisZonghaoLi/sky130_ldo_rl](https://github.com/ChrisZonghaoLi/sky130_ldo_rl)** ![Stars](https://img.shields.io/github/stars/ChrisZonghaoLi/sky130_ldo_rl?style=flat-square&label=Stars)
-  - `AI×PMIC` `LDO` `RL+GNN` `SKY130` | Reinforcement learning and GNN optimization framework for LDO design in SKY130.
-- **[johnkustin/bandgapReferenceCircuit](https://github.com/johnkustin/bandgapReferenceCircuit)** ![Stars](https://img.shields.io/github/stars/johnkustin/bandgapReferenceCircuit?style=flat-square&label=Stars)
-  - `Bandgap` `CTAT/PTAT` `SKY130` | Open-source bandgap voltage reference core with CTAT/PTAT analysis on SKY130.
-- **[vsdip/avsdbgp_3v3_sky130_v1](https://github.com/vsdip/avsdbgp_3v3_sky130_v1)** ![Stars](https://img.shields.io/github/stars/vsdip/avsdbgp_3v3_sky130_v1?style=flat-square&label=Stars)
-  - `3.3V BGR` `Pre/Post-Layout` `SKY130` | Pre-layout and post-layout verification workspace for a 3.3V bandgap voltage reference.
-- **[piyushgos21/sky130-analog-design](https://github.com/piyushgos21/sky130-analog-design)** ![Stars](https://img.shields.io/github/stars/piyushgos21/sky130-analog-design?style=flat-square&label=Stars)
-  - `Full-Custom` `Op-Amp/Current Mirror` | Practical full-custom analog IC tutorials using Xschem, Ngspice, Magic, and Netgen on SKY130.
-
-### Digital IC, RTL & FPGA Toolchains
-
-- **[YosysHQ/yosys](https://github.com/YosysHQ/yosys)** ![Stars](https://img.shields.io/github/stars/YosysHQ/yosys?style=flat-square&label=Stars)
-  - `RTL Synthesis` `Verilog` `FPGA/ASIC` | Core open-source Verilog RTL synthesis suite for digital power controllers, PWM, and ASICs.
-- **[YosysHQ/nextpnr](https://github.com/YosysHQ/nextpnr)** ![Stars](https://img.shields.io/github/stars/YosysHQ/nextpnr?style=flat-square&label=Stars)
-  - `FPGA P&R` `Portable` | Portable, vendor-neutral open-source FPGA place-and-route tool.
-- **[verilator/verilator](https://github.com/verilator/verilator)** ![Stars](https://img.shields.io/github/stars/verilator/verilator?style=flat-square&label=Stars)
-  - `SystemVerilog` `Fast Sim` `Lint` | High-speed open-source simulator and linter compiling Verilog/SystemVerilog into C++/SystemC.
-- **[steveicarus/iverilog](https://github.com/steveicarus/iverilog)** ![Stars](https://img.shields.io/github/stars/steveicarus/iverilog?style=flat-square&label=Stars)
-  - `Verilog` `Simulation` `IEEE 1364` | Lightweight open-source Verilog simulator ideal for fast RTL unit checks.
-- **[cocotb/cocotb](https://github.com/cocotb/cocotb)** ![Stars](https://img.shields.io/github/stars/cocotb/cocotb?style=flat-square&label=Stars)
-  - `Python TB` `RTL Verification` | Coroutine-based Python verification framework for RTL simulations and CI integration.
-- **[amaranth-lang/amaranth](https://github.com/amaranth-lang/amaranth)** ![Stars](https://img.shields.io/github/stars/amaranth-lang/amaranth?style=flat-square&label=Stars)
-  - `Python HDL` `Modern RTL` | Modern Python-based hardware definition language and toolchain (formerly nMigen).
-
----
-
-## Simulation Engines & Model Libraries
+## 2. Modeling, Simulation, Physics & Control Theory
 
 ### General Open-Source Simulators & Python APIs
 
@@ -343,9 +249,7 @@ flowchart LR
 - **[whileman133/fastZ](https://github.com/whileman133/fastZ)** ![Stars](https://img.shields.io/github/stars/whileman133/fastZ?style=flat-square&label=Stars)
   - `Python` `Impedance` `Compensator` | Lumped-element impedance calculator and frequency-domain plotter for SMPS output impedance and op-amp compensator networks.
 
----
-
-## Magnetics Optimization, Loss Calculation & Standards
+### Magnetics Optimization, Loss Calculation & Standards
 
 - **[OpenMagnetics/MKF](https://github.com/OpenMagnetics/MKF)** ![Stars](https://img.shields.io/github/stars/OpenMagnetics/MKF?style=flat-square&label=Stars)
   - `C++ Engine` `Loss/Thermal` `Magnetics` | Core C++ simulation engine of OpenMagnetics for designing and analyzing transformers, inductors, and chokes.
@@ -358,9 +262,127 @@ flowchart LR
 - **[Power-Supply-Manufacturers-Association/MAS](https://github.com/Power-Supply-Manufacturers-Association/MAS)** ![Stars](https://img.shields.io/github/stars/Power-Supply-Manufacturers-Association/MAS?style=flat-square&label=Stars)
   - `Schema` `PSMA` `Vendor-Neutral` | Open vendor-neutral data model standard for magnetic component analysis and simulation.
 
+### Electromagnetics, Parasitics & Multiphysics (EM / EMI / Thermal)
+
+- **[thliebig/openEMS-Project](https://github.com/thliebig/openEMS-Project)** ![Stars](https://img.shields.io/github/stars/thliebig/openEMS-Project?style=flat-square&label=Stars)
+  - `FDTD` `EMI/RF` `Python/Octave` | Free and open-source FDTD electromagnetic field solver with Python and Octave/MATLAB scripting interfaces.
+- **[tombueng/emcvisual](https://github.com/tombueng/emcvisual)** ![Stars](https://img.shields.io/github/stars/tombueng/emcvisual?style=flat-square&label=Stars)
+  - `EMC/EMI` `KiCad` `CISPR 32` `Browser` | Browser-based EMC/EMI near-field simulator for KiCad PCBs featuring 3D field maps, virtual probes, spectrum plots, and CISPR 32 estimation.
+- **[ediloren/FastHenry2](https://github.com/ediloren/FastHenry2)** ![Stars](https://img.shields.io/github/stars/ediloren/FastHenry2?style=flat-square&label=Stars)
+  - `3D Inductance` `Resistance` `MIT` | Classic MIT quasi-static 3D inductance and resistance extractor ideal for busbars, loops, and magnetics parasitics.
+- **[ElmerCSC/elmerfem](https://github.com/ElmerCSC/elmerfem)** ![Stars](https://img.shields.io/github/stars/ElmerCSC/elmerfem?style=flat-square&label=Stars)
+  - `Multiphysics FEM` `Electro-Thermal-Mag` | Open-source multiphysics FEM suite widely used for coupled electro-thermal and magnetodynamic simulations.
+
+### Control Theory & Modern Control Algorithms
+
+- **[python-control/python-control](https://github.com/python-control/python-control)** ![Stars](https://img.shields.io/github/stars/python-control/python-control?style=flat-square&label=Stars)
+  - `Python` `Classical/Modern` `Bode/Nyquist/LQR` | Standard Python control systems library for frequency/state-space analysis, root locus, LQR, and observers.
+- **[casadi/casadi](https://github.com/casadi/casadi)** ![Stars](https://img.shields.io/github/stars/casadi/casadi?style=flat-square&label=Stars)
+  - `Autodiff` `Optimal Control` `Python/C++/MATLAB` | Symbolic framework for algorithmic differentiation and nonlinear optimal control interfacing with IPOPT/SUNDIALS.
+- **[osqp/osqp](https://github.com/osqp/osqp)** ![Stars](https://img.shields.io/github/stars/osqp/osqp?style=flat-square&label=Stars)
+  - `QP Solver` `Embedded C` `MPC` | Fast, embeddable convex quadratic program solver ideal for linear MPC in power converters and drives.
+- **[acados/acados](https://github.com/acados/acados)** ![Stars](https://img.shields.io/github/stars/acados/acados?style=flat-square&label=Stars)
+  - `NMPC` `Real-Time` `C/Python/MATLAB` | High-speed embedded solvers for nonlinear optimal control and NMPC powered by BLASFEO.
+- **[do-mpc/do-mpc](https://github.com/do-mpc/do-mpc)** ![Stars](https://img.shields.io/github/stars/do-mpc/do-mpc?style=flat-square&label=Stars)
+  - `Python` `Robust MPC` `MHE` | Open-source toolbox built on CasADi for robust MPC and Moving Horizon Estimation prototyping.
+
 ---
 
-## Open-Source Power Supply Hardware & USB PD
+## 3. EDA, PCB Design & Manufacturing
+
+### Core Open-Source EDA Suites
+
+- **[KiCad/kicad-source-mirror](https://github.com/KiCad/kicad-source-mirror)** ![Stars](https://img.shields.io/github/stars/KiCad/kicad-source-mirror?style=flat-square&label=Stars)
+  - `KiCad` `EDA` `Schematic+PCB+SPICE` | Official mirror of the leading open-source PCB EDA suite featuring schematic capture, layout, 3D viewer, Python API, and Ngspice integration.
+- **[LibrePCB/LibrePCB](https://github.com/LibrePCB/LibrePCB)** ![Stars](https://img.shields.io/github/stars/LibrePCB/LibrePCB?style=flat-square&label=Stars)
+  - `Cross-Platform` `Library Mgmt` | Intuitive, cross-platform open-source EDA suite with a clean modern library architecture.
+- **[horizon-eda/horizon](https://github.com/horizon-eda/horizon)** ![Stars](https://img.shields.io/github/stars/horizon-eda/horizon?style=flat-square&label=Stars)
+  - `Constraint-Driven` `EDA` | Feature-rich open-source EDA tool emphasizing modern UI, constraint-driven workflows, and tag-based part management.
+
+### KiCad / EasyEDA Automation, Routing, Manufacturing & Viewers
+
+- **[freerouting/freerouting](https://github.com/freerouting/freerouting)** ![Stars](https://img.shields.io/github/stars/freerouting/freerouting?style=flat-square&label=Stars)
+  - `Autorouter` `KiCad` `DSN/SES` | Widely used open-source PCB autorouter integrated frequently with KiCad.
+- **[drandyhaas/KiCadRoutingTools](https://github.com/drandyhaas/KiCadRoutingTools)** ![Stars](https://img.shields.io/github/stars/drandyhaas/KiCadRoutingTools?style=flat-square&label=Stars)
+  - `Rust+Python` `Routing` `KiCad` | Rust/Python-accelerated routing utilities for KiCad.
+- **[INTI-CMNB/KiBot](https://github.com/INTI-CMNB/KiBot)** ![Stars](https://img.shields.io/github/stars/INTI-CMNB/KiBot?style=flat-square&label=Stars)
+  - `CI/CD` `Gerber/BOM` `KiCad` | Powerful CLI/CI automation suite for generating Gerbers, drills, BOMs, schematic PDFs, and 3D STEP files from KiCad projects.
+- **[yaqwsx/KiKit](https://github.com/yaqwsx/KiKit)** ![Stars](https://img.shields.io/github/stars/yaqwsx/KiKit?style=flat-square&label=Stars)
+  - `Panelization` `KiCad` `Automation` | Comprehensive KiCad automation and panelization toolkit supporting mouse-bites, rails, and manufacturing exports.
+- **[Bouni/kicad-jlcpcb-tools](https://github.com/Bouni/kicad-jlcpcb-tools)** ![Stars](https://img.shields.io/github/stars/Bouni/kicad-jlcpcb-tools?style=flat-square&label=Stars)
+  - `JLCPCB SMT` `BOM/CPL` `LCSC` | KiCad plugin to search JLCPCB/LCSC parts, assign part numbers, and export SMT-ready BOM and CPL files.
+- **[openscopeproject/InteractiveHtmlBom](https://github.com/openscopeproject/InteractiveHtmlBom)** ![Stars](https://img.shields.io/github/stars/openscopeproject/InteractiveHtmlBom?style=flat-square&label=Stars)
+  - `Hand-Soldering` `HTML BOM` | Generates self-contained interactive HTML BOMs visually mapping parts on PCB layouts for prototyping and assembly.
+- **[theacodes/kicanvas](https://github.com/theacodes/kicanvas)** ![Stars](https://img.shields.io/github/stars/theacodes/kicanvas?style=flat-square&label=Stars)
+  - `WebGL` `Browser Viewer` | Interactive browser-based viewer for KiCad schematics and PCBs built with TypeScript and WebGL.
+- **[EasyKiConverter/EasyKiConverter](https://github.com/EasyKiConverter/EasyKiConverter)** ![Stars](https://img.shields.io/github/stars/EasyKiConverter/EasyKiConverter?style=flat-square&label=Stars)
+  - `EasyEDA/LCSC` `KiCad/Altium` `Qt6/C++17` | Converts LCSC and EasyEDA component libraries/footprints into KiCad, Altium, and Xpedition formats.
+- **[RigoLigoRLC/LC2KiCad](https://github.com/RigoLigoRLC/LC2KiCad)** ![Stars](https://img.shields.io/github/stars/RigoLigoRLC/LC2KiCad?style=flat-square&label=Stars)
+  - `LCEDA/EasyEDA` `KiCad` | C++ utility to migrate EasyEDA/LCEDA project and schematic files into KiCad format.
+
+### Clearance, Ampacity & Hardware Design Checklists
+
+- **[upb-lea/KiClearance](https://github.com/upb-lea/KiClearance)** ![Stars](https://img.shields.io/github/stars/upb-lea/KiClearance?style=flat-square&label=Stars)
+  - `HV Safety` `Clearance` `KiCad` | Paderborn University (LEA) tool generating KiCad clearance/spacing rules from human-readable tables.
+- **[ymic9963/twc](https://github.com/ymic9963/twc)** ![Stars](https://img.shields.io/github/stars/ymic9963/twc?style=flat-square&label=Stars)
+  - `IPC-2152` `IPC-2221` `Trace Width` | Offline CLI PCB trace-width and ampacity calculator supporting both IPC-2221 and IPC-2152.
+- **[azonenberg/pcb-checklist](https://github.com/azonenberg/pcb-checklist)** ![Stars](https://img.shields.io/github/stars/azonenberg/pcb-checklist?style=flat-square&label=Stars)
+  - `Sign-Off Checklist` `Schematic/PCB` | Practical PCB review checklist distilled from real-world hardware design lessons.
+- **[grosdode/PCB-design](https://github.com/grosdode/PCB-design)** ![Stars](https://img.shields.io/github/stars/grosdode/PCB-design?style=flat-square&label=Stars)
+  - `DFM` `Pre-Fab` `Assembly` | Thorough schematic, PCB layout, and SMT assembly pre-manufacturing checklist.
+
+---
+
+## 4. Chip-Level Design: PMIC, Analog & Digital IC
+
+### Open-Source IC Toolchains & PDKs
+
+- **[iic-jku/IIC-OSIC-TOOLS](https://github.com/iic-jku/IIC-OSIC-TOOLS)** ![Stars](https://img.shields.io/github/stars/iic-jku/IIC-OSIC-TOOLS?style=flat-square&label=Stars)
+  - `All-in-One Docker` `Analog/Digital IC` `PDKs` | Comprehensive container image bundling Xschem, Ngspice, Magic, KLayout, OpenLane, OpenROAD, and open PDKs (SKY130/GF180/IHP).
+- **[google/skywater-pdk](https://github.com/google/skywater-pdk)** ![Stars](https://img.shields.io/github/stars/google/skywater-pdk?style=flat-square&label=Stars)
+  - `Open PDK` `130nm CMOS` `Google/SkyWater` | Landmark manufacturable open-source 130nm CMOS PDK powering open PMIC, LDO, and bandgap designs.
+- **[IHP-GmbH/IHP-Open-PDK](https://github.com/IHP-GmbH/IHP-Open-PDK)** ![Stars](https://img.shields.io/github/stars/IHP-GmbH/IHP-Open-PDK?style=flat-square&label=Stars)
+  - `Open PDK` `130nm SiGe BiCMOS` `Analog/RF` | Open-source 130nm SiGe BiCMOS PDK tailored for analog, mixed-signal, and RF IC design.
+- **[StefanSchippers/xschem](https://github.com/StefanSchippers/xschem)** ![Stars](https://img.shields.io/github/stars/StefanSchippers/xschem?style=flat-square&label=Stars)
+  - `Schematic Capture` `Ngspice/Xyce` `Analog IC` | Widely used open-source hierarchical schematic editor exporting netlists for Ngspice and Xyce.
+- **[The-OpenROAD-Project/OpenROAD](https://github.com/The-OpenROAD-Project/OpenROAD)** ![Stars](https://img.shields.io/github/stars/The-OpenROAD-Project/OpenROAD?style=flat-square&label=Stars)
+  - `Digital ASIC` `RTL-to-GDSII` | Autonomous full-flow open-source digital IC implementation engine from synthesis to signoff.
+- **[The-OpenROAD-Project/OpenLane](https://github.com/The-OpenROAD-Project/OpenLane)** ![Stars](https://img.shields.io/github/stars/The-OpenROAD-Project/OpenLane?style=flat-square&label=Stars)
+  - `Automated Flow` `RTL-to-GDSII` | Turnkey digital ASIC tapeout flow orchestrating OpenROAD, Yosys, Magic, KLayout, and Netgen.
+
+### PMIC & Analog IC Blocks (LDO, Bandgap & IPs)
+
+- **[shalan/Awesome-Sky130-IPs](https://github.com/shalan/Awesome-Sky130-IPs)** ![Stars](https://img.shields.io/github/stars/shalan/Awesome-Sky130-IPs?style=flat-square&label=Stars)
+  - `IP List` `LDO/Buck/BGR` `SKY130` | Curated directory of open-source SKY130 analog and digital IPs including LDOs, buck converters, bandgaps, and converters.
+- **[ChrisZonghaoLi/sky130_ldo_rl](https://github.com/ChrisZonghaoLi/sky130_ldo_rl)** ![Stars](https://img.shields.io/github/stars/ChrisZonghaoLi/sky130_ldo_rl?style=flat-square&label=Stars)
+  - `AI×PMIC` `LDO` `RL+GNN` `SKY130` | Reinforcement learning and GNN optimization framework for LDO design in SKY130.
+- **[johnkustin/bandgapReferenceCircuit](https://github.com/johnkustin/bandgapReferenceCircuit)** ![Stars](https://img.shields.io/github/stars/johnkustin/bandgapReferenceCircuit?style=flat-square&label=Stars)
+  - `Bandgap` `CTAT/PTAT` `SKY130` | Open-source bandgap voltage reference core with CTAT/PTAT analysis on SKY130.
+- **[vsdip/avsdbgp_3v3_sky130_v1](https://github.com/vsdip/avsdbgp_3v3_sky130_v1)** ![Stars](https://img.shields.io/github/stars/vsdip/avsdbgp_3v3_sky130_v1?style=flat-square&label=Stars)
+  - `3.3V BGR` `Pre/Post-Layout` `SKY130` | Pre-layout and post-layout verification workspace for a 3.3V bandgap voltage reference.
+- **[piyushgos21/sky130-analog-design](https://github.com/piyushgos21/sky130-analog-design)** ![Stars](https://img.shields.io/github/stars/piyushgos21/sky130-analog-design?style=flat-square&label=Stars)
+  - `Full-Custom` `Op-Amp/Current Mirror` | Practical full-custom analog IC tutorials using Xschem, Ngspice, Magic, and Netgen on SKY130.
+
+### Digital IC, RTL & FPGA Toolchains
+
+- **[YosysHQ/yosys](https://github.com/YosysHQ/yosys)** ![Stars](https://img.shields.io/github/stars/YosysHQ/yosys?style=flat-square&label=Stars)
+  - `RTL Synthesis` `Verilog` `FPGA/ASIC` | Core open-source Verilog RTL synthesis suite for digital power controllers, PWM, and ASICs.
+- **[YosysHQ/nextpnr](https://github.com/YosysHQ/nextpnr)** ![Stars](https://img.shields.io/github/stars/YosysHQ/nextpnr?style=flat-square&label=Stars)
+  - `FPGA P&R` `Portable` | Portable, vendor-neutral open-source FPGA place-and-route tool.
+- **[verilator/verilator](https://github.com/verilator/verilator)** ![Stars](https://img.shields.io/github/stars/verilator/verilator?style=flat-square&label=Stars)
+  - `SystemVerilog` `Fast Sim` `Lint` | High-speed open-source simulator and linter compiling Verilog/SystemVerilog into C++/SystemC.
+- **[steveicarus/iverilog](https://github.com/steveicarus/iverilog)** ![Stars](https://img.shields.io/github/stars/steveicarus/iverilog?style=flat-square&label=Stars)
+  - `Verilog` `Simulation` `IEEE 1364` | Lightweight open-source Verilog simulator ideal for fast RTL unit checks.
+- **[cocotb/cocotb](https://github.com/cocotb/cocotb)** ![Stars](https://img.shields.io/github/stars/cocotb/cocotb?style=flat-square&label=Stars)
+  - `Python TB` `RTL Verification` | Coroutine-based Python verification framework for RTL simulations and CI integration.
+- **[amaranth-lang/amaranth](https://github.com/amaranth-lang/amaranth)** ![Stars](https://img.shields.io/github/stars/amaranth-lang/amaranth?style=flat-square&label=Stars)
+  - `Python HDL` `Modern RTL` | Modern Python-based hardware definition language and toolchain (formerly nMigen).
+
+---
+
+## 5. System Hardware, Drives, Energy Storage & Vendor SDKs
+
+### Open-Source SMPS, Bench PSUs & USB PD
 
 - **[eez-open/modular-psu](https://github.com/eez-open/modular-psu)** ![Stars](https://img.shields.io/github/stars/eez-open/modular-psu?style=flat-square&label=Stars)
   - `Bench PSU` `Modular` `T&M` | Well-known open-source modular programmable bench power supply and test & measurement platform.
@@ -377,11 +399,33 @@ flowchart LR
 - **[STM32-Hotspot/CKB-STM32-USBPD-Source-Baremetal](https://github.com/STM32-Hotspot/CKB-STM32-USBPD-Source-Baremetal)** ![Stars](https://img.shields.io/github/stars/STM32-Hotspot/CKB-STM32-USBPD-Source-Baremetal?style=flat-square&label=Stars)
   - `STM32` `USB PD Source` `Bare-Metal` | Bare-metal USB Power Delivery Source implementation and application guide for STM32.
 
----
+### Motor Drives & E-Mobility
 
-## Official Vendor SDKs & Reference Designs
+- **[simplefoc/Arduino-FOC](https://github.com/simplefoc/Arduino-FOC)** ![Stars](https://img.shields.io/github/stars/simplefoc/Arduino-FOC?style=flat-square&label=Stars)
+  - `Beginner-Friendly` `BLDC/Stepper` `Cross-Platform` | Cross-platform Field Oriented Control library supporting Arduino, STM32, ESP32, and Teensy ecosystems.
+- **[vedderb/bldc](https://github.com/vedderb/bldc)** ![Stars](https://img.shields.io/github/stars/vedderb/bldc?style=flat-square&label=Stars)
+  - `VESC` `High-Performance` `BLDC/PMSM` | Open-source VESC motor controller firmware widely used in e-mobility and robotics, paired with VESC Tool.
+- **[odriverobotics/ODrive](https://github.com/odriverobotics/ODrive)** ![Stars](https://img.shields.io/github/stars/odriverobotics/ODrive?style=flat-square&label=Stars)
+  - `Servo` `STM32` `Precision` | High-precision open-source brushless servo drive firmware for robotics and CNC applications.
+- **[jsphuebner/stm32-sine](https://github.com/jsphuebner/stm32-sine)** ![Stars](https://img.shields.io/github/stars/jsphuebner/stm32-sine?style=flat-square&label=Stars)
+  - `EV Inverters` `OpenInverter` `STM32` | Core firmware of the OpenInverter project for controlling 3-phase electric motors and repurposed automotive EV inverters.
+- **[Eomys/pyleecan](https://github.com/Eomys/pyleecan)** ![Stars](https://img.shields.io/github/stars/Eomys/pyleecan?style=flat-square&label=Stars)
+  - `Python` `Multiphysics` `Machine Design` | Open-source electrical machine design framework coupling Python with FEMM/Elmer/Gmsh for loss and multiphysics analysis.
+- **[mathworks/FOC-of-PMSM](https://github.com/mathworks/FOC-of-PMSM)** ![Stars](https://img.shields.io/github/stars/mathworks/FOC-of-PMSM?style=flat-square&label=Stars)
+  - `MBD` `Simulink` `C2000/STM32` | Production-intent Simulink models and embedded code generation templates for PMSM FOC.
 
-### Texas Instruments (TI)
+### Renewables, Energy Storage & BMS
+
+- **[foxBMS/foxbms-2](https://github.com/foxBMS/foxbms-2)** ![Stars](https://img.shields.io/github/stars/foxBMS/foxbms-2?style=flat-square&label=Stars)
+  - `BMS` `HV Battery` `FreeRTOS` | Modular open-source BMS hardware and software development platform created by Fraunhofer IISB.
+- **[LibreSolar/charge-controller-firmware](https://github.com/LibreSolar/charge-controller-firmware)** ![Stars](https://img.shields.io/github/stars/LibreSolar/charge-controller-firmware?style=flat-square&label=Stars)
+  - `MPPT` `PWM` `DC Microgrid` | Open-source solar charge controller firmware with ThingSet protocol support.
+- **[LibreSolar/bms-firmware](https://github.com/LibreSolar/bms-firmware)** ![Stars](https://img.shields.io/github/stars/LibreSolar/bms-firmware?style=flat-square&label=Stars)
+  - `BMS` `bq769x0/bq769x2` | Open-source BMS firmware tailored for modular lithium battery packs.
+- **[owntech](https://github.com/owntech)**
+  - `Modular Converters` `Microgrid` `Research` | Stackable modular open-source power converter hardware and software ecosystem for smart microgrids.
+
+### Vendor SDKs & Reference Designs: Texas Instruments (TI)
 
 - **[TexasInstruments/c2000ware-core-sdk](https://github.com/TexasInstruments/c2000ware-core-sdk)** ![Stars](https://img.shields.io/github/stars/TexasInstruments/c2000ware-core-sdk?style=flat-square&label=Stars)
   - `TI Official` `C2000` `Core SDK` | Core software development components for TI C2000 real-time digital power and motor control MCUs.
@@ -394,7 +438,7 @@ flowchart LR
 - **[TexasInstruments/motor-control-sdk](https://github.com/TexasInstruments/motor-control-sdk)** ![Stars](https://img.shields.io/github/stars/TexasInstruments/motor-control-sdk?style=flat-square&label=Stars)
   - `TI Official` `Motor Control` `PRU-ICSS` | Real-time motor control libraries and sensing firmware for TI AM243x / AM263Px / AM261x devices.
 
-### STMicroelectronics (ST)
+### Vendor SDKs & Reference Designs: STMicroelectronics (ST)
 
 - **[STMicroelectronics/STM32CubeG4](https://github.com/STMicroelectronics/STM32CubeG4)** ![Stars](https://img.shields.io/github/stars/STMicroelectronics/STM32CubeG4?style=flat-square&label=Stars)
   - `ST Official` `STM32G4` `HRTIM` `B-G474E-DPOW1` | Complete STM32G4 firmware package featuring HRTIM synchronous buck/buck-boost and cycle-by-cycle current control examples for `B-G474E-DPOW1`.
@@ -405,7 +449,7 @@ flowchart LR
 - **[STMicroelectronics/stm32-mw-usbpd-device-g4](https://github.com/STMicroelectronics/stm32-mw-usbpd-device-g4)** ![Stars](https://img.shields.io/github/stars/STMicroelectronics/stm32-mw-usbpd-device-g4?style=flat-square&label=Stars)
   - `ST Official` `USB PD` `STM32G4` | Device-specific USB-PD middleware and PHY wrapper for STM32G4.
 
-### Infineon
+### Vendor SDKs & Reference Designs: Infineon
 
 - **[Infineon/mtb-example-ce243361-ref_mtr_48v30a_psc3_gan](https://github.com/Infineon/mtb-example-ce243361-ref_mtr_48v30a_psc3_gan)** ![Stars](https://img.shields.io/github/stars/Infineon/mtb-example-ce243361-ref_mtr_48v30a_psc3_gan?style=flat-square&label=Stars)
   - `Infineon Official` `GaN` `48V/30A` `PSoC Control` | 48V/30A motor control reference design pairing GaN power stages with PSoC Control MCUs.
@@ -416,71 +460,23 @@ flowchart LR
 - **[Infineon/mtb-example-xmc48-pmsm-foc-sl](https://github.com/Infineon/mtb-example-xmc48-pmsm-foc-sl)** ![Stars](https://img.shields.io/github/stars/Infineon/mtb-example-xmc48-pmsm-foc-sl?style=flat-square&label=Stars)
   - `Infineon Official` `XMC4800` `Sensorless FOC` | Sensorless PMSM FOC application guide and code for XMC4000/XMC4800.
 
-### Analog Devices (ADI)
+### Vendor SDKs & Reference Designs: Analog Devices (ADI)
 
 - **[analogdevicesinc/Linduino](https://github.com/analogdevicesinc/Linduino)** ![Stars](https://img.shields.io/github/stars/analogdevicesinc/Linduino?style=flat-square&label=Stars)
   - `ADI Official` `LTSketchbook` `Eval Firmware` | Arduino-compatible firmware and driver library for Analog Devices power management, BMS, and converter evaluation boards.
 
-### Microchip
+### Vendor SDKs & Reference Designs: Microchip
 
 - **[microchip-pic-avr-solutions/mchv230vac1.5kw-33ck64mc105-pmsm-foc-pll-pfc](https://github.com/microchip-pic-avr-solutions/mchv230vac1.5kw-33ck64mc105-pmsm-foc-pll-pfc)** ![Stars](https://img.shields.io/github/stars/microchip-pic-avr-solutions/mchv230vac1.5kw-33ck64mc105-pmsm-foc-pll-pfc?style=flat-square&label=Stars)
   - `Microchip Official` `1.5kW` `PFC+FOC` `dsPIC` | Official 230VAC/1.5kW reference design combining digital PFC and sensorless PMSM FOC.
 
 ---
 
-## Digital Power & Grid-Forming Control
-
-- **[mathworks/FOC-of-PMSM](https://github.com/mathworks/FOC-of-PMSM)** ![Stars](https://img.shields.io/github/stars/mathworks/FOC-of-PMSM?style=flat-square&label=Stars)
-  - `MBD` `Simulink` `C2000/STM32` | Production-intent Simulink models and embedded code generation templates for PMSM FOC.
-
----
-
-## Control Theory & Modern Control Algorithms
-
-- **[python-control/python-control](https://github.com/python-control/python-control)** ![Stars](https://img.shields.io/github/stars/python-control/python-control?style=flat-square&label=Stars)
-  - `Python` `Classical/Modern` `Bode/Nyquist/LQR` | Standard Python control systems library for frequency/state-space analysis, root locus, LQR, and observers.
-- **[casadi/casadi](https://github.com/casadi/casadi)** ![Stars](https://img.shields.io/github/stars/casadi/casadi?style=flat-square&label=Stars)
-  - `Autodiff` `Optimal Control` `Python/C++/MATLAB` | Symbolic framework for algorithmic differentiation and nonlinear optimal control interfacing with IPOPT/SUNDIALS.
-- **[osqp/osqp](https://github.com/osqp/osqp)** ![Stars](https://img.shields.io/github/stars/osqp/osqp?style=flat-square&label=Stars)
-  - `QP Solver` `Embedded C` `MPC` | Fast, embeddable convex quadratic program solver ideal for linear MPC in power converters and drives.
-- **[acados/acados](https://github.com/acados/acados)** ![Stars](https://img.shields.io/github/stars/acados/acados?style=flat-square&label=Stars)
-  - `NMPC` `Real-Time` `C/Python/MATLAB` | High-speed embedded solvers for nonlinear optimal control and NMPC powered by BLASFEO.
-- **[do-mpc/do-mpc](https://github.com/do-mpc/do-mpc)** ![Stars](https://img.shields.io/github/stars/do-mpc/do-mpc?style=flat-square&label=Stars)
-  - `Python` `Robust MPC` `MHE` | Open-source toolbox built on CasADi for robust MPC and Moving Horizon Estimation prototyping.
-
----
-
-## Motor Drives & E-Mobility
-
-- **[simplefoc/Arduino-FOC](https://github.com/simplefoc/Arduino-FOC)** ![Stars](https://img.shields.io/github/stars/simplefoc/Arduino-FOC?style=flat-square&label=Stars)
-  - `Beginner-Friendly` `BLDC/Stepper` `Cross-Platform` | Cross-platform Field Oriented Control library supporting Arduino, STM32, ESP32, and Teensy ecosystems.
-- **[vedderb/bldc](https://github.com/vedderb/bldc)** ![Stars](https://img.shields.io/github/stars/vedderb/bldc?style=flat-square&label=Stars)
-  - `VESC` `High-Performance` `BLDC/PMSM` | Open-source VESC motor controller firmware widely used in e-mobility and robotics, paired with VESC Tool.
-- **[odriverobotics/ODrive](https://github.com/odriverobotics/ODrive)** ![Stars](https://img.shields.io/github/stars/odriverobotics/ODrive?style=flat-square&label=Stars)
-  - `Servo` `STM32` `Precision` | High-precision open-source brushless servo drive firmware for robotics and CNC applications.
-- **[jsphuebner/stm32-sine](https://github.com/jsphuebner/stm32-sine)** ![Stars](https://img.shields.io/github/stars/jsphuebner/stm32-sine?style=flat-square&label=Stars)
-  - `EV Inverters` `OpenInverter` `STM32` | Core firmware of the OpenInverter project for controlling 3-phase electric motors and repurposed automotive EV inverters.
-- **[Eomys/pyleecan](https://github.com/Eomys/pyleecan)** ![Stars](https://img.shields.io/github/stars/Eomys/pyleecan?style=flat-square&label=Stars)
-  - `Python` `Multiphysics` `Machine Design` | Open-source electrical machine design framework coupling Python with FEMM/Elmer/Gmsh for loss and multiphysics analysis.
-
----
-
-## Renewables, Energy Storage & BMS
-
-- **[foxBMS/foxbms-2](https://github.com/foxBMS/foxbms-2)** ![Stars](https://img.shields.io/github/stars/foxBMS/foxbms-2?style=flat-square&label=Stars)
-  - `BMS` `HV Battery` `FreeRTOS` | Modular open-source BMS hardware and software development platform created by Fraunhofer IISB.
-- **[LibreSolar/charge-controller-firmware](https://github.com/LibreSolar/charge-controller-firmware)** ![Stars](https://img.shields.io/github/stars/LibreSolar/charge-controller-firmware?style=flat-square&label=Stars)
-  - `MPPT` `PWM` `DC Microgrid` | Open-source solar charge controller firmware with ThingSet protocol support.
-- **[LibreSolar/bms-firmware](https://github.com/LibreSolar/bms-firmware)** ![Stars](https://img.shields.io/github/stars/LibreSolar/bms-firmware?style=flat-square&label=Stars)
-  - `BMS` `bq769x0/bq769x2` | Open-source BMS firmware tailored for modular lithium battery packs.
-- **[owntech](https://github.com/owntech)**
-  - `Modular Converters` `Microgrid` `Research` | Stackable modular open-source power converter hardware and software ecosystem for smart microgrids.
-
----
-
-## Instrument Automation & ATE Testing (VISA / SCPI)
+## 6. Lab Testing, Instrument Automation & Debug
 
 ### VISA / SCPI Control & ATE Frameworks
+
+> Looking for **AI / MCP** servers controlling scopes or bench PSUs? See [MCP Servers: EDA / SPICE / Lab Instruments](#mcp-servers-eda--spice--lab-instruments).
 
 - **[pyvisa/pyvisa](https://github.com/pyvisa/pyvisa)** ![Stars](https://img.shields.io/github/stars/pyvisa/pyvisa?style=flat-square&label=Stars)
   - `Python` `VISA` `GPIB/USB/LAN/Serial` | De facto standard Python binding to VISA for controlling power supplies, electronic loads, scopes, and DMMs.
@@ -503,15 +499,6 @@ flowchart LR
 - **[eelab-dev/pyscpi](https://github.com/eelab-dev/pyscpi)** ![Stars](https://img.shields.io/github/stars/eelab-dev/pyscpi?style=flat-square&label=Stars)
   - `Lightweight` `Keysight` `USBTMC/TCP` | Lightweight Python library for SCPI communication over PyVISA, USBTMC, or raw TCP/IP sockets.
 
-### AI × Lab Instruments (MCP)
-
-- **[mp911de/siglent-scpi-mcp](https://github.com/mp911de/siglent-scpi-mcp)** ![Stars](https://img.shields.io/github/stars/mp911de/siglent-scpi-mcp?style=flat-square&label=Stars)
-  - `MCP` `Siglent` `SCPI/TCP` | MCP server for Siglent oscilloscopes and power supplies over TCP with streamable HTTP and OpenTelemetry support.
-- **[K-Dense-AI/lab-instrument-mcps](https://github.com/K-Dense-AI/lab-instrument-mcps)** ![Stars](https://img.shields.io/github/stars/K-Dense-AI/lab-instrument-mcps?style=flat-square&label=Stars)
-  - `MCP` `Safety Limits` `Audit Log` | Open-source MCP servers for real lab instruments with safety limits, read-only modes, audit logging, and simulation mode.
-- **[armchairdeity/mcp-server-scpi](https://github.com/armchairdeity/mcp-server-scpi)** ![Stars](https://img.shields.io/github/stars/armchairdeity/mcp-server-scpi?style=flat-square&label=Stars)
-  - `MCP` `SCPI/VISA` | Python SCPI/VISA MCP server exposing goal-level commands for safe agentic control of oscilloscopes and lab gear.
-
 ### Instrument-Side SCPI Parsers & Bench PSU Tools
 
 - **[j123b567/scpi-parser](https://github.com/j123b567/scpi-parser)** ![Stars](https://img.shields.io/github/stars/j123b567/scpi-parser?style=flat-square&label=Stars)
@@ -523,7 +510,7 @@ flowchart LR
 - **[attie/koradctl](https://github.com/attie/koradctl)** ![Stars](https://img.shields.io/github/stars/attie/koradctl?style=flat-square&label=Stars)
   - `Korad` `CLI/Python` | Python library and CLI tool for automating Korad KA-series (and rebadged Tenma) programmable DC power supplies.
 
-### Oscilloscope, Logic Analyzer & Debug Ecosystem
+### Oscilloscopes, Logic Analyzers & Protocol Decoders
 
 - **[sigrokproject/pulseview](https://github.com/sigrokproject/pulseview)** ![Stars](https://img.shields.io/github/stars/sigrokproject/pulseview?style=flat-square&label=Stars)
   - `GUI` `Logic Analyzer` `Decoders` | Cross-platform Qt GUI for sigrok supporting logic analyzers, oscilloscopes, and SPI/I2C/UART/PMBus protocol decoding.
@@ -542,7 +529,9 @@ flowchart LR
 
 ---
 
-## Learning Resources & Meta-Lists
+## 7. Learning Resources, Meta-Lists & Contributing
+
+### Study Notes & Meta-Lists
 
 - **[Awesome-Embedded-Learning-Studio/Tutorial_AwesomeHardware](https://github.com/Awesome-Embedded-Learning-Studio/Tutorial_AwesomeHardware)** ![Stars](https://img.shields.io/github/stars/Awesome-Embedded-Learning-Studio/Tutorial_AwesomeHardware?style=flat-square&label=Stars)
   - `Chinese Notes` `Erickson` | Study notes on power conversion following *Fundamentals of Power Electronics* (Erickson).

@@ -15,92 +15,94 @@
   <a href="README.md">中文</a> | <a href="README_EN.md">English</a>
 </p>
 
-精选**泛电力电子**领域高质量开源项目，覆盖 **AI × 电力电子 / AI4EDA**、**开源 EDA 与 PCB 生态**、**PMIC / 模拟与数字 IC 设计**、**电源仿真引擎与模型库（LTspice / QSPICE / PLECS / Simulink / SPICE）**、**环路补偿与计算器**、**磁性元件**、**开关电源硬件与 USB PD**、**原厂官方 SDK**、**数字电源**、**控制理论与 MPC**、**电机驱动**、**光储/BMS** 以及 **仪器自动化控制 / 示波器与逻辑分析仪生态**。
+精选**泛电力电子**领域高质量开源项目，按 **「AI 赋能 → 建模仿真与控制 → EDA/PCB → 芯片 IC → 系统硬件与原厂 SDK → 实验测试与调试 → 学习与元合集」** 七大板块清晰分层组织，覆盖全链路工程落地与科研复现。
 
-> **收录原则**：重质不重量、面向工程落地与科研复现、尽量标注工具链/完整度与核心标签，避免沦为“死链书签夹”。欢迎通过 Issue 或 PR 补充你验证过的优秀项目！
+> **收录原则**：重质不重量、真实校验可访问、明确标注协议/工具链/完整度与核心标签，避免沦为“死链书签夹”。欢迎通过 Issue 或 PR 补充你验证过的优秀项目！
 
 ## 生态总览
 
 ```mermaid
 flowchart LR
-    AI["AI × Power Electronics\n(OpenPE / PWR_SIM_YS / MCP / Skills / PINN)"]
-    SIM["仿真与环路计算\n(Pulsim / LTspice / QSPICE / PLECS / Simscape)"]
-    MAG["磁性元件与 EM/EMI\n(OpenMagnetics / FEMMT / openEMS / emcvisual)"]
-    EDA["开源 EDA 与 PCB\n(KiCad / Freerouting / KiBot / KiKit / LC2KiCad)"]
-    IC["PMIC / 模拟与数字 IC\n(SKY130 / xschem / OpenLane / Yosys / Verilator)"]
-    CTRL["控制理论与算法\n(python-control / CasADi / OSQP / acados)"]
-    HW["电源硬件 / 数字电源 / 电驱 / BMS\n(USB PD / STM32G4 / TI C2000 / FOC / foxBMS)"]
-    ATE["仪器自动化与调试测试\n(PyVISA / SCPI / OpenHTF / Sigrok / ngscopeclient)"]
+    P1["1. AI × Power Electronics
+(OpenPE / PWR_SIM_YS / MCP / Skills / PINN)"]
+    P2["2. 建模、仿真、物理场与控制
+(Pulsim / LTspice / QSPICE / PLECS / Simscape / MPC)"]
+    P3["3. EDA、PCB 与制造
+(KiCad / Freerouting / KiBot / 安规与清单)"]
+    P4["4. 芯片级：PMIC / 模拟 / 数字 IC
+(SKY130 / xschem / OpenLane / Yosys / Verilator)"]
+    P5["5. 系统硬件 / 电驱 / BMS / 原厂 SDK
+(USB PD / STM32G4 / TI C2000 / FOC / foxBMS)"]
+    P6["6. 实验测试、ATE 与调试
+(PyVISA / SCPI / OpenHTF / Sigrok / ngscopeclient)"]
 
-    AI --> SIM
-    AI --> EDA
-    AI --> IC
-    AI --> ATE
-    SIM --> MAG
-    SIM --> CTRL
-    MAG --> EDA
-    IC --> HW
-    CTRL --> HW
-    EDA --> HW
-    HW --> ATE
+    P1 --> P2
+    P1 --> P3
+    P1 --> P4
+    P1 --> P6
+    P2 --> P3
+    P3 --> P5
+    P4 --> P5
+    P5 --> P6
 ```
-
----
 
 ## 目录
 
-- [AI × 电力电子与 AI4EDA](#ai--电力电子与-ai4eda)
-  - [AI 原生工作台、Agent 与 MCP](#ai-原生工作台agent-与-mcp)
-  - [AI Skills 与设计评审/工作流](#ai-skills-与设计评审工作流)
+- [一、AI 赋能：AI × 电力电子与 AI4EDA](#一ai-赋能ai--电力电子与-ai4eda) (29)
+  - [AI 原生工作台与仿真平台](#ai-原生工作台与仿真平台)
+  - [MCP 服务：EDA / SPICE / 实验室仪器](#mcp-服务eda--spice--实验室仪器)
+  - [AI Skills、设计评审与工作流](#ai-skills设计评审与工作流)
   - [代码即硬件（Code-as-Hardware）](#代码即硬件code-as-hardware)
   - [PINN / PANN、LLM 基准与磁学数据集](#pinn--pannllm-基准与磁学数据集)
-- [开源 EDA 与 PCB 工程生态](#开源-eda-与-pcb-工程生态)
-  - [核心 EDA 套件](#核心-eda-套件)
-  - [KiCad 自动化、布线、打板与可视化](#kicad-自动化布线打板与可视化)
-  - [硬件设计清单与工程规范](#硬件设计清单与工程规范)
-  - [电磁场、寄生参数与多物理场仿真（EM / EMI / 热）](#电磁场寄生参数与多物理场仿真em--emi--热)
-- [电源管理芯片（PMIC）、模拟与数字 IC 设计](#电源管理芯片pmic模拟与数字-ic-设计)
-  - [开源 IC 工具链与 PDK](#开源-ic-工具链与-pdk)
-  - [PMIC / 模拟电路设计（LDO、带隙基准与 IP）](#pmic--模拟电路设计ldo带隙基准与-ip)
-  - [数字电路设计、RTL 与 FPGA 工具链](#数字电路设计rtl-与-fpga-工具链)
-- [电源仿真引擎与模型库](#电源仿真引擎与模型库)
-  - [通用开源仿真器与 Python 接口](#通用开源仿真器与-python-接口)
+- [二、建模、仿真、物理场与控制理论](#二建模仿真物理场与控制理论) (42)
+  - [通用开源仿真器与自动化脚本](#通用开源仿真器与自动化脚本)
   - [LTspice 电源模型库](#ltspice-电源模型库)
   - [QSPICE 电源模型库](#qspice-电源模型库)
   - [PLECS 电源模型库](#plecs-电源模型库)
   - [Simulink / Simscape 电源模型库](#simulink--simscape-电源模型库)
   - [环路补偿与电源计算器](#环路补偿与电源计算器)
-- [磁性元件优化、损耗计算与标准](#磁性元件优化损耗计算与标准)
-- [开源电源硬件与 USB PD](#开源电源硬件与-usb-pd)
-- [原厂官方 SDK 与参考设计](#原厂官方-sdk-与参考设计)
-  - [Texas Instruments (TI)](#texas-instruments-ti)
-  - [STMicroelectronics (ST)](#stmicroelectronics-st)
-  - [Infineon](#infineon)
-  - [Analog Devices (ADI)](#analog-devices-adi)
-  - [Microchip](#microchip)
-- [数字电源与构网/并网控制](#数字电源与构网并网控制)
-- [自动控制理论与现代控制算法](#自动控制理论与现代控制算法)
-- [电机驱动与电驱生态](#电机驱动与电驱生态)
-- [新能源、储能与 BMS](#新能源储能与-bms)
-- [仪器自动化控制与 ATE 测试（VISA / SCPI）](#仪器自动化控制与-ate-测试visa--scpi)
-  - [VISA / SCPI 控制与自动测试框架](#visa--scpi-控制与自动测试框架)
-  - [AI × 实验室仪器（MCP）](#ai--实验室仪器mcp)
+  - [磁性元件优化、损耗计算与标准](#磁性元件优化损耗计算与标准)
+  - [电磁场、寄生参数与多物理场（EM / EMI / 热）](#电磁场寄生参数与多物理场em--emi--热)
+  - [自动控制理论与现代控制算法](#自动控制理论与现代控制算法)
+- [三、EDA、PCB 设计与制造](#三edapcb-设计与制造) (16)
+  - [核心开源 EDA 套件](#核心开源-eda-套件)
+  - [KiCad / 立创EDA 自动化、布线、打板与可视化](#kicad--立创eda-自动化布线打板与可视化)
+  - [安规间距、载流与硬件评审清单](#安规间距载流与硬件评审清单)
+- [四、芯片级设计：PMIC、模拟与数字 IC](#四芯片级设计pmic模拟与数字-ic) (17)
+  - [开源 IC 工具链与 PDK](#开源-ic-工具链与-pdk)
+  - [PMIC 与模拟电路 IP（LDO / 带隙基准）](#pmic-与模拟电路-ipldo--带隙基准)
+  - [数字电路、RTL 与 FPGA 工具链](#数字电路rtl-与-fpga-工具链)
+- [五、系统级开源硬件、电驱、储能与原厂 SDK](#五系统级开源硬件电驱储能与原厂-sdk) (32)
+  - [开源开关电源、实验室电源与 USB PD](#开源开关电源实验室电源与-usb-pd)
+  - [电机驱动与电驱生态](#电机驱动与电驱生态)
+  - [新能源、储能与 BMS](#新能源储能与-bms)
+  - [原厂官方 SDK 与参考设计：Texas Instruments (TI)](#原厂官方-sdk-与参考设计texas-instruments-ti)
+  - [原厂官方 SDK 与参考设计：STMicroelectronics (ST)](#原厂官方-sdk-与参考设计stmicroelectronics-st)
+  - [原厂官方 SDK 与参考设计：Infineon](#原厂官方-sdk-与参考设计infineon)
+  - [原厂官方 SDK 与参考设计：Analog Devices (ADI)](#原厂官方-sdk-与参考设计analog-devices-adi)
+  - [原厂官方 SDK 与参考设计：Microchip](#原厂官方-sdk-与参考设计microchip)
+- [六、实验室测试、仪器自动化与调试](#六实验室测试仪器自动化与调试) (21)
+  - [VISA / SCPI 控制与 ATE 测试框架](#visa--scpi-控制与-ate-测试框架)
   - [仪器端 SCPI 解析与常用电源上位机](#仪器端-scpi-解析与常用电源上位机)
-  - [示波器 / 逻辑分析仪与调试生态](#示波器--逻辑分析仪与调试生态)
-- [学习资料、课程笔记与元合集](#学习资料课程笔记与元合集)
-- [国内生态与待补充方向](#国内生态与待补充方向)
-- [参与贡献](#参与贡献)
+  - [示波器、逻辑分析仪与协议解码](#示波器逻辑分析仪与协议解码)
+- [七、学习资源、元合集与贡献指南](#七学习资源元合集与贡献指南) (5)
+  - [学习笔记与元合集](#学习笔记与元合集)
 
 ---
 
-## AI × 电力电子与 AI4EDA
+## 一、AI 赋能：AI × 电力电子与 AI4EDA
 
-### AI 原生工作台、Agent 与 MCP
+### AI 原生工作台与仿真平台
 
 - **[Open-Power-Electronics/OpenPE](https://github.com/Open-Power-Electronics/OpenPE)** ![Stars](https://img.shields.io/github/stars/Open-Power-Electronics/OpenPE?style=flat-square&label=Stars)
   - `AI原生工作台` `KiCad` `ngspice` `Pulsim` | 面向电力电子工程师的 AI 原生桌面工作台，围绕 KiCad 工程构建，内置 `ngspice` 瞬态仿真与 `Pulsim` 采样控制环路仿真，支持主流 AI Agent 协同设计。
 - **[yangshuai2022-star/PWR_SIM_YS](https://github.com/yangshuai2022-star/PWR_SIM_YS)** ![Stars](https://img.shields.io/github/stars/yangshuai2022-star/PWR_SIM_YS?style=flat-square&label=Stars)
   - `AI原生平台` `变步长仿真` `Virtual FRA` `MCP` `Open-Core非商用免费` | AI 原生电力电子开发验证平台，含 DSP 外设层、Scope/Bode UI、C 控制代码仿真、AI Agent `mcp/` 与 15 个 TI 参考案例（非商用免费，商用需授权）。
+
+### MCP 服务：EDA / SPICE / 实验室仪器
+
+> 统一索引面向 KiCad、LTspice/Ngspice 与真实实验室仪器的 Model Context Protocol（MCP）服务，方便 AI Agent 安全调用工程工具。
+
 - **[mixelpixx/KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server)** ![Stars](https://img.shields.io/github/stars/mixelpixx/KiCAD-MCP-Server?style=flat-square&label=Stars)
   - `MCP` `KiCad` `端到端自动化` | 高星 KiCad MCP Server，让 AI 助手直接参与原理图设计、符号/封装生成、布线、ERC/DRC 校验与生产文件输出。
 - **[Seeed-Studio/kicad-mcp-server](https://github.com/Seeed-Studio/kicad-mcp-server)** ![Stars](https://img.shields.io/github/stars/Seeed-Studio/kicad-mcp-server?style=flat-square&label=Stars)
@@ -113,10 +115,14 @@ flowchart LR
   - `MCP` `KiCad` `原理图API` | 基于 Model Context Protocol 的 KiCad 原理图操作服务，支持符号库检索、放置器件与自动连线。
 - **[Cognitohazard/ltspice-mcp](https://github.com/Cognitohazard/ltspice-mcp)** ![Stars](https://img.shields.io/github/stars/Cognitohazard/ltspice-mcp?style=flat-square&label=Stars)
   - `MCP` `LTspice` `Ngspice` | 让 LLM 能够调用 LTspice 与 Ngspice 设计、仿真和分析 SPICE 电路的 MCP 服务器。
-- **[PINN-agent/PINN-trainer](https://github.com/PINN-agent/PINN-trainer)** ![Stars](https://img.shields.io/github/stars/PINN-agent/PINN-trainer?style=flat-square&label=Stars)
-  - `PINN` `Agent` `RAG` | 探索使用 LLM + RAG 决策闭环自动配置与调优物理信息神经网络（PINN），应对损失不平衡与多尺度 PDE 求解问题。
+- **[mp911de/siglent-scpi-mcp](https://github.com/mp911de/siglent-scpi-mcp)** ![Stars](https://img.shields.io/github/stars/mp911de/siglent-scpi-mcp?style=flat-square&label=Stars)
+  - `MCP` `鼎阳Siglent` `SCPI/TCP` | 面向鼎阳（Siglent）示波器与可编程电源的 MCP Server，支持流式 HTTP 传输与可观测性。
+- **[K-Dense-AI/lab-instrument-mcps](https://github.com/K-Dense-AI/lab-instrument-mcps)** ![Stars](https://img.shields.io/github/stars/K-Dense-AI/lab-instrument-mcps?style=flat-square&label=Stars)
+  - `MCP` `安全门控` `审计日志` | 面向真实实验室仪器的 MCP 服务集合，内置安全参数边界、只读模式、审计日志与仿真模拟。
+- **[armchairdeity/mcp-server-scpi](https://github.com/armchairdeity/mcp-server-scpi)** ![Stars](https://img.shields.io/github/stars/armchairdeity/mcp-server-scpi?style=flat-square&label=Stars)
+  - `MCP` `SCPI/VISA` `目标级指令` | 让 AI Agent 以目标级指令安全操控示波器与实验室仪器的 SCPI/VISA MCP Server。
 
-### AI Skills 与设计评审/工作流
+### AI Skills、设计评审与工作流
 
 > 面向 Claude Code / Codex 等 AI 编程助手的领域技能包（Skills）与工程门禁工作流，聚焦拓扑识别、仿真排错、原理图评审与 EDA 制造交付。
 
@@ -132,6 +138,8 @@ flowchart LR
   - `MIT` `嘉立创EDA专业版` `G1–G5门禁` | 面向 LCEDA / EasyEDA Pro 的 AI 设计流程与制板规范门禁 Skill，覆盖原理图规格检查、制板规则核对与 Gerber/BOM/坐标导出（离线仅依赖 Python 标准库）。
 - **[jackwang988/schematic-review-expert](https://github.com/jackwang988/schematic-review-expert)** ![Stars](https://img.shields.io/github/stars/jackwang988/schematic-review-expert?style=flat-square&label=Stars)
   - `MIT` `原理图评审` `Python标准库` | 六阶段原理图辅助评审 Skill，按“图纸 → 连线 → 手册 → 证据”输出含位号、页码、规则依据与待确认项的结构化报告。
+- **[PINN-agent/PINN-trainer](https://github.com/PINN-agent/PINN-trainer)** ![Stars](https://img.shields.io/github/stars/PINN-agent/PINN-trainer?style=flat-square&label=Stars)
+  - `PINN` `Agent` `RAG` | 探索使用 LLM + RAG 决策闭环自动配置与调优物理信息神经网络（PINN），应对损失不平衡与多尺度 PDE 求解问题。
 
 ### 代码即硬件（Code-as-Hardware）
 
@@ -148,10 +156,10 @@ flowchart LR
 
 - **[IEEE-PELS/awesome-PELS-open-source-ai-tools](https://github.com/IEEE-PELS/awesome-PELS-open-source-ai-tools)** ![Stars](https://img.shields.io/github/stars/IEEE-PELS/awesome-PELS-open-source-ai-tools?style=flat-square&label=Stars)
   - `权威合集` `IEEE PELS` `ML/RL` | IEEE 电力电子学会维护的开源 AI 工具导航，汇集数据集（MagNet 等）、PE-GPT、深度强化学习 MPC 与参数辨识工具。
-- **[tusharpathaknyu/PowerElecLLM](https://github.com/tusharpathaknyu/PowerElecLLM)** ![Stars](https://img.shields.io/github/stars/tusharpathaknyu/PowerElecLLM?style=flat-square&label=Stars)
-  - `LLM基准` `SPICE验证` `LangGraph` | 面向电力电子电路设计的 LLM 评测框架，以 SPICE 仿真作为端到端真值，包含微调流水线与设计修复 Agent 工作流。
 - **[XinzeLee/PE-GPT](https://github.com/XinzeLee/PE-GPT)** ![Stars](https://img.shields.io/github/stars/XinzeLee/PE-GPT?style=flat-square&label=Stars)
   - `IEEE TIE` `LLM` `电力电子设计` | IEEE TIE 论文《PE-GPT: a New Paradigm for Power Electronics Design》官方开源仓库，探索大模型驱动的电力电子设计新范式。
+- **[tusharpathaknyu/PowerElecLLM](https://github.com/tusharpathaknyu/PowerElecLLM)** ![Stars](https://img.shields.io/github/stars/tusharpathaknyu/PowerElecLLM?style=flat-square&label=Stars)
+  - `LLM基准` `SPICE验证` `LangGraph` | 面向电力电子电路设计的 LLM 评测框架，以 SPICE 仿真作为端到端真值，包含微调流水线与设计修复 Agent 工作流。
 - **[XinzeLee/PANN](https://github.com/XinzeLee/PANN)** ![Stars](https://img.shields.io/github/stars/XinzeLee/PANN?style=flat-square&label=Stars)
   - `PANN` `建模教程` `迁移学习` | 物理信息人工神经网络（PANN）相关代码和教程，面向可解释、轻量化及跨域迁移的电力电子建模与设计。
 - **[ms140429/PIML_Converter](https://github.com/ms140429/PIML_Converter)** ![Stars](https://img.shields.io/github/stars/ms140429/PIML_Converter?style=flat-square&label=Stars)
@@ -165,112 +173,9 @@ flowchart LR
 
 ---
 
-## 开源 EDA 与 PCB 工程生态
+## 二、建模、仿真、物理场与控制理论
 
-### 核心 EDA 套件
-
-- **[KiCad/kicad-source-mirror](https://github.com/KiCad/kicad-source-mirror)** ![Stars](https://img.shields.io/github/stars/KiCad/kicad-source-mirror?style=flat-square&label=Stars)
-  - `KiCad` `开源EDA标杆` `原理图+PCB+SPICE` | 全球最成熟的开源 PCB EDA 套件官方源码镜像，支持原理图、PCB、3D 视图、Python API 与 Ngspice 联合仿真。
-- **[LibrePCB/LibrePCB](https://github.com/LibrePCB/LibrePCB)** ![Stars](https://img.shields.io/github/stars/LibrePCB/LibrePCB?style=flat-square&label=Stars)
-  - `跨平台EDA` `现代库管理` | 设计简洁、跨平台的开源原理图与 PCB EDA 软件，拥有独特的库管理体系。
-- **[horizon-eda/horizon](https://github.com/horizon-eda/horizon)** ![Stars](https://img.shields.io/github/stars/horizon-eda/horizon?style=flat-square&label=Stars)
-  - `约束驱动` `数据管理` `开源EDA` | 功能丰富的开源 EDA 套件，主打现代 UI、约束驱动设计与标签化元器件库管理。
-
-### KiCad 自动化、布线、打板与可视化
-
-- **[freerouting/freerouting](https://github.com/freerouting/freerouting)** ![Stars](https://img.shields.io/github/stars/freerouting/freerouting?style=flat-square&label=Stars)
-  - `自动布线` `KiCad` `DSN/SES` | 最知名的开源 PCB 自动布线引擎，广泛配合 KiCad 使用。
-- **[drandyhaas/KiCadRoutingTools](https://github.com/drandyhaas/KiCadRoutingTools)** ![Stars](https://img.shields.io/github/stars/drandyhaas/KiCadRoutingTools?style=flat-square&label=Stars)
-  - `Rust+Python` `布线辅助` `KiCad` | 使用 Rust/Python 加速的 KiCad 路由辅助工具集。
-- **[INTI-CMNB/KiBot](https://github.com/INTI-CMNB/KiBot)** ![Stars](https://img.shields.io/github/stars/INTI-CMNB/KiBot?style=flat-square&label=Stars)
-  - `CI/CD` `Gerber/BOM` `KiCad` | 强大的 KiCad 自动化工具，可在命令行或 GitHub Actions 中自动导出 Gerber、钻孔、BOM、原理图 PDF 与 3D STEP。
-- **[yaqwsx/KiKit](https://github.com/yaqwsx/KiKit)** ![Stars](https://img.shields.io/github/stars/yaqwsx/KiKit?style=flat-square&label=Stars)
-  - `拼板` `邮票孔` `自动化制造` | KiCad 制造与拼板神器，支持一键生成带工艺边/邮票孔的生产拼板与制造输出。
-- **[Bouni/kicad-jlcpcb-tools](https://github.com/Bouni/kicad-jlcpcb-tools)** ![Stars](https://img.shields.io/github/stars/Bouni/kicad-jlcpcb-tools?style=flat-square&label=Stars)
-  - `嘉立创SMT` `BOM/CPL` `LCSC` | 专为嘉立创贴片打造的 KiCad 插件，支持在 KiCad 内直接查料库、绑定 LCSC 编号并生成 BOM/坐标文件。
-- **[openscopeproject/InteractiveHtmlBom](https://github.com/openscopeproject/InteractiveHtmlBom)** ![Stars](https://img.shields.io/github/stars/openscopeproject/InteractiveHtmlBom?style=flat-square&label=Stars)
-  - `手焊神器` `交互式BOM` | 生成可离线交互的单文件 HTML BOM，高亮器件在 PCB 上的精确位置，极大提升样板手工焊接与调试效率。
-- **[theacodes/kicanvas](https://github.com/theacodes/kicanvas)** ![Stars](https://img.shields.io/github/stars/theacodes/kicanvas?style=flat-square&label=Stars)
-  - `WebGL` `浏览器查看器` `文档嵌入` | 基于 WebGL 的 KiCad 原理图与 PCB 网页端交互式查看器，方便在项目文档或博客中直接嵌入展示。
-- **[EasyKiConverter/EasyKiConverter](https://github.com/EasyKiConverter/EasyKiConverter)** ![Stars](https://img.shields.io/github/stars/EasyKiConverter/EasyKiConverter?style=flat-square&label=Stars)
-  - `立创EDA/EasyEDA` `LCSC` `KiCad/Altium` | 基于 Qt 6/C++17 的工具，可将立创商城/EasyEDA 元件库与封装转换为 KiCad、Altium、Xpedition 格式。
-- **[RigoLigoRLC/LC2KiCad](https://github.com/RigoLigoRLC/LC2KiCad)** ![Stars](https://img.shields.io/github/stars/RigoLigoRLC/LC2KiCad?style=flat-square&label=Stars)
-  - `立创EDA/LCEDA` `KiCad` `格式迁移` | 用于将立创 EDA / EasyEDA 工程与原理图文件迁移转换为 KiCad 格式的 C++ 工具。
-- **[upb-lea/KiClearance](https://github.com/upb-lea/KiClearance)** ![Stars](https://img.shields.io/github/stars/upb-lea/KiClearance?style=flat-square&label=Stars)
-  - `高压安规` `电气间隙` `KiCad` | 帕德博恩大学（LEA）开源工具，通过可读表格一键为 KiCad 生成网络间高压电气间隙/爬电规则。
-- **[ymic9963/twc](https://github.com/ymic9963/twc)** ![Stars](https://img.shields.io/github/stars/ymic9963/twc?style=flat-square&label=Stars)
-  - `IPC-2152` `IPC-2221` `载流线宽` | 离线命令行 PCB 走线载流宽度计算器，同时支持经典 IPC-2221 与更贴合热特性的 IPC-2152 标准。
-
-### 硬件设计清单与工程规范
-
-- **[azonenberg/pcb-checklist](https://github.com/azonenberg/pcb-checklist)** ![Stars](https://img.shields.io/github/stars/azonenberg/pcb-checklist?style=flat-square&label=Stars)
-  - `签核清单` `实战避坑` `原理图/PCB` | 由实战硬件踩坑经验沉淀而成的经典 PCB 投板前评审清单，适合高密度与复杂板卡自查。
-- **[grosdode/PCB-design](https://github.com/grosdode/PCB-design)** ![Stars](https://img.shields.io/github/stars/grosdode/PCB-design?style=flat-square&label=Stars)
-  - `DFM` `投板前检查` `SMT装配` | 覆盖原理图（测试点、去耦、悬空引脚）、PCB 布局与 SMT 装配的完整检查清单。
-
-### 电磁场、寄生参数与多物理场仿真（EM / EMI / 热）
-
-- **[thliebig/openEMS-Project](https://github.com/thliebig/openEMS-Project)** ![Stars](https://img.shields.io/github/stars/thliebig/openEMS-Project?style=flat-square&label=Stars)
-  - `FDTD` `EMI/RF` `Python/Octave` | 开源时域有限差分（FDTD）电磁场求解器，支持 Python/Octave/MATLAB 脚本化建模，可用于 PCB 寄生参数与 EMI/RF 分析。
-- **[tombueng/emcvisual](https://github.com/tombueng/emcvisual)** ![Stars](https://img.shields.io/github/stars/tombueng/emcvisual?style=flat-square&label=Stars)
-  - `EMC/EMI` `KiCad` `CISPR 32` `浏览器端` | 面向 KiCad PCB 的浏览器端 EMC/EMI 近场仿真可视化工具，支持 3D 场图、虚拟近场探头、频谱输出与 CISPR 32 估算。
-- **[ediloren/FastHenry2](https://github.com/ediloren/FastHenry2)** ![Stars](https://img.shields.io/github/stars/ediloren/FastHenry2?style=flat-square&label=Stars)
-  - `3D寄生电感` `电阻提取` `MIT经典` | 源自 MIT 的准静态 3D 导体电感与电阻提取金标准，适合分析母排、功率回路与高频变压器寄生参数。
-- **[ElmerCSC/elmerfem](https://github.com/ElmerCSC/elmerfem)** ![Stars](https://img.shields.io/github/stars/ElmerCSC/elmerfem?style=flat-square&label=Stars)
-  - `多物理场FEM` `电热磁耦合` `开源求解器` | 开源多物理场有限元套件，常用于大功率器件、磁件与散热结构的电-热-磁耦合分析。
-
----
-
-## 电源管理芯片（PMIC）、模拟与数字 IC 设计
-
-### 开源 IC 工具链与 PDK
-
-- **[iic-jku/IIC-OSIC-TOOLS](https://github.com/iic-jku/IIC-OSIC-TOOLS)** ![Stars](https://img.shields.io/github/stars/iic-jku/IIC-OSIC-TOOLS?style=flat-square&label=Stars)
-  - `一站式Docker` `模拟/数字IC` `SKY130/IHP/GF180` | 约翰内斯开普勒大学维护的全能开源 IC 设计容器，预装 Xschem、Ngspice、Magic、KLayout、OpenLane、OpenROAD 及主流开源 PDK。
-- **[google/skywater-pdk](https://github.com/google/skywater-pdk)** ![Stars](https://img.shields.io/github/stars/google/skywater-pdk?style=flat-square&label=Stars)
-  - `开源PDK` `130nm CMOS` `Google/SkyWater` | 里程碑式的可流片开源 130nm CMOS 工艺设计套件（SKY130），支撑大量开源 PMIC / LDO / 带隙基准实验。
-- **[IHP-GmbH/IHP-Open-PDK](https://github.com/IHP-GmbH/IHP-Open-PDK)** ![Stars](https://img.shields.io/github/stars/IHP-GmbH/IHP-Open-PDK?style=flat-square&label=Stars)
-  - `开源PDK` `130nm SiGe BiCMOS` `模拟/RF` | IHP 开源 130nm SiGe BiCMOS PDK，非常适合高性能模拟、混合信号与射频电路设计。
-- **[StefanSchippers/xschem](https://github.com/StefanSchippers/xschem)** ![Stars](https://img.shields.io/github/stars/StefanSchippers/xschem?style=flat-square&label=Stars)
-  - `原理图捕获` `Ngspice/Xyce` `模拟IC` | 开源模拟/混合信号 IC 设计最主流的层次化原理图编辑器，无缝导出 Ngspice / Xyce 网表。
-- **[The-OpenROAD-Project/OpenROAD](https://github.com/The-OpenROAD-Project/OpenROAD)** ![Stars](https://img.shields.io/github/stars/The-OpenROAD-Project/OpenROAD?style=flat-square&label=Stars)
-  - `数字ASIC` `RTL-to-GDSII` `开源EDA` | 开源全流程数字 IC 实现工具，涵盖综合、布局规划、时钟树综合、布线与签核。
-- **[The-OpenROAD-Project/OpenLane](https://github.com/The-OpenROAD-Project/OpenLane)** ![Stars](https://img.shields.io/github/stars/The-OpenROAD-Project/OpenLane?style=flat-square&label=Stars)
-  - `自动化流片` `RTL-to-GDSII` | 基于 OpenROAD、Yosys、Magic、KLayout、Netgen 构建的自动化数字 ASIC 实现流程。
-
-### PMIC / 模拟电路设计（LDO、带隙基准与 IP）
-
-- **[shalan/Awesome-Sky130-IPs](https://github.com/shalan/Awesome-Sky130-IPs)** ![Stars](https://img.shields.io/github/stars/shalan/Awesome-Sky130-IPs?style=flat-square&label=Stars)
-  - `IP合集` `LDO/Buck/BGR` `SKY130` | 精选 SKY130 开源模拟与数字 IP 清单，涵盖 1.8V/3.3V LDO、Buck 变换器、带隙基准与数据转换器。
-- **[ChrisZonghaoLi/sky130_ldo_rl](https://github.com/ChrisZonghaoLi/sky130_ldo_rl)** ![Stars](https://img.shields.io/github/stars/ChrisZonghaoLi/sky130_ldo_rl?style=flat-square&label=Stars)
-  - `AI×PMIC` `LDO` `RL+GNN` `SKY130` | 结合强化学习（RL）与图神经网络（GNN）在 SKY130 工艺下自动优化 LDO 架构的开源代码。
-- **[johnkustin/bandgapReferenceCircuit](https://github.com/johnkustin/bandgapReferenceCircuit)** ![Stars](https://img.shields.io/github/stars/johnkustin/bandgapReferenceCircuit?style=flat-square&label=Stars)
-  - `带隙基准` `CTAT/PTAT` `SKY130` | 基于 SKY130 的带隙电压基准核心电路实现与 CTAT/PTAT 分析。
-- **[vsdip/avsdbgp_3v3_sky130_v1](https://github.com/vsdip/avsdbgp_3v3_sky130_v1)** ![Stars](https://img.shields.io/github/stars/vsdip/avsdbgp_3v3_sky130_v1?style=flat-square&label=Stars)
-  - `3.3V BGR` `前仿/后仿` `SKY130` | 通用 3.3V 带隙基准开源前/后仿真验证工作区。
-- **[piyushgos21/sky130-analog-design](https://github.com/piyushgos21/sky130-analog-design)** ![Stars](https://img.shields.io/github/stars/piyushgos21/sky130-analog-design?style=flat-square&label=Stars)
-  - `全定制模拟` `电流镜/运放` `Xschem+Magic` | 演示从 MOS 特性分析、电流镜到运放的全定制模拟 IC 开源流程（Xschem / Ngspice / Magic / Netgen）。
-
-### 数字电路设计、RTL 与 FPGA 工具链
-
-- **[YosysHQ/yosys](https://github.com/YosysHQ/yosys)** ![Stars](https://img.shields.io/github/stars/YosysHQ/yosys?style=flat-square&label=Stars)
-  - `RTL综合` `Verilog` `FPGA/ASIC` | 开源硬件综合工具链基石，广泛用于数字电源控制逻辑/PWM/状态机的 FPGA 与 ASIC 综合。
-- **[YosysHQ/nextpnr](https://github.com/YosysHQ/nextpnr)** ![Stars](https://img.shields.io/github/stars/YosysHQ/nextpnr?style=flat-square&label=Stars)
-  - `FPGA布局布线` `开源工具链` | 跨平台、厂商中立的开源 FPGA 布局布线工具。
-- **[verilator/verilator](https://github.com/verilator/verilator)** ![Stars](https://img.shields.io/github/stars/verilator/verilator?style=flat-square&label=Stars)
-  - `SystemVerilog` `高速仿真` `Lint` | 将 Verilog/SystemVerilog 编译为 C++/SystemC 的超高速开源仿真器与静态检查工具。
-- **[steveicarus/iverilog](https://github.com/steveicarus/iverilog)** ![Stars](https://img.shields.io/github/stars/steveicarus/iverilog?style=flat-square&label=Stars)
-  - `Verilog` `轻量仿真` `IEEE 1364` | 经典轻量级开源 Verilog 仿真器，适合教学与日常 RTL 模块快速验证。
-- **[cocotb/cocotb](https://github.com/cocotb/cocotb)** ![Stars](https://img.shields.io/github/stars/cocotb/cocotb?style=flat-square&label=Stars)
-  - `Python验证` `Testbench` `RTL` | 基于 Python 协程的 RTL 协同仿真验证框架，非常适合将数字控制算法验证接入 pytest / CI。
-- **[amaranth-lang/amaranth](https://github.com/amaranth-lang/amaranth)** ![Stars](https://img.shields.io/github/stars/amaranth-lang/amaranth?style=flat-square&label=Stars)
-  - `Python HDL` `现代数字设计` | 基于 Python 的现代硬件描述语言与工具链（原 nMigen），易于生成参数化数字电源外设与控制器。
-
----
-
-## 电源仿真引擎与模型库
-
-### 通用开源仿真器与 Python 接口
+### 通用开源仿真器与自动化脚本
 
 - **[lgili/Pulsim](https://github.com/lgili/Pulsim)** ![Stars](https://img.shields.io/github/stars/lgili/Pulsim?style=flat-square&label=Stars)
   - `C++23` `Python` `高速开关仿真` | 专为开关电源与电力电子设计的分段线性状态空间仿真器，通过缓存开关组合状态矩阵避免传统 SPICE 反复全量 LU 分解。
@@ -344,9 +249,7 @@ flowchart LR
 - **[whileman133/fastZ](https://github.com/whileman133/fastZ)** ![Stars](https://img.shields.io/github/stars/whileman133/fastZ?style=flat-square&label=Stars)
   - `Python` `阻抗分析` `补偿器绘图` | 集总参数阻抗计算与频域绘图工具，适合分析开关电源输出阻抗及运放型 PID/超前滞后补偿网络。
 
----
-
-## 磁性元件优化、损耗计算与标准
+### 磁性元件优化、损耗计算与标准
 
 - **[OpenMagnetics/MKF](https://github.com/OpenMagnetics/MKF)** ![Stars](https://img.shields.io/github/stars/OpenMagnetics/MKF?style=flat-square&label=Stars)
   - `C++核心` `损耗/热分析` `开源磁学` | OpenMagnetics（Magnetics Knowledge Foundation）核心仿真引擎，涵盖变压器、电感、扼流圈的物理模型、损耗计算与热分析。
@@ -359,9 +262,127 @@ flowchart LR
 - **[Power-Supply-Manufacturers-Association/MAS](https://github.com/Power-Supply-Manufacturers-Association/MAS)** ![Stars](https://img.shields.io/github/stars/Power-Supply-Manufacturers-Association/MAS?style=flat-square&label=Stars)
   - `数据标准` `PSMA` `厂商中立` | 面向磁元件设计与仿真的数据模型标准（Magnetics Analysis Schema），与 OpenMagnetics 生态深度协同。
 
+### 电磁场、寄生参数与多物理场（EM / EMI / 热）
+
+- **[thliebig/openEMS-Project](https://github.com/thliebig/openEMS-Project)** ![Stars](https://img.shields.io/github/stars/thliebig/openEMS-Project?style=flat-square&label=Stars)
+  - `FDTD` `EMI/RF` `Python/Octave` | 开源时域有限差分（FDTD）电磁场求解器，支持 Python/Octave/MATLAB 脚本化建模，可用于 PCB 寄生参数与 EMI/RF 分析。
+- **[tombueng/emcvisual](https://github.com/tombueng/emcvisual)** ![Stars](https://img.shields.io/github/stars/tombueng/emcvisual?style=flat-square&label=Stars)
+  - `EMC/EMI` `KiCad` `CISPR 32` `浏览器端` | 面向 KiCad PCB 的浏览器端 EMC/EMI 近场仿真可视化工具，支持 3D 场图、虚拟近场探头、频谱输出与 CISPR 32 估算。
+- **[ediloren/FastHenry2](https://github.com/ediloren/FastHenry2)** ![Stars](https://img.shields.io/github/stars/ediloren/FastHenry2?style=flat-square&label=Stars)
+  - `3D寄生电感` `电阻提取` `MIT经典` | 源自 MIT 的准静态 3D 导体电感与电阻提取金标准，适合分析母排、功率回路与高频变压器寄生参数。
+- **[ElmerCSC/elmerfem](https://github.com/ElmerCSC/elmerfem)** ![Stars](https://img.shields.io/github/stars/ElmerCSC/elmerfem?style=flat-square&label=Stars)
+  - `多物理场FEM` `电热磁耦合` `开源求解器` | 开源多物理场有限元套件，常用于大功率器件、磁件与散热结构的电-热-磁耦合分析。
+
+### 自动控制理论与现代控制算法
+
+- **[python-control/python-control](https://github.com/python-control/python-control)** ![Stars](https://img.shields.io/github/stars/python-control/python-control?style=flat-square&label=Stars)
+  - `Python` `经典/现代控制` `Bode/Nyquist/LQR` | 最主流的 Python 控制系统分析与设计库，涵盖频域/状态空间建模、根轨迹、Bode/Nyquist、LQR 与状态观测器。
+- **[casadi/casadi](https://github.com/casadi/casadi)** ![Stars](https://img.shields.io/github/stars/casadi/casadi?style=flat-square&label=Stars)
+  - `符号自动微分` `最优控制` `Python/C++/MATLAB` | 数值优化与最优控制核心框架，支持前后向自动微分、代码生成及对接 IPOPT/SUNDIALS 等求解器。
+- **[osqp/osqp](https://github.com/osqp/osqp)** ![Stars](https://img.shields.io/github/stars/osqp/osqp?style=flat-square&label=Stars)
+  - `QP求解器` `嵌入式C` `MPC核心` | 高效、鲁棒、可嵌入单片机的凸二次规划（QP）求解器，常用于电力电子与电机控制中的线性 MPC。
+- **[acados/acados](https://github.com/acados/acados)** ![Stars](https://img.shields.io/github/stars/acados/acados?style=flat-square&label=Stars)
+  - `NMPC` `实时嵌入式` `C/Python/MATLAB` | 面向实时嵌入式场景的快速非线性最优控制与 NMPC 求解器，底层集成高性能线性代数库 BLASFEO。
+- **[do-mpc/do-mpc](https://github.com/do-mpc/do-mpc)** ![Stars](https://img.shields.io/github/stars/do-mpc/do-mpc?style=flat-square&label=Stars)
+  - `Python` `鲁棒MPC` `MHE` | 基于 CasADi 的模型预测控制（MPC）与滚动时域估计（MHE）工具箱，适合快速搭建闭环预测控制原型。
+
 ---
 
-## 开源电源硬件与 USB PD
+## 三、EDA、PCB 设计与制造
+
+### 核心开源 EDA 套件
+
+- **[KiCad/kicad-source-mirror](https://github.com/KiCad/kicad-source-mirror)** ![Stars](https://img.shields.io/github/stars/KiCad/kicad-source-mirror?style=flat-square&label=Stars)
+  - `KiCad` `开源EDA标杆` `原理图+PCB+SPICE` | 全球最成熟的开源 PCB EDA 套件官方源码镜像，支持原理图、PCB、3D 视图、Python API 与 Ngspice 联合仿真。
+- **[LibrePCB/LibrePCB](https://github.com/LibrePCB/LibrePCB)** ![Stars](https://img.shields.io/github/stars/LibrePCB/LibrePCB?style=flat-square&label=Stars)
+  - `跨平台EDA` `现代库管理` | 设计简洁、跨平台的开源原理图与 PCB EDA 软件，拥有独特的库管理体系。
+- **[horizon-eda/horizon](https://github.com/horizon-eda/horizon)** ![Stars](https://img.shields.io/github/stars/horizon-eda/horizon?style=flat-square&label=Stars)
+  - `约束驱动` `数据管理` `开源EDA` | 功能丰富的开源 EDA 套件，主打现代 UI、约束驱动设计与标签化元器件库管理。
+
+### KiCad / 立创EDA 自动化、布线、打板与可视化
+
+- **[freerouting/freerouting](https://github.com/freerouting/freerouting)** ![Stars](https://img.shields.io/github/stars/freerouting/freerouting?style=flat-square&label=Stars)
+  - `自动布线` `KiCad` `DSN/SES` | 最知名的开源 PCB 自动布线引擎，广泛配合 KiCad 使用。
+- **[drandyhaas/KiCadRoutingTools](https://github.com/drandyhaas/KiCadRoutingTools)** ![Stars](https://img.shields.io/github/stars/drandyhaas/KiCadRoutingTools?style=flat-square&label=Stars)
+  - `Rust+Python` `布线辅助` `KiCad` | 使用 Rust/Python 加速的 KiCad 路由辅助工具集。
+- **[INTI-CMNB/KiBot](https://github.com/INTI-CMNB/KiBot)** ![Stars](https://img.shields.io/github/stars/INTI-CMNB/KiBot?style=flat-square&label=Stars)
+  - `CI/CD` `Gerber/BOM` `KiCad` | 强大的 KiCad 自动化工具，可在命令行或 GitHub Actions 中自动导出 Gerber、钻孔、BOM、原理图 PDF 与 3D STEP。
+- **[yaqwsx/KiKit](https://github.com/yaqwsx/KiKit)** ![Stars](https://img.shields.io/github/stars/yaqwsx/KiKit?style=flat-square&label=Stars)
+  - `拼板` `邮票孔` `自动化制造` | KiCad 制造与拼板神器，支持一键生成带工艺边/邮票孔的生产拼板与制造输出。
+- **[Bouni/kicad-jlcpcb-tools](https://github.com/Bouni/kicad-jlcpcb-tools)** ![Stars](https://img.shields.io/github/stars/Bouni/kicad-jlcpcb-tools?style=flat-square&label=Stars)
+  - `嘉立创SMT` `BOM/CPL` `LCSC` | 专为嘉立创贴片打造的 KiCad 插件，支持在 KiCad 内直接查料库、绑定 LCSC 编号并生成 BOM/坐标文件。
+- **[openscopeproject/InteractiveHtmlBom](https://github.com/openscopeproject/InteractiveHtmlBom)** ![Stars](https://img.shields.io/github/stars/openscopeproject/InteractiveHtmlBom?style=flat-square&label=Stars)
+  - `手焊神器` `交互式BOM` | 生成可离线交互的单文件 HTML BOM，高亮器件在 PCB 上的精确位置，极大提升样板手工焊接与调试效率。
+- **[theacodes/kicanvas](https://github.com/theacodes/kicanvas)** ![Stars](https://img.shields.io/github/stars/theacodes/kicanvas?style=flat-square&label=Stars)
+  - `WebGL` `浏览器查看器` `文档嵌入` | 基于 WebGL 的 KiCad 原理图与 PCB 网页端交互式查看器，方便在项目文档或博客中直接嵌入展示。
+- **[EasyKiConverter/EasyKiConverter](https://github.com/EasyKiConverter/EasyKiConverter)** ![Stars](https://img.shields.io/github/stars/EasyKiConverter/EasyKiConverter?style=flat-square&label=Stars)
+  - `立创EDA/EasyEDA` `LCSC` `KiCad/Altium` | 基于 Qt 6/C++17 的工具，可将立创商城/EasyEDA 元件库与封装转换为 KiCad、Altium、Xpedition 格式。
+- **[RigoLigoRLC/LC2KiCad](https://github.com/RigoLigoRLC/LC2KiCad)** ![Stars](https://img.shields.io/github/stars/RigoLigoRLC/LC2KiCad?style=flat-square&label=Stars)
+  - `立创EDA/LCEDA` `KiCad` `格式迁移` | 用于将立创 EDA / EasyEDA 工程与原理图文件迁移转换为 KiCad 格式的 C++ 工具。
+
+### 安规间距、载流与硬件评审清单
+
+- **[upb-lea/KiClearance](https://github.com/upb-lea/KiClearance)** ![Stars](https://img.shields.io/github/stars/upb-lea/KiClearance?style=flat-square&label=Stars)
+  - `高压安规` `电气间隙` `KiCad` | 帕德博恩大学（LEA）开源工具，通过可读表格一键为 KiCad 生成网络间高压电气间隙/爬电规则。
+- **[ymic9963/twc](https://github.com/ymic9963/twc)** ![Stars](https://img.shields.io/github/stars/ymic9963/twc?style=flat-square&label=Stars)
+  - `IPC-2152` `IPC-2221` `载流线宽` | 离线命令行 PCB 走线载流宽度计算器，同时支持经典 IPC-2221 与更贴合热特性的 IPC-2152 标准。
+- **[azonenberg/pcb-checklist](https://github.com/azonenberg/pcb-checklist)** ![Stars](https://img.shields.io/github/stars/azonenberg/pcb-checklist?style=flat-square&label=Stars)
+  - `签核清单` `实战避坑` `原理图/PCB` | 由实战硬件踩坑经验沉淀而成的经典 PCB 投板前评审清单，适合高密度与复杂板卡自查。
+- **[grosdode/PCB-design](https://github.com/grosdode/PCB-design)** ![Stars](https://img.shields.io/github/stars/grosdode/PCB-design?style=flat-square&label=Stars)
+  - `DFM` `投板前检查` `SMT装配` | 覆盖原理图（测试点、去耦、悬空引脚）、PCB 布局与 SMT 装配的完整检查清单。
+
+---
+
+## 四、芯片级设计：PMIC、模拟与数字 IC
+
+### 开源 IC 工具链与 PDK
+
+- **[iic-jku/IIC-OSIC-TOOLS](https://github.com/iic-jku/IIC-OSIC-TOOLS)** ![Stars](https://img.shields.io/github/stars/iic-jku/IIC-OSIC-TOOLS?style=flat-square&label=Stars)
+  - `一站式Docker` `模拟/数字IC` `SKY130/IHP/GF180` | 约翰内斯开普勒大学维护的全能开源 IC 设计容器，预装 Xschem、Ngspice、Magic、KLayout、OpenLane、OpenROAD 及主流开源 PDK。
+- **[google/skywater-pdk](https://github.com/google/skywater-pdk)** ![Stars](https://img.shields.io/github/stars/google/skywater-pdk?style=flat-square&label=Stars)
+  - `开源PDK` `130nm CMOS` `Google/SkyWater` | 里程碑式的可流片开源 130nm CMOS 工艺设计套件（SKY130），支撑大量开源 PMIC / LDO / 带隙基准实验。
+- **[IHP-GmbH/IHP-Open-PDK](https://github.com/IHP-GmbH/IHP-Open-PDK)** ![Stars](https://img.shields.io/github/stars/IHP-GmbH/IHP-Open-PDK?style=flat-square&label=Stars)
+  - `开源PDK` `130nm SiGe BiCMOS` `模拟/RF` | IHP 开源 130nm SiGe BiCMOS PDK，非常适合高性能模拟、混合信号与射频电路设计。
+- **[StefanSchippers/xschem](https://github.com/StefanSchippers/xschem)** ![Stars](https://img.shields.io/github/stars/StefanSchippers/xschem?style=flat-square&label=Stars)
+  - `原理图捕获` `Ngspice/Xyce` `模拟IC` | 开源模拟/混合信号 IC 设计最主流的层次化原理图编辑器，无缝导出 Ngspice / Xyce 网表。
+- **[The-OpenROAD-Project/OpenROAD](https://github.com/The-OpenROAD-Project/OpenROAD)** ![Stars](https://img.shields.io/github/stars/The-OpenROAD-Project/OpenROAD?style=flat-square&label=Stars)
+  - `数字ASIC` `RTL-to-GDSII` `开源EDA` | 开源全流程数字 IC 实现工具，涵盖综合、布局规划、时钟树综合、布线与签核。
+- **[The-OpenROAD-Project/OpenLane](https://github.com/The-OpenROAD-Project/OpenLane)** ![Stars](https://img.shields.io/github/stars/The-OpenROAD-Project/OpenLane?style=flat-square&label=Stars)
+  - `自动化流片` `RTL-to-GDSII` | 基于 OpenROAD、Yosys、Magic、KLayout、Netgen 构建的自动化数字 ASIC 实现流程。
+
+### PMIC 与模拟电路 IP（LDO / 带隙基准）
+
+- **[shalan/Awesome-Sky130-IPs](https://github.com/shalan/Awesome-Sky130-IPs)** ![Stars](https://img.shields.io/github/stars/shalan/Awesome-Sky130-IPs?style=flat-square&label=Stars)
+  - `IP合集` `LDO/Buck/BGR` `SKY130` | 精选 SKY130 开源模拟与数字 IP 清单，涵盖 1.8V/3.3V LDO、Buck 变换器、带隙基准与数据转换器。
+- **[ChrisZonghaoLi/sky130_ldo_rl](https://github.com/ChrisZonghaoLi/sky130_ldo_rl)** ![Stars](https://img.shields.io/github/stars/ChrisZonghaoLi/sky130_ldo_rl?style=flat-square&label=Stars)
+  - `AI×PMIC` `LDO` `RL+GNN` `SKY130` | 结合强化学习（RL）与图神经网络（GNN）在 SKY130 工艺下自动优化 LDO 架构的开源代码。
+- **[johnkustin/bandgapReferenceCircuit](https://github.com/johnkustin/bandgapReferenceCircuit)** ![Stars](https://img.shields.io/github/stars/johnkustin/bandgapReferenceCircuit?style=flat-square&label=Stars)
+  - `带隙基准` `CTAT/PTAT` `SKY130` | 基于 SKY130 的带隙电压基准核心电路实现与 CTAT/PTAT 分析。
+- **[vsdip/avsdbgp_3v3_sky130_v1](https://github.com/vsdip/avsdbgp_3v3_sky130_v1)** ![Stars](https://img.shields.io/github/stars/vsdip/avsdbgp_3v3_sky130_v1?style=flat-square&label=Stars)
+  - `3.3V BGR` `前仿/后仿` `SKY130` | 通用 3.3V 带隙基准开源前/后仿真验证工作区。
+- **[piyushgos21/sky130-analog-design](https://github.com/piyushgos21/sky130-analog-design)** ![Stars](https://img.shields.io/github/stars/piyushgos21/sky130-analog-design?style=flat-square&label=Stars)
+  - `全定制模拟` `电流镜/运放` `Xschem+Magic` | 演示从 MOS 特性分析、电流镜到运放的全定制模拟 IC 开源流程（Xschem / Ngspice / Magic / Netgen）。
+
+### 数字电路、RTL 与 FPGA 工具链
+
+- **[YosysHQ/yosys](https://github.com/YosysHQ/yosys)** ![Stars](https://img.shields.io/github/stars/YosysHQ/yosys?style=flat-square&label=Stars)
+  - `RTL综合` `Verilog` `FPGA/ASIC` | 开源硬件综合工具链基石，广泛用于数字电源控制逻辑/PWM/状态机的 FPGA 与 ASIC 综合。
+- **[YosysHQ/nextpnr](https://github.com/YosysHQ/nextpnr)** ![Stars](https://img.shields.io/github/stars/YosysHQ/nextpnr?style=flat-square&label=Stars)
+  - `FPGA布局布线` `开源工具链` | 跨平台、厂商中立的开源 FPGA 布局布线工具。
+- **[verilator/verilator](https://github.com/verilator/verilator)** ![Stars](https://img.shields.io/github/stars/verilator/verilator?style=flat-square&label=Stars)
+  - `SystemVerilog` `高速仿真` `Lint` | 将 Verilog/SystemVerilog 编译为 C++/SystemC 的超高速开源仿真器与静态检查工具。
+- **[steveicarus/iverilog](https://github.com/steveicarus/iverilog)** ![Stars](https://img.shields.io/github/stars/steveicarus/iverilog?style=flat-square&label=Stars)
+  - `Verilog` `轻量仿真` `IEEE 1364` | 经典轻量级开源 Verilog 仿真器，适合教学与日常 RTL 模块快速验证。
+- **[cocotb/cocotb](https://github.com/cocotb/cocotb)** ![Stars](https://img.shields.io/github/stars/cocotb/cocotb?style=flat-square&label=Stars)
+  - `Python验证` `Testbench` `RTL` | 基于 Python 协程的 RTL 协同仿真验证框架，非常适合将数字控制算法验证接入 pytest / CI。
+- **[amaranth-lang/amaranth](https://github.com/amaranth-lang/amaranth)** ![Stars](https://img.shields.io/github/stars/amaranth-lang/amaranth?style=flat-square&label=Stars)
+  - `Python HDL` `现代数字设计` | 基于 Python 的现代硬件描述语言与工具链（原 nMigen），易于生成参数化数字电源外设与控制器。
+
+---
+
+## 五、系统级开源硬件、电驱、储能与原厂 SDK
+
+### 开源开关电源、实验室电源与 USB PD
 
 - **[eez-open/modular-psu](https://github.com/eez-open/modular-psu)** ![Stars](https://img.shields.io/github/stars/eez-open/modular-psu?style=flat-square&label=Stars)
   - `可调程控电源` `模块化` `测试测量` | 知名的开源模块化实验室电源与测控平台（EEZ BB3 / H24005 生态）。
@@ -378,11 +399,33 @@ flowchart LR
 - **[STM32-Hotspot/CKB-STM32-USBPD-Source-Baremetal](https://github.com/STM32-Hotspot/CKB-STM32-USBPD-Source-Baremetal)** ![Stars](https://img.shields.io/github/stars/STM32-Hotspot/CKB-STM32-USBPD-Source-Baremetal?style=flat-square&label=Stars)
   - `STM32` `USB PD Source` `裸机` | 基于 STM32 的 USB Power Delivery Source 裸机实现与应用笔记。
 
----
+### 电机驱动与电驱生态
 
-## 原厂官方 SDK 与参考设计
+- **[simplefoc/Arduino-FOC](https://github.com/simplefoc/Arduino-FOC)** ![Stars](https://img.shields.io/github/stars/simplefoc/Arduino-FOC?style=flat-square&label=Stars)
+  - `入门友好` `BLDC/步进` `跨平台` | SimpleFOC 核心库，支持 Arduino / STM32 / ESP32 / Teensy 等多平台快速跑通磁场定向控制（FOC）。
+- **[vedderb/bldc](https://github.com/vedderb/bldc)** ![Stars](https://img.shields.io/github/stars/vedderb/bldc?style=flat-square&label=Stars)
+  - `VESC` `高动态` `BLDC/PMSM` | 知名的开源高性能电调（VESC）固件，配合 VESC Tool 广泛用于滑板、电摩、机器人等电驱场景。
+- **[odriverobotics/ODrive](https://github.com/odriverobotics/ODrive)** ![Stars](https://img.shields.io/github/stars/odriverobotics/ODrive?style=flat-square&label=Stars)
+  - `伺服驱动` `STM32` `高精度` | 开源高性能无刷伺服电机控制器，覆盖位置/速度/力矩闭环控制，常用于机器人与 CNC。
+- **[jsphuebner/stm32-sine](https://github.com/jsphuebner/stm32-sine)** ![Stars](https://img.shields.io/github/stars/jsphuebner/stm32-sine?style=flat-square&label=Stars)
+  - `车规逆变器` `OpenInverter` `STM32` `EV改装` | OpenInverter 项目核心主控固件，面向三相电机驱动及新能源车逆变器（如 Prius / Leaf / BMW）改装控制。
+- **[Eomys/pyleecan](https://github.com/Eomys/pyleecan)** ![Stars](https://img.shields.io/github/stars/Eomys/pyleecan?style=flat-square&label=Stars)
+  - `Python` `电机多物理场` `损耗优化` | 开源电机设计与分析框架，可联动 FEMM / Elmer / Gmsh 实现电磁-热-振多物理场建模与优化。
+- **[mathworks/FOC-of-PMSM](https://github.com/mathworks/FOC-of-PMSM)** ![Stars](https://img.shields.io/github/stars/mathworks/FOC-of-PMSM?style=flat-square&label=Stars)
+  - `MBD` `Simulink` `C2000/STM32` | 面向嵌入式代码生成的永磁同步电机 FOC 参考模型与工程模板。
 
-### Texas Instruments (TI)
+### 新能源、储能与 BMS
+
+- **[foxBMS/foxbms-2](https://github.com/foxBMS/foxbms-2)** ![Stars](https://img.shields.io/github/stars/foxBMS/foxbms-2?style=flat-square&label=Stars)
+  - `BMS` `高压锂电` `FreeRTOS` `工业/车规` | 弗劳恩霍夫 IISB 开发的模块化开源电池管理系统研发平台，含软硬件架构设计。
+- **[LibreSolar/charge-controller-firmware](https://github.com/LibreSolar/charge-controller-firmware)** ![Stars](https://img.shields.io/github/stars/LibreSolar/charge-controller-firmware?style=flat-square&label=Stars)
+  - `MPPT` `PWM` `光储微网` | LibreSolar 开源太阳能充放电控制器固件，支持 ThingSet 协议与直流微网互联。
+- **[LibreSolar/bms-firmware](https://github.com/LibreSolar/bms-firmware)** ![Stars](https://img.shields.io/github/stars/LibreSolar/bms-firmware?style=flat-square&label=Stars)
+  - `BMS` `bq769x0/bq769x2` `开源固件` | 面向中小功率储能电池组的开源 BMS 固件项目。
+- **[owntech](https://github.com/owntech)**
+  - `模块化变换器` `智能微网` `教学/科研` | 面向可再生能源与微电网研究的可堆叠模块化开源电力电子硬件与软件生态。
+
+### 原厂官方 SDK 与参考设计：Texas Instruments (TI)
 
 - **[TexasInstruments/c2000ware-core-sdk](https://github.com/TexasInstruments/c2000ware-core-sdk)** ![Stars](https://img.shields.io/github/stars/TexasInstruments/c2000ware-core-sdk?style=flat-square&label=Stars)
   - `TI官方` `C2000` `核心SDK` | TI C2000 实时控制 MCU（数字电源/电驱主力平台）官方核心软件开发包。
@@ -395,7 +438,7 @@ flowchart LR
 - **[TexasInstruments/motor-control-sdk](https://github.com/TexasInstruments/motor-control-sdk)** ![Stars](https://img.shields.io/github/stars/TexasInstruments/motor-control-sdk?style=flat-square&label=Stars)
   - `TI官方` `电机控制` `PRU-ICSS` | 面向 AM243x / AM263Px / AM261x 等实时处理器的官方电机控制与位置/电流采样固件 SDK。
 
-### STMicroelectronics (ST)
+### 原厂官方 SDK 与参考设计：STMicroelectronics (ST)
 
 - **[STMicroelectronics/STM32CubeG4](https://github.com/STMicroelectronics/STM32CubeG4)** ![Stars](https://img.shields.io/github/stars/STMicroelectronics/STM32CubeG4?style=flat-square&label=Stars)
   - `ST官方` `STM32G4` `HRTIM` `B-G474E-DPOW1` | STM32G4 全套固件包，内含面向数字电源开发板 `B-G474E-DPOW1` 的 HRTIM 同步 Buck/Buck-Boost、逐周期限流等官方示例。
@@ -406,7 +449,7 @@ flowchart LR
 - **[STMicroelectronics/stm32-mw-usbpd-device-g4](https://github.com/STMicroelectronics/stm32-mw-usbpd-device-g4)** ![Stars](https://img.shields.io/github/stars/STMicroelectronics/stm32-mw-usbpd-device-g4?style=flat-square&label=Stars)
   - `ST官方` `USB PD` `STM32G4` | 针对 STM32G4 物理层与 Type-C 配置的官方 USB-PD 中间件库。
 
-### Infineon
+### 原厂官方 SDK 与参考设计：Infineon
 
 - **[Infineon/mtb-example-ce243361-ref_mtr_48v30a_psc3_gan](https://github.com/Infineon/mtb-example-ce243361-ref_mtr_48v30a_psc3_gan)** ![Stars](https://img.shields.io/github/stars/Infineon/mtb-example-ce243361-ref_mtr_48v30a_psc3_gan?style=flat-square&label=Stars)
   - `Infineon官方` `GaN` `48V/30A` `PSoC Control` | 氮化镓（GaN）功率级配合 PSoC Control MCU 的 48V/30A 电机控制参考设计代码。
@@ -417,71 +460,23 @@ flowchart LR
 - **[Infineon/mtb-example-xmc48-pmsm-foc-sl](https://github.com/Infineon/mtb-example-xmc48-pmsm-foc-sl)** ![Stars](https://img.shields.io/github/stars/Infineon/mtb-example-xmc48-pmsm-foc-sl?style=flat-square&label=Stars)
   - `Infineon官方` `XMC4800` `无感FOC` | 面向 XMC4000/XMC4800 架构的无感 PMSM FOC 示例与应用指南。
 
-### Analog Devices (ADI)
+### 原厂官方 SDK 与参考设计：Analog Devices (ADI)
 
 - **[analogdevicesinc/Linduino](https://github.com/analogdevicesinc/Linduino)** ![Stars](https://img.shields.io/github/stars/analogdevicesinc/Linduino?style=flat-square&label=Stars)
   - `ADI官方` `评估板固件` `LTSketchbook` | Analog Devices 兼容 Arduino 的官方评估板控制固件与驱动示例库（覆盖大量电源管理、BMS 与 ADC 芯片）。
 
-### Microchip
+### 原厂官方 SDK 与参考设计：Microchip
 
 - **[microchip-pic-avr-solutions/mchv230vac1.5kw-33ck64mc105-pmsm-foc-pll-pfc](https://github.com/microchip-pic-avr-solutions/mchv230vac1.5kw-33ck64mc105-pmsm-foc-pll-pfc)** ![Stars](https://img.shields.io/github/stars/microchip-pic-avr-solutions/mchv230vac1.5kw-33ck64mc105-pmsm-foc-pll-pfc?style=flat-square&label=Stars)
   - `Microchip官方` `1.5kW` `PFC+FOC` `dsPIC` | 官方 230VAC/1.5kW 数字 PFC 与无感 PMSM FOC 联合控制参考设计。
 
 ---
 
-## 数字电源与构网/并网控制
+## 六、实验室测试、仪器自动化与调试
 
-- **[mathworks/FOC-of-PMSM](https://github.com/mathworks/FOC-of-PMSM)** ![Stars](https://img.shields.io/github/stars/mathworks/FOC-of-PMSM?style=flat-square&label=Stars)
-  - `MBD` `Simulink` `C2000/STM32` | 面向嵌入式代码生成的永磁同步电机 FOC 参考模型与工程模板。
+### VISA / SCPI 控制与 ATE 测试框架
 
----
-
-## 自动控制理论与现代控制算法
-
-- **[python-control/python-control](https://github.com/python-control/python-control)** ![Stars](https://img.shields.io/github/stars/python-control/python-control?style=flat-square&label=Stars)
-  - `Python` `经典/现代控制` `Bode/Nyquist/LQR` | 最主流的 Python 控制系统分析与设计库，涵盖频域/状态空间建模、根轨迹、Bode/Nyquist、LQR 与状态观测器。
-- **[casadi/casadi](https://github.com/casadi/casadi)** ![Stars](https://img.shields.io/github/stars/casadi/casadi?style=flat-square&label=Stars)
-  - `符号自动微分` `最优控制` `Python/C++/MATLAB` | 数值优化与最优控制核心框架，支持前后向自动微分、代码生成及对接 IPOPT/SUNDIALS 等求解器。
-- **[osqp/osqp](https://github.com/osqp/osqp)** ![Stars](https://img.shields.io/github/stars/osqp/osqp?style=flat-square&label=Stars)
-  - `QP求解器` `嵌入式C` `MPC核心` | 高效、鲁棒、可嵌入单片机的凸二次规划（QP）求解器，常用于电力电子与电机控制中的线性 MPC。
-- **[acados/acados](https://github.com/acados/acados)** ![Stars](https://img.shields.io/github/stars/acados/acados?style=flat-square&label=Stars)
-  - `NMPC` `实时嵌入式` `C/Python/MATLAB` | 面向实时嵌入式场景的快速非线性最优控制与 NMPC 求解器，底层集成高性能线性代数库 BLASFEO。
-- **[do-mpc/do-mpc](https://github.com/do-mpc/do-mpc)** ![Stars](https://img.shields.io/github/stars/do-mpc/do-mpc?style=flat-square&label=Stars)
-  - `Python` `鲁棒MPC` `MHE` | 基于 CasADi 的模型预测控制（MPC）与滚动时域估计（MHE）工具箱，适合快速搭建闭环预测控制原型。
-
----
-
-## 电机驱动与电驱生态
-
-- **[simplefoc/Arduino-FOC](https://github.com/simplefoc/Arduino-FOC)** ![Stars](https://img.shields.io/github/stars/simplefoc/Arduino-FOC?style=flat-square&label=Stars)
-  - `入门友好` `BLDC/步进` `跨平台` | SimpleFOC 核心库，支持 Arduino / STM32 / ESP32 / Teensy 等多平台快速跑通磁场定向控制（FOC）。
-- **[vedderb/bldc](https://github.com/vedderb/bldc)** ![Stars](https://img.shields.io/github/stars/vedderb/bldc?style=flat-square&label=Stars)
-  - `VESC` `高动态` `BLDC/PMSM` | 知名的开源高性能电调（VESC）固件，配合 VESC Tool 广泛用于滑板、电摩、机器人等电驱场景。
-- **[odriverobotics/ODrive](https://github.com/odriverobotics/ODrive)** ![Stars](https://img.shields.io/github/stars/odriverobotics/ODrive?style=flat-square&label=Stars)
-  - `伺服驱动` `STM32` `高精度` | 开源高性能无刷伺服电机控制器，覆盖位置/速度/力矩闭环控制，常用于机器人与 CNC。
-- **[jsphuebner/stm32-sine](https://github.com/jsphuebner/stm32-sine)** ![Stars](https://img.shields.io/github/stars/jsphuebner/stm32-sine?style=flat-square&label=Stars)
-  - `车规逆变器` `OpenInverter` `STM32` `EV改装` | OpenInverter 项目核心主控固件，面向三相电机驱动及新能源车逆变器（如 Prius / Leaf / BMW）改装控制。
-- **[Eomys/pyleecan](https://github.com/Eomys/pyleecan)** ![Stars](https://img.shields.io/github/stars/Eomys/pyleecan?style=flat-square&label=Stars)
-  - `Python` `电机多物理场` `损耗优化` | 开源电机设计与分析框架，可联动 FEMM / Elmer / Gmsh 实现电磁-热-振多物理场建模与优化。
-
----
-
-## 新能源、储能与 BMS
-
-- **[foxBMS/foxbms-2](https://github.com/foxBMS/foxbms-2)** ![Stars](https://img.shields.io/github/stars/foxBMS/foxbms-2?style=flat-square&label=Stars)
-  - `BMS` `高压锂电` `FreeRTOS` `工业/车规` | 弗劳恩霍夫 IISB 开发的模块化开源电池管理系统研发平台，含软硬件架构设计。
-- **[LibreSolar/charge-controller-firmware](https://github.com/LibreSolar/charge-controller-firmware)** ![Stars](https://img.shields.io/github/stars/LibreSolar/charge-controller-firmware?style=flat-square&label=Stars)
-  - `MPPT` `PWM` `光储微网` | LibreSolar 开源太阳能充放电控制器固件，支持 ThingSet 协议与直流微网互联。
-- **[LibreSolar/bms-firmware](https://github.com/LibreSolar/bms-firmware)** ![Stars](https://img.shields.io/github/stars/LibreSolar/bms-firmware?style=flat-square&label=Stars)
-  - `BMS` `bq769x0/bq769x2` `开源固件` | 面向中小功率储能电池组的开源 BMS 固件项目。
-- **[owntech](https://github.com/owntech)**
-  - `模块化变换器` `智能微网` `教学/科研` | 面向可再生能源与微电网研究的可堆叠模块化开源电力电子硬件与软件生态。
-
----
-
-## 仪器自动化控制与 ATE 测试（VISA / SCPI）
-
-### VISA / SCPI 控制与自动测试框架
+> 如需通过 **AI / MCP** 操控示波器或程控电源，请见 [MCP 服务：EDA / SPICE / 实验室仪器](#mcp-服务eda--spice--实验室仪器)。
 
 - **[pyvisa/pyvisa](https://github.com/pyvisa/pyvisa)** ![Stars](https://img.shields.io/github/stars/pyvisa/pyvisa?style=flat-square&label=Stars)
   - `Python` `VISA` `GPIB/USB/LAN/串口` | Python 仪器控制事实标准，封装 VISA 库以统一控制电源、电子负载、示波器与万用表。
@@ -504,15 +499,6 @@ flowchart LR
 - **[eelab-dev/pyscpi](https://github.com/eelab-dev/pyscpi)** ![Stars](https://img.shields.io/github/stars/eelab-dev/pyscpi?style=flat-square&label=Stars)
   - `轻量SCPI` `Keysight` `USBTMC/TCP` | 轻量级 Python SCPI 通信库，支持 PyVISA、USBTMC 与原生 TCP/IP Socket。
 
-### AI × 实验室仪器（MCP）
-
-- **[mp911de/siglent-scpi-mcp](https://github.com/mp911de/siglent-scpi-mcp)** ![Stars](https://img.shields.io/github/stars/mp911de/siglent-scpi-mcp?style=flat-square&label=Stars)
-  - `MCP` `鼎阳Siglent` `SCPI/TCP` | 面向鼎阳（Siglent）示波器与可编程电源的 MCP Server，支持流式 HTTP 传输与可观测性。
-- **[K-Dense-AI/lab-instrument-mcps](https://github.com/K-Dense-AI/lab-instrument-mcps)** ![Stars](https://img.shields.io/github/stars/K-Dense-AI/lab-instrument-mcps?style=flat-square&label=Stars)
-  - `MCP` `安全门控` `审计日志` | 面向真实实验室仪器的 MCP 服务集合，内置安全参数边界、只读模式、审计日志与仿真模拟。
-- **[armchairdeity/mcp-server-scpi](https://github.com/armchairdeity/mcp-server-scpi)** ![Stars](https://img.shields.io/github/stars/armchairdeity/mcp-server-scpi?style=flat-square&label=Stars)
-  - `MCP` `SCPI/VISA` `目标级指令` | 让 AI Agent 以目标级指令安全操控示波器与实验室仪器的 SCPI/VISA MCP Server。
-
 ### 仪器端 SCPI 解析与常用电源上位机
 
 - **[j123b567/scpi-parser](https://github.com/j123b567/scpi-parser)** ![Stars](https://img.shields.io/github/stars/j123b567/scpi-parser?style=flat-square&label=Stars)
@@ -524,7 +510,7 @@ flowchart LR
 - **[attie/koradctl](https://github.com/attie/koradctl)** ![Stars](https://img.shields.io/github/stars/attie/koradctl?style=flat-square&label=Stars)
   - `Korad` `程控电源` `CLI/Python` | 控制与自动化 Korad KA 系列（及 Tenma 等贴牌）程控直流电源的 Python 库与命令行工具。
 
-### 示波器 / 逻辑分析仪与调试生态
+### 示波器、逻辑分析仪与协议解码
 
 - **[sigrokproject/pulseview](https://github.com/sigrokproject/pulseview)** ![Stars](https://img.shields.io/github/stars/sigrokproject/pulseview?style=flat-square&label=Stars)
   - `GUI` `逻辑分析仪` `协议解码` | sigrok 生态的跨平台 Qt 图形界面，支持海量廉价逻辑分析仪、示波器与 SPI/I2C/UART/PMBus 等协议解码。
@@ -543,7 +529,9 @@ flowchart LR
 
 ---
 
-## 学习资料、课程笔记与元合集
+## 七、学习资源、元合集与贡献指南
+
+### 学习笔记与元合集
 
 - **[Awesome-Embedded-Learning-Studio/Tutorial_AwesomeHardware](https://github.com/Awesome-Embedded-Learning-Studio/Tutorial_AwesomeHardware)** ![Stars](https://img.shields.io/github/stars/Awesome-Embedded-Learning-Studio/Tutorial_AwesomeHardware?style=flat-square&label=Stars)
   - `中文笔记` `Erickson教材` `入门/进阶` | 含电源与功率变换专题笔记，以经典教材《Fundamentals of Power Electronics》为脉络推导核心拓扑原理。
@@ -564,11 +552,9 @@ flowchart LR
 
 - **国产主控数字电源示例**：如基于 `STM32G4 / F334`、TI `C2000` 以及国产数字电源 MCU（极海、国民技术、兆易、沁恒等）的 PFC / LLC / 双向 DC-DC 工程。
 - **立创开源广场（OSHWHub）精选电源工程**：高赞 USB PD 快充、可调数控电源、同步整流 Buck-Boost、微型逆变器（优先收录附带实测波形与 BOM 的项目）。
-- **环路补偿与自动计算工具**：2P2Z/3P3Z 补偿器计算器、LLC 谐振腔增益曲线脚本、反激/正激变压器绕制计算工具。
-- **EMC / EMI、热设计与安规**：滤波设计脚本、PCB 功率回路 Layout 规范、原厂经典 Application Notes 精选（TI、Infineon、MPS、ST、onsemi 等）。
-- **AI × 仿真/EDA 新工具追踪**：QSPICE / PLECS / Simulink 的 MCP Server、原理图审查 Agent、器件选型与 Datasheet 解析工具。
-
----
+- **半导体损耗与热设计计算**：MOSFET / SiC / GaN 导通与开关损耗估算脚本、散热器/结温热阻网络计算器。
+- **原厂经典 Application Notes 与手册精选**：TI、Infineon、MPS、ST、onsemi、ADI 等高价值中文/英文应用笔记索引。
+- **AI × 仿真/EDA 新工具追踪**：QSPICE / PLECS / Simulink MCP Server、器件选型与 Datasheet 解析 Agent。
 
 ## 参与贡献
 

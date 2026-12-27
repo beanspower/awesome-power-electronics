@@ -22,21 +22,13 @@ body:
     attributes:
       label: 所属分类 / Category
       options:
-        - AI × 电力电子 / AI4EDA / MCP / Agent
-        - 代码即硬件 (Code-as-Hardware)
-        - PINN / PANN / LLM 基准 / 数据集
-        - 开源 EDA 与 PCB 工程生态
-        - 电源管理芯片 (PMIC) / 模拟与数字 IC 设计
-        - 仿真引擎与模型库 (SPICE / LTspice / QSPICE / PLECS / Simulink)
-        - 磁性元件设计与标准
-        - 开源电源硬件与 USB PD
-        - 原厂官方 SDK 与参考设计 (TI / ST / Infineon / ADI / Microchip)
-        - 数字电源与构网/并网控制
-        - 自动控制理论与现代控制算法
-        - 电机驱动与电驱生态
-        - 新能源、储能与 BMS
-        - 仪器自动化控制与 ATE 测试 (VISA / SCPI)
-        - 学习资料、课程笔记与元合集
+        - 1. AI × 电力电子 / AI4EDA（工作台 / MCP / Skills / Code-as-Hardware / PINN / 数据集）
+        - 2. 建模、仿真、物理场与控制理论（仿真器 / LTspice / QSPICE / PLECS / Simscape / 磁件 / EM / MPC）
+        - 3. EDA、PCB 设计与制造（KiCad / 立创EDA / 自动布线 / 安规与检查清单）
+        - 4. 芯片级设计：PMIC、模拟与数字 IC（PDK / LDO / BGR / RTL / FPGA）
+        - 5. 系统级开源硬件、电驱、储能与原厂 SDK（SMPS / USB PD / FOC / BMS / TI / ST / Infineon / ADI）
+        - 6. 实验室测试、仪器自动化与调试（VISA / SCPI / ATE / 示波器 / 逻辑分析仪）
+        - 7. 学习资源、课程笔记与元合集
         - 其他 (请补充说明)
     validations:
       required: true
