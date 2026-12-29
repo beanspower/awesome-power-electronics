@@ -8,7 +8,7 @@
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg" alt="License: CC0-1.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"></a>
-  <img src="https://img.shields.io/badge/Repos-182%20Verified-00bcd4.svg" alt="Verified Repos">
+  <img src="https://img.shields.io/badge/Repos-194%20Verified-00bcd4.svg" alt="Verified Repos">
 </p>
 
 <p align="center">
@@ -23,10 +23,10 @@
 
 ```mermaid
 flowchart TB
-    subgraph AI["1. AI 赋能层 · AI × 电力电子与 AI4EDA (34)"]
+    subgraph AI["1. AI 赋能层 · AI × 电力电子与 AI4EDA (35)"]
         direction LR
         A1["AI 工作台<br/>OpenPE / PWR_SIM_YS"]
-        A2["MCP 与器件选型<br/>KiCad / LTspice / SIMPLIS / Lab / Parts"]
+        A2["MCP 与器件选型<br/>KiCad / LTspice / SIMPLIS / OpenROAD / Lab / Parts"]
         A3["AI Skills 与评审<br/>Simulink / KiCad / JLCEDA / 原理图"]
         A4["Code-as-Hardware & AI科研<br/>atopile / tscircuit / PE-GPT / MagNet"]
     end
@@ -35,7 +35,7 @@ flowchart TB
         direction LR
         B1["2. 建模、仿真、物理与控制 (53)<br/>Pulsim / Ohmseek / LTspice / QSPICE / PLECS<br/>Simscape / 环路 / 磁件 / 损耗 / EM / MPC"]
         B2["3. EDA、PCB 与制造 (18)<br/>KiCad / LibrePCB / Freerouting<br/>KiBot / KiKit / PI-SI / 安规与清单"]
-        B3["4. PMIC、模拟与数字 IC (17)<br/>SKY130 / IHP / xschem / LDO / BGR<br/>OpenLane / Yosys / Verilator / cocotb"]
+        B3["4. PMIC、模拟与数字 IC (28)<br/>SKY130 / IHP / xschem / OpenLane / Yosys<br/>AnalogCoder / ALIGN / AutoTuner / RTL-LLM"]
     end
 
     subgraph SYS["系统实现与实验验证层"]
@@ -54,7 +54,7 @@ flowchart TB
 
 ## 目录
 
-- [一、AI 赋能：AI × 电力电子与 AI4EDA](#一ai-赋能ai--电力电子与-ai4eda) (34)
+- [一、AI 赋能：AI × 电力电子与 AI4EDA](#一ai-赋能ai--电力电子与-ai4eda) (35)
   - [AI 原生工作台与仿真平台](#ai-原生工作台与仿真平台)
   - [MCP 服务与器件选型工具（EDA / 仿真 / 器件库 / 仪器）](#mcp-服务与器件选型工具eda--仿真--器件库--仪器)
   - [AI Skills、设计评审与工作流](#ai-skills设计评审与工作流)
@@ -76,10 +76,11 @@ flowchart TB
   - [核心开源 EDA 套件](#核心开源-eda-套件)
   - [KiCad / 立创EDA 自动化、布线、打板与可视化](#kicad--立创eda-自动化布线打板与可视化)
   - [安规间距、载流、电源完整性（PI/SI）与评审清单](#安规间距载流电源完整性pisi与评审清单)
-- [四、芯片级设计：PMIC、模拟与数字 IC](#四芯片级设计pmic模拟与数字-ic) (17)
+- [四、芯片级设计：PMIC、模拟与数字 IC](#四芯片级设计pmic模拟与数字-ic) (28)
   - [开源 IC 工具链与 PDK](#开源-ic-工具链与-pdk)
   - [PMIC 与模拟电路 IP（LDO / 带隙基准）](#pmic-与模拟电路-ipldo--带隙基准)
   - [数字电路、RTL 与 FPGA 工具链](#数字电路rtl-与-fpga-工具链)
+  - [AI 与自动化芯片设计（模拟 Sizing/版图 & 数字 RTL/PPA）](#ai-与自动化芯片设计模拟-sizing版图--数字-rtlppa)
 - [五、系统级开源硬件、电驱、储能与原厂 SDK](#五系统级开源硬件电驱储能与原厂-sdk) (32)
   - [开源开关电源、实验室电源与 USB PD](#开源开关电源实验室电源与-usb-pd)
   - [电机驱动与电驱生态](#电机驱动与电驱生态)
@@ -125,6 +126,8 @@ flowchart TB
   - `MCP` `LTspice` `Ngspice` | 让 LLM 能够调用 LTspice 与 Ngspice 设计、仿真和分析 SPICE 电路的 MCP 服务器。
 - **[dickzsh26/simplis-agent-bridge](https://github.com/dickzsh26/simplis-agent-bridge)** ![Stars](https://img.shields.io/github/stars/dickzsh26/simplis-agent-bridge?style=flat-square&label=Stars)
   - `MIT` `MCP` `SIMPLIS/SIMetrix` `闭环自整定` | 面向本地授权 SIMetrix/SIMPLIS（<= 9.1）的 30 工具 FastMCP Server 与 AI Agent 工具链，支持 POP/AC/TRAN、FRA 稳定性分析、蒙特卡洛扫参、确定性原理图生成与 `.sxcmp` 层次化组件构建。
+- **[The-OpenROAD-Project/OpenROAD-MCP](https://github.com/The-OpenROAD-Project/OpenROAD-MCP)** ![Stars](https://img.shields.io/github/stars/The-OpenROAD-Project/OpenROAD-MCP?style=flat-square&label=Stars)
+  - `MCP` `OpenROAD` `数字IC后端` | OpenROAD 官方生态 MCP Server，让 Claude / Cursor 等 AI 助手直接执行 OpenROAD 与 ORFS 命令并解析报告与版图图像。
 - **[mp911de/siglent-scpi-mcp](https://github.com/mp911de/siglent-scpi-mcp)** ![Stars](https://img.shields.io/github/stars/mp911de/siglent-scpi-mcp?style=flat-square&label=Stars)
   - `MCP` `鼎阳Siglent` `SCPI/TCP` | 面向鼎阳（Siglent）示波器与可编程电源的 MCP Server，支持流式 HTTP 传输与可观测性。
 - **[K-Dense-AI/lab-instrument-mcps](https://github.com/K-Dense-AI/lab-instrument-mcps)** ![Stars](https://img.shields.io/github/stars/K-Dense-AI/lab-instrument-mcps?style=flat-square&label=Stars)
@@ -427,6 +430,31 @@ flowchart TB
   - `Python验证` `Testbench` `RTL` | 基于 Python 协程的 RTL 协同仿真验证框架，非常适合将数字控制算法验证接入 pytest / CI。
 - **[amaranth-lang/amaranth](https://github.com/amaranth-lang/amaranth)** ![Stars](https://img.shields.io/github/stars/amaranth-lang/amaranth?style=flat-square&label=Stars)
   - `Python HDL` `现代数字设计` | 基于 Python 的现代硬件描述语言与工具链（原 nMigen），易于生成参数化数字电源外设与控制器。
+
+### AI 与自动化芯片设计（模拟 Sizing/版图 & 数字 RTL/PPA）
+
+- **[laiyao1/AnalogCoder](https://github.com/laiyao1/AnalogCoder)** ![Stars](https://img.shields.io/github/stars/laiyao1/AnalogCoder?style=flat-square&label=Stars)
+  - `AAAI 2025` `LLM` `模拟电路设计` | 免训练 LLM 模拟电路设计框架，通过 Python 代码生成、模块化子电路库与仿真反馈闭环自动设计模拟电路。
+- **[ksettaluri6/AutoCkt](https://github.com/ksettaluri6/AutoCkt)** ![Stars](https://img.shields.io/github/stars/ksettaluri6/AutoCkt?style=flat-square&label=Stars)
+  - `强化学习` `模拟Sizing` `Ngspice` | 基于深度强化学习（RL）自动优化模拟电路晶体管参数与尺寸以满足目标规格的经典框架。
+- **[ALIGN-analoglayout/ALIGN-public](https://github.com/ALIGN-analoglayout/ALIGN-public)** ![Stars](https://img.shields.io/github/stars/ALIGN-analoglayout/ALIGN-public?style=flat-square&label=Stars)
+  - `DARPA IDEA` `模拟自动版图` `GDSII` | 根据模拟 SPICE 网表自动完成模块约束识别、单元生成与布局布线并输出 GDSII 版图。
+- **[magical-eda/MAGICAL](https://github.com/magical-eda/MAGICAL)** ![Stars](https://img.shields.io/github/stars/magical-eda/MAGICAL?style=flat-square&label=Stars)
+  - `模拟自动版图` `PythonFlow` | 全自动模拟 IC 版图生成开源框架，涵盖约束生成、布局与布线。
+- **[efabless/cace](https://github.com/efabless/cace)** ![Stars](https://img.shields.io/github/stars/efabless/cace?style=flat-square&label=Stars)
+  - `自动表征` `PVT/MC` `模拟/混信` | 开源模拟与混合信号电路自动表征引擎，支持多工艺角、蒙特卡洛与失配自动化验证。
+- **[The-OpenROAD-Project/OpenROAD-flow-scripts](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts)** ![Stars](https://img.shields.io/github/stars/The-OpenROAD-Project/OpenROAD-flow-scripts?style=flat-square&label=Stars)
+  - `RTL-to-GDSII` `AutoTuner` `PPA优化` | OpenROAD 官方完整流片脚本流，内置 AutoTuner（贝叶斯优化/Optuna/Ray）自动调优 PPA。
+- **[The-OpenROAD-Project/ORAssistant](https://github.com/The-OpenROAD-Project/ORAssistant)** ![Stars](https://img.shields.io/github/stars/The-OpenROAD-Project/ORAssistant?style=flat-square&label=Stars)
+  - `LLM助手` `OpenROAD` `物理设计` | 面向 OpenROAD 物理设计流程的开源自然语言对话助手。
+- **[wuhy68/ChatEDA](https://github.com/wuhy68/ChatEDA)** ![Stars](https://img.shields.io/github/stars/wuhy68/ChatEDA?style=flat-square&label=Stars)
+  - `Multi-Agent` `LLM` `RTL-to-GDSII` | 自主编排 EDA 工具链的 LLM 多智能体框架，覆盖任务拆解与脚本生成。
+- **[NVlabs/verilog-eval](https://github.com/NVlabs/verilog-eval)** ![Stars](https://img.shields.io/github/stars/NVlabs/verilog-eval?style=flat-square&label=Stars)
+  - `NVIDIA官方` `LLM基准` `Verilog` | 英伟达开源的大模型 Verilog 代码生成与规格到 RTL 评测基准集。
+- **[hkust-zhiyao/RTLLM](https://github.com/hkust-zhiyao/RTLLM)** ![Stars](https://img.shields.io/github/stars/hkust-zhiyao/RTLLM?style=flat-square&label=Stars)
+  - `HKUST` `LLM基准` `RTL生成` | 香港科技大学开源的自然语言生成 RTL 评测基准。
+- **[panhaiqi/awesome-llm-for-rtl-generation](https://github.com/panhaiqi/awesome-llm-for-rtl-generation)** ![Stars](https://img.shields.io/github/stars/panhaiqi/awesome-llm-for-rtl-generation?style=flat-square&label=Stars)
+  - `元合集` `LLM4RTL` `论文/模型` | 追踪大模型生成 RTL 论文、微调模型与开源工具的专题合集。
 
 ---
 

@@ -8,7 +8,7 @@
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg" alt="License: CC0-1.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"></a>
-  <img src="https://img.shields.io/badge/Repos-182%20Verified-00bcd4.svg" alt="Verified Repos">
+  <img src="https://img.shields.io/badge/Repos-194%20Verified-00bcd4.svg" alt="Verified Repos">
 </p>
 
 <p align="center">
@@ -23,10 +23,10 @@ A curated list of high-signal open-source repositories for **power electronics**
 
 ```mermaid
 flowchart TB
-    subgraph AI["1. AI Empowerment · AI × Power Electronics & AI4EDA (34)"]
+    subgraph AI["1. AI Empowerment · AI × Power Electronics & AI4EDA (35)"]
         direction LR
         A1["AI Workbenches<br/>OpenPE / PWR_SIM_YS"]
-        A2["MCP & Part Sourcing<br/>KiCad / LTspice / SIMPLIS / Lab / Parts"]
+        A2["MCP & Part Sourcing<br/>KiCad / LTspice / SIMPLIS / OpenROAD / Lab / Parts"]
         A3["AI Skills & Review<br/>Simulink / KiCad / JLCEDA / Schematic"]
         A4["Code-as-Hardware & Research<br/>atopile / tscircuit / PE-GPT / MagNet"]
     end
@@ -35,7 +35,7 @@ flowchart TB
         direction LR
         B1["2. Modeling, Sim, Physics & Control (53)<br/>Pulsim / Ohmseek / LTspice / QSPICE / PLECS<br/>Simscape / Loop / Magnetics / Losses / MPC"]
         B2["3. EDA, PCB & Manufacturing (18)<br/>KiCad / LibrePCB / Freerouting<br/>KiBot / KiKit / PI-SI / Checklists"]
-        B3["4. PMIC, Analog & Digital IC (17)<br/>SKY130 / IHP / xschem / LDO / BGR<br/>OpenLane / Yosys / Verilator / cocotb"]
+        B3["4. PMIC, Analog & Digital IC (28)<br/>SKY130 / IHP / xschem / OpenLane / Yosys<br/>AnalogCoder / ALIGN / AutoTuner / RTL-LLM"]
     end
 
     subgraph SYS["System Implementation & Lab Verification Layer"]
@@ -54,7 +54,7 @@ flowchart TB
 
 ## Contents
 
-- [1. AI × Power Electronics & AI4EDA](#1-ai--power-electronics--ai4eda) (34)
+- [1. AI × Power Electronics & AI4EDA](#1-ai--power-electronics--ai4eda) (35)
   - [AI-Native Workbenches & Platforms](#ai-native-workbenches--platforms)
   - [MCP Servers & Part Sourcing Tools (EDA / Sim / Parts / Lab)](#mcp-servers--part-sourcing-tools-eda--sim--parts--lab)
   - [AI Skills, Design Review & Workflows](#ai-skills-design-review--workflows)
@@ -76,10 +76,11 @@ flowchart TB
   - [Core Open-Source EDA Suites](#core-open-source-eda-suites)
   - [KiCad / EasyEDA Automation, Routing, Manufacturing & Viewers](#kicad--easyeda-automation-routing-manufacturing--viewers)
   - [Clearance, Ampacity, Power Integrity (PI/SI) & Checklists](#clearance-ampacity-power-integrity-pisi--checklists)
-- [4. Chip-Level Design: PMIC, Analog & Digital IC](#4-chip-level-design-pmic-analog--digital-ic) (17)
+- [4. Chip-Level Design: PMIC, Analog & Digital IC](#4-chip-level-design-pmic-analog--digital-ic) (28)
   - [Open-Source IC Toolchains & PDKs](#open-source-ic-toolchains--pdks)
   - [PMIC & Analog IC Blocks (LDO, Bandgap & IPs)](#pmic--analog-ic-blocks-ldo-bandgap--ips)
   - [Digital IC, RTL & FPGA Toolchains](#digital-ic-rtl--fpga-toolchains)
+  - [AI & Automated Chip Design (Analog Sizing/Layout & Digital RTL/PPA)](#ai--automated-chip-design-analog-sizinglayout--digital-rtlppa)
 - [5. System Hardware, Drives, Energy Storage & Vendor SDKs](#5-system-hardware-drives-energy-storage--vendor-sdks) (32)
   - [Open-Source SMPS, Bench PSUs & USB PD](#open-source-smps-bench-psus--usb-pd)
   - [Motor Drives & E-Mobility](#motor-drives--e-mobility)
@@ -125,6 +126,8 @@ flowchart TB
   - `MCP` `LTspice` `Ngspice` | MCP server allowing LLMs to design, simulate, and analyze SPICE circuits using LTspice and Ngspice.
 - **[dickzsh26/simplis-agent-bridge](https://github.com/dickzsh26/simplis-agent-bridge)** ![Stars](https://img.shields.io/github/stars/dickzsh26/simplis-agent-bridge?style=flat-square&label=Stars)
   - `MIT` `MCP` `SIMPLIS/SIMetrix` `Auto-Tuning` | 30-tool FastMCP server and AI-agent automation toolchain for local licensed SIMetrix/SIMPLIS (<= 9.1) featuring POP/AC/TRAN, Lock-In FRA stability analysis, Monte Carlo sweeps, deterministic schematic generation, and `.sxcmp` builders.
+- **[The-OpenROAD-Project/OpenROAD-MCP](https://github.com/The-OpenROAD-Project/OpenROAD-MCP)** ![Stars](https://img.shields.io/github/stars/The-OpenROAD-Project/OpenROAD-MCP?style=flat-square&label=Stars)
+  - `MCP` `OpenROAD` `Digital IC` | Official OpenROAD MCP server enabling AI assistants to execute OpenROAD/ORFS flows, inspect metrics, and parse layout reports.
 - **[mp911de/siglent-scpi-mcp](https://github.com/mp911de/siglent-scpi-mcp)** ![Stars](https://img.shields.io/github/stars/mp911de/siglent-scpi-mcp?style=flat-square&label=Stars)
   - `MCP` `Siglent` `SCPI/TCP` | MCP server for Siglent oscilloscopes and power supplies over TCP with streamable HTTP and OpenTelemetry support.
 - **[K-Dense-AI/lab-instrument-mcps](https://github.com/K-Dense-AI/lab-instrument-mcps)** ![Stars](https://img.shields.io/github/stars/K-Dense-AI/lab-instrument-mcps?style=flat-square&label=Stars)
@@ -427,6 +430,31 @@ flowchart TB
   - `Python TB` `RTL Verification` | Coroutine-based Python verification framework for RTL simulations and CI integration.
 - **[amaranth-lang/amaranth](https://github.com/amaranth-lang/amaranth)** ![Stars](https://img.shields.io/github/stars/amaranth-lang/amaranth?style=flat-square&label=Stars)
   - `Python HDL` `Modern RTL` | Modern Python-based hardware definition language and toolchain (formerly nMigen).
+
+### AI & Automated Chip Design (Analog Sizing/Layout & Digital RTL/PPA)
+
+- **[laiyao1/AnalogCoder](https://github.com/laiyao1/AnalogCoder)** ![Stars](https://img.shields.io/github/stars/laiyao1/AnalogCoder?style=flat-square&label=Stars)
+  - `AAAI 2025` `LLM` `Analog Design` | Training-free LLM agent framework automating analog circuit design via Python code generation and simulation feedback loops.
+- **[ksettaluri6/AutoCkt](https://github.com/ksettaluri6/AutoCkt)** ![Stars](https://img.shields.io/github/stars/ksettaluri6/AutoCkt?style=flat-square&label=Stars)
+  - `RL` `Analog Sizing` `Ngspice` | Deep reinforcement learning framework optimizing analog transistor sizing against target specifications.
+- **[ALIGN-analoglayout/ALIGN-public](https://github.com/ALIGN-analoglayout/ALIGN-public)** ![Stars](https://img.shields.io/github/stars/ALIGN-analoglayout/ALIGN-public?style=flat-square&label=Stars)
+  - `DARPA IDEA` `Analog Layout` `GDSII` | Translates analog SPICE netlists into physical GDSII layouts with hierarchical block assembly and routing.
+- **[magical-eda/MAGICAL](https://github.com/magical-eda/MAGICAL)** ![Stars](https://img.shields.io/github/stars/magical-eda/MAGICAL?style=flat-square&label=Stars)
+  - `Analog Layout` `Automation` | Fully automated analog IC layout framework integrating constraint generation, placement, and routing.
+- **[efabless/cace](https://github.com/efabless/cace)** ![Stars](https://img.shields.io/github/stars/efabless/cace?style=flat-square&label=Stars)
+  - `Characterization` `PVT/MC` `AMS` | Open-source Circuit Automatic Characterization Engine for analog/mixed-signal PVT, Monte Carlo, and mismatch checks.
+- **[The-OpenROAD-Project/OpenROAD-flow-scripts](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts)** ![Stars](https://img.shields.io/github/stars/The-OpenROAD-Project/OpenROAD-flow-scripts?style=flat-square&label=Stars)
+  - `RTL-to-GDSII` `AutoTuner` `PPA` | Official OpenROAD RTL-to-GDSII scripts bundling AutoTuner (Ray/Optuna/Bayesian optimization) for automated PPA tuning.
+- **[The-OpenROAD-Project/ORAssistant](https://github.com/The-OpenROAD-Project/ORAssistant)** ![Stars](https://img.shields.io/github/stars/The-OpenROAD-Project/ORAssistant?style=flat-square&label=Stars)
+  - `LLM Assistant` `OpenROAD` | Open-source LLM chatbot assistant tailored for OpenROAD physical design workflows.
+- **[wuhy68/ChatEDA](https://github.com/wuhy68/ChatEDA)** ![Stars](https://img.shields.io/github/stars/wuhy68/ChatEDA?style=flat-square&label=Stars)
+  - `Multi-Agent` `LLM` `RTL-to-GDSII` | Autonomous LLM multi-agent framework orchestrating RTL-to-GDSII EDA toolchains via task decomposition.
+- **[NVlabs/verilog-eval](https://github.com/NVlabs/verilog-eval)** ![Stars](https://img.shields.io/github/stars/NVlabs/verilog-eval?style=flat-square&label=Stars)
+  - `NVIDIA` `Benchmark` `Verilog` | Official NVIDIA evaluation harness and benchmark dataset for LLM-based Verilog code generation.
+- **[hkust-zhiyao/RTLLM](https://github.com/hkust-zhiyao/RTLLM)** ![Stars](https://img.shields.io/github/stars/hkust-zhiyao/RTLLM?style=flat-square&label=Stars)
+  - `HKUST` `Benchmark` `RTL` | Open-source benchmark for evaluating natural-language-to-RTL design generation.
+- **[panhaiqi/awesome-llm-for-rtl-generation](https://github.com/panhaiqi/awesome-llm-for-rtl-generation)** ![Stars](https://img.shields.io/github/stars/panhaiqi/awesome-llm-for-rtl-generation?style=flat-square&label=Stars)
+  - `Meta-List` `LLM4RTL` | Curated directory tracking papers, fine-tuned models, and open-source projects on LLM-based RTL generation.
 
 ---
 
