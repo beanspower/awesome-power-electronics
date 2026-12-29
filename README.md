@@ -8,7 +8,7 @@
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg" alt="License: CC0-1.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"></a>
-  <img src="https://img.shields.io/badge/Repos-165%20Verified-00bcd4.svg" alt="Verified Repos">
+  <img src="https://img.shields.io/badge/Repos-182%20Verified-00bcd4.svg" alt="Verified Repos">
 </p>
 
 <p align="center">
@@ -48,13 +48,13 @@ flowchart LR
 
 ## 目录
 
-- [一、AI 赋能：AI × 电力电子与 AI4EDA](#一ai-赋能ai--电力电子与-ai4eda) (30)
+- [一、AI 赋能：AI × 电力电子与 AI4EDA](#一ai-赋能ai--电力电子与-ai4eda) (34)
   - [AI 原生工作台与仿真平台](#ai-原生工作台与仿真平台)
-  - [MCP 服务：EDA / SPICE / SIMPLIS / 实验室仪器](#mcp-服务eda--spice--simplis--实验室仪器)
+  - [MCP 服务与器件选型工具（EDA / 仿真 / 器件库 / 仪器）](#mcp-服务与器件选型工具eda--仿真--器件库--仪器)
   - [AI Skills、设计评审与工作流](#ai-skills设计评审与工作流)
   - [代码即硬件（Code-as-Hardware）](#代码即硬件code-as-hardware)
   - [PINN / PANN、LLM 基准与磁学数据集](#pinn--pannllm-基准与磁学数据集)
-- [二、建模、仿真、物理场与控制理论](#二建模仿真物理场与控制理论) (44)
+- [二、建模、仿真、物理场与控制理论](#二建模仿真物理场与控制理论) (53)
   - [通用开源仿真器与自动化脚本](#通用开源仿真器与自动化脚本)
   - [LTspice 电源模型库](#ltspice-电源模型库)
   - [QSPICE 电源模型库](#qspice-电源模型库)
@@ -62,12 +62,14 @@ flowchart LR
   - [Simulink / Simscape 电源模型库](#simulink--simscape-电源模型库)
   - [环路补偿与电源计算器](#环路补偿与电源计算器)
   - [磁性元件优化、损耗计算与标准](#磁性元件优化损耗计算与标准)
+  - [功率半导体损耗与热设计](#功率半导体损耗与热设计)
   - [电磁场、寄生参数与多物理场（EM / EMI / 热）](#电磁场寄生参数与多物理场em--emi--热)
+  - [电池物理建模与电网/储能仿真](#电池物理建模与电网储能仿真)
   - [自动控制理论与现代控制算法](#自动控制理论与现代控制算法)
-- [三、EDA、PCB 设计与制造](#三edapcb-设计与制造) (16)
+- [三、EDA、PCB 设计与制造](#三edapcb-设计与制造) (18)
   - [核心开源 EDA 套件](#核心开源-eda-套件)
   - [KiCad / 立创EDA 自动化、布线、打板与可视化](#kicad--立创eda-自动化布线打板与可视化)
-  - [安规间距、载流与硬件评审清单](#安规间距载流与硬件评审清单)
+  - [安规间距、载流、电源完整性（PI/SI）与评审清单](#安规间距载流电源完整性pisi与评审清单)
 - [四、芯片级设计：PMIC、模拟与数字 IC](#四芯片级设计pmic模拟与数字-ic) (17)
   - [开源 IC 工具链与 PDK](#开源-ic-工具链与-pdk)
   - [PMIC 与模拟电路 IP（LDO / 带隙基准）](#pmic-与模拟电路-ipldo--带隙基准)
@@ -81,10 +83,10 @@ flowchart LR
   - [原厂官方 SDK 与参考设计：Infineon](#原厂官方-sdk-与参考设计infineon)
   - [原厂官方 SDK 与参考设计：Analog Devices (ADI)](#原厂官方-sdk-与参考设计analog-devices-adi)
   - [原厂官方 SDK 与参考设计：Microchip](#原厂官方-sdk-与参考设计microchip)
-- [六、实验室测试、仪器自动化与调试](#六实验室测试仪器自动化与调试) (21)
+- [六、实验室测试、仪器自动化与调试](#六实验室测试仪器自动化与调试) (23)
   - [VISA / SCPI 控制与 ATE 测试框架](#visa--scpi-控制与-ate-测试框架)
   - [仪器端 SCPI 解析与常用电源上位机](#仪器端-scpi-解析与常用电源上位机)
-  - [示波器、逻辑分析仪与协议解码](#示波器逻辑分析仪与协议解码)
+  - [示波器、逻辑分析仪与开源测试硬件](#示波器逻辑分析仪与开源测试硬件)
 - [七、学习资源、元合集与贡献指南](#七学习资源元合集与贡献指南) (5)
   - [学习笔记与元合集](#学习笔记与元合集)
 
@@ -99,9 +101,9 @@ flowchart LR
 - **[yangshuai2022-star/PWR_SIM_YS](https://github.com/yangshuai2022-star/PWR_SIM_YS)** ![Stars](https://img.shields.io/github/stars/yangshuai2022-star/PWR_SIM_YS?style=flat-square&label=Stars)
   - `AI原生平台` `变步长仿真` `Virtual FRA` `MCP` `Open-Core非商用免费` | AI 原生电力电子开发验证平台，含 DSP 外设层、Scope/Bode UI、C 控制代码仿真、AI Agent `mcp/` 与 15 个 TI 参考案例（非商用免费，商用需授权）。
 
-### MCP 服务：EDA / SPICE / SIMPLIS / 实验室仪器
+### MCP 服务与器件选型工具（EDA / 仿真 / 器件库 / 仪器）
 
-> 统一索引面向 KiCad、LTspice/Ngspice、SIMPLIS/SIMetrix 与真实实验室仪器的 Model Context Protocol（MCP）服务，方便 AI Agent 安全调用工程工具。
+> 统一索引面向 KiCad、LTspice/Ngspice、SIMPLIS/SIMetrix、器件选型/Datasheet 解析与真实实验室仪器的 MCP 服务及 Agent 工具。
 
 - **[mixelpixx/KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server)** ![Stars](https://img.shields.io/github/stars/mixelpixx/KiCAD-MCP-Server?style=flat-square&label=Stars)
   - `MCP` `KiCad` `端到端自动化` | 高星 KiCad MCP Server，让 AI 助手直接参与原理图设计、符号/封装生成、布线、ERC/DRC 校验与生产文件输出。
@@ -123,6 +125,14 @@ flowchart LR
   - `MCP` `安全门控` `审计日志` | 面向真实实验室仪器的 MCP 服务集合，内置安全参数边界、只读模式、审计日志与仿真模拟。
 - **[armchairdeity/mcp-server-scpi](https://github.com/armchairdeity/mcp-server-scpi)** ![Stars](https://img.shields.io/github/stars/armchairdeity/mcp-server-scpi?style=flat-square&label=Stars)
   - `MCP` `SCPI/VISA` `目标级指令` | 让 AI Agent 以目标级指令安全操控示波器与实验室仪器的 SCPI/VISA MCP Server。
+- **[Averyy/pcbparts-mcp](https://github.com/Averyy/pcbparts-mcp)** ![Stars](https://img.shields.io/github/stars/Averyy/pcbparts-mcp?style=flat-square&label=Stars)
+  - `MCP` `器件选型` `JLCPCB/Mouser/DigiKey` | 让 AI 实时查询 JLCPCB、Mouser、DigiKey 65 万+在库器件的库存、价格、参数与引脚定义。
+- **[JPMarhefka/Partuno](https://github.com/JPMarhefka/Partuno)** ![Stars](https://img.shields.io/github/stars/JPMarhefka/Partuno?style=flat-square&label=Stars)
+  - `MCP` `BOM分析` `DigiKey/Mouser` | 本地优先的电子元器件调研与 BOM 选型比价 MCP Server，安全连接个人分销商 API 凭证。
+- **[octoco-ltd/sheetsdata-mcp](https://github.com/octoco-ltd/sheetsdata-mcp)** ![Stars](https://img.shields.io/github/stars/octoco-ltd/sheetsdata-mcp?style=flat-square&label=Stars)
+  - `MCP` `Datasheet` `额定值校验` | 为 AI Agent 提供器件 Datasheet 访问、原厂额定值 DRC 校验与多分销商物料检索能力。
+- **[akiselev/datasheet-cli](https://github.com/akiselev/datasheet-cli)** ![Stars](https://img.shields.io/github/stars/akiselev/datasheet-cli?style=flat-square&label=Stars)
+  - `Rust` `CLI` `Datasheet解析` | 自动从 Mouser/DigiKey 下载器件手册并用视觉/文本模型抽取引脚、封装与极限参数 JSON 供 Agent 使用。
 
 ### AI Skills、设计评审与工作流
 
@@ -268,6 +278,19 @@ flowchart LR
 - **[Power-Supply-Manufacturers-Association/MAS](https://github.com/Power-Supply-Manufacturers-Association/MAS)** ![Stars](https://img.shields.io/github/stars/Power-Supply-Manufacturers-Association/MAS?style=flat-square&label=Stars)
   - `数据标准` `PSMA` `厂商中立` | 面向磁元件设计与仿真的数据模型标准（Magnetics Analysis Schema），与 OpenMagnetics 生态深度协同。
 
+### 功率半导体损耗与热设计
+
+- **[upb-lea/transistordatabase](https://github.com/upb-lea/transistordatabase)** ![Stars](https://img.shields.io/github/stars/upb-lea/transistordatabase?style=flat-square&label=Stars)
+  - `Python` `晶体管数据库` `损耗评估` | 帕德博恩大学开源功率晶体管统一数据库与评估工具，支持曲线数字化、变换器损耗计算与仿真导出。
+- **[fl4p/fetlib](https://github.com/fl4p/fetlib)** ![Stars](https://img.shields.io/github/stars/fl4p/fetlib?style=flat-square&label=Stars)
+  - `Python` `MOSFET选型` `损耗计算` | 自动解析 MOSFET 手册参数（Rds(on)、Qg、Coss）并计算同步 Buck 等拓扑的开关、导通与反向恢复损耗。
+- **[yangshuai2022-star/pfc_design](https://github.com/yangshuai2022-star/pfc_design)** ![Stars](https://img.shields.io/github/stars/yangshuai2022-star/pfc_design?style=flat-square&label=Stars)
+  - `Python` `Si/SiC/GaN` `PFC/OBC` `电热自洽` | PFC 与车载充电机设计优化工具，对比 Si/SiC/GaN 损耗与效率图，并内置功耗-结温（Tj）电热自洽求解器。
+- **[MotionSim/MotionSim](https://github.com/MotionSim/MotionSim)** ![Stars](https://img.shields.io/github/stars/MotionSim/MotionSim?style=flat-square&label=Stars)
+  - `Python` `电机驱动损耗` `IGBT/SiC/GaN` | 基于手册或双脉冲测试数据动态迭代计算功率器件导通/开关损耗与结温热平衡。
+- **[jonelay/heat-sweep](https://github.com/jonelay/heat-sweep)** ![Stars](https://img.shields.io/github/stars/jonelay/heat-sweep?style=flat-square&label=Stars)
+  - `Python` `Foster/Cauer热网络` `热设计` | 计算不同开关频率、母线电压与电流下的器件损耗，并通过 Foster-Cauer 热阻网络求解稳态结温。
+
 ### 电磁场、寄生参数与多物理场（EM / EMI / 热）
 
 - **[thliebig/openEMS-Project](https://github.com/thliebig/openEMS-Project)** ![Stars](https://img.shields.io/github/stars/thliebig/openEMS-Project?style=flat-square&label=Stars)
@@ -278,6 +301,17 @@ flowchart LR
   - `3D寄生电感` `电阻提取` `MIT经典` | 源自 MIT 的准静态 3D 导体电感与电阻提取金标准，适合分析母排、功率回路与高频变压器寄生参数。
 - **[ElmerCSC/elmerfem](https://github.com/ElmerCSC/elmerfem)** ![Stars](https://img.shields.io/github/stars/ElmerCSC/elmerfem?style=flat-square&label=Stars)
   - `多物理场FEM` `电热磁耦合` `开源求解器` | 开源多物理场有限元套件，常用于大功率器件、磁件与散热结构的电-热-磁耦合分析。
+
+### 电池物理建模与电网/储能仿真
+
+- **[pybamm-team/PyBaMM](https://github.com/pybamm-team/PyBaMM)** ![Stars](https://img.shields.io/github/stars/pybamm-team/PyBaMM?style=flat-square&label=Stars)
+  - `Python` `电化学建模` `SoC/SOH/热` | Python 电池数学建模事实标准，覆盖 SPM/DFN 电化学模型、等效电路、衰减老化与热行为仿真。
+- **[tum-ees/simses](https://github.com/tum-ees/simses)** ![Stars](https://img.shields.io/github/stars/tum-ees/simses?style=flat-square&label=Stars)
+  - `Python` `储能BESS` `TUM开源` | 慕尼黑工业大学开源可扩展电池储能系统（BESS）仿真平台，含电芯等效电路、老化（SOH）、热响应与技术经济分析。
+- **[e2nIEE/pandapower](https://github.com/e2nIEE/pandapower)** ![Stars](https://img.shields.io/github/stars/e2nIEE/pandapower?style=flat-square&label=Stars)
+  - `Python` `电力系统` `潮流/优化` | 易用且主流的 Python 电力系统建模、潮流计算与电网优化工具包。
+- **[PyPSA/PyPSA](https://github.com/PyPSA/PyPSA)** ![Stars](https://img.shields.io/github/stars/PyPSA/PyPSA?style=flat-square&label=Stars)
+  - `Python` `微网/储能规划` `多周期优化` | 开源现代电力与能源系统仿真优化框架，支持跨时段储能与多能互补调度。
 
 ### 自动控制理论与现代控制算法
 
@@ -326,12 +360,16 @@ flowchart LR
 - **[RigoLigoRLC/LC2KiCad](https://github.com/RigoLigoRLC/LC2KiCad)** ![Stars](https://img.shields.io/github/stars/RigoLigoRLC/LC2KiCad?style=flat-square&label=Stars)
   - `立创EDA/LCEDA` `KiCad` `格式迁移` | 用于将立创 EDA / EasyEDA 工程与原理图文件迁移转换为 KiCad 格式的 C++ 工具。
 
-### 安规间距、载流与硬件评审清单
+### 安规间距、载流、电源完整性（PI/SI）与评审清单
 
 - **[upb-lea/KiClearance](https://github.com/upb-lea/KiClearance)** ![Stars](https://img.shields.io/github/stars/upb-lea/KiClearance?style=flat-square&label=Stars)
   - `高压安规` `电气间隙` `KiCad` | 帕德博恩大学（LEA）开源工具，通过可读表格一键为 KiCad 生成网络间高压电气间隙/爬电规则。
 - **[ymic9963/twc](https://github.com/ymic9963/twc)** ![Stars](https://img.shields.io/github/stars/ymic9963/twc?style=flat-square&label=Stars)
   - `IPC-2152` `IPC-2221` `载流线宽` | 离线命令行 PCB 走线载流宽度计算器，同时支持经典 IPC-2221 与更贴合热特性的 IPC-2152 标准。
+- **[drewsum/KiPI](https://github.com/drewsum/KiPI)** ![Stars](https://img.shields.io/github/stars/drewsum/KiPI?style=flat-square&label=Stars)
+  - `KiCad插件` `电源完整性` `PDN/IR-Drop` | KiCad 电源完整性分析插件，支持 DC 压降（IR-Drop）、AC PDN 阻抗与开关噪声耦合分析。
+- **[riehlies/kisi](https://github.com/riehlies/kisi)** ![Stars](https://img.shields.io/github/stars/riehlies/kisi?style=flat-square&label=Stars)
+  - `2D场求解器` `SI/PI` `KiCad` | 本地浏览器/CLI 信号与电源完整性工具，提供 2D 场求解、IR-Drop 与 PDN 阻抗分析。
 - **[azonenberg/pcb-checklist](https://github.com/azonenberg/pcb-checklist)** ![Stars](https://img.shields.io/github/stars/azonenberg/pcb-checklist?style=flat-square&label=Stars)
   - `签核清单` `实战避坑` `原理图/PCB` | 由实战硬件踩坑经验沉淀而成的经典 PCB 投板前评审清单，适合高密度与复杂板卡自查。
 - **[grosdode/PCB-design](https://github.com/grosdode/PCB-design)** ![Stars](https://img.shields.io/github/stars/grosdode/PCB-design?style=flat-square&label=Stars)
@@ -482,7 +520,7 @@ flowchart LR
 
 ### VISA / SCPI 控制与 ATE 测试框架
 
-> 如需通过 **AI / MCP** 操控示波器或程控电源，请见 [MCP 服务：EDA / SPICE / SIMPLIS / 实验室仪器](#mcp-服务eda--spice--simplis--实验室仪器)。
+> 如需通过 **AI / MCP** 操控示波器或程控电源，请见 [MCP 服务与器件选型工具（EDA / 仿真 / 器件库 / 仪器）](#mcp-服务与器件选型工具eda--仿真--器件库--仪器)。
 
 - **[pyvisa/pyvisa](https://github.com/pyvisa/pyvisa)** ![Stars](https://img.shields.io/github/stars/pyvisa/pyvisa?style=flat-square&label=Stars)
   - `Python` `VISA` `GPIB/USB/LAN/串口` | Python 仪器控制事实标准，封装 VISA 库以统一控制电源、电子负载、示波器与万用表。
@@ -516,7 +554,7 @@ flowchart LR
 - **[attie/koradctl](https://github.com/attie/koradctl)** ![Stars](https://img.shields.io/github/stars/attie/koradctl?style=flat-square&label=Stars)
   - `Korad` `程控电源` `CLI/Python` | 控制与自动化 Korad KA 系列（及 Tenma 等贴牌）程控直流电源的 Python 库与命令行工具。
 
-### 示波器、逻辑分析仪与协议解码
+### 示波器、逻辑分析仪与开源测试硬件
 
 - **[sigrokproject/pulseview](https://github.com/sigrokproject/pulseview)** ![Stars](https://img.shields.io/github/stars/sigrokproject/pulseview?style=flat-square&label=Stars)
   - `GUI` `逻辑分析仪` `协议解码` | sigrok 生态的跨平台 Qt 图形界面，支持海量廉价逻辑分析仪、示波器与 SPI/I2C/UART/PMBus 等协议解码。
@@ -532,6 +570,10 @@ flowchart LR
   - `硬件抽象库` `C++` `示波器` | `ngscopeclient` 底层仪器抽象与驱动库（`libscopehal`），支持多品牌示波器与逻辑分析仪。
 - **[analogdevicesinc/scopy](https://github.com/analogdevicesinc/scopy)** ![Stars](https://img.shields.io/github/stars/analogdevicesinc/scopy?style=flat-square&label=Stars)
   - `ADI官方` `示波器/频谱/网络分析` `ADALM2000` | ADI 跨平台软件示波器与信号分析套件，含频谱仪、网络分析仪（测环路波特图利器）与逻辑分析仪功能。
+- **[EEVengers/ThunderScope](https://github.com/EEVengers/ThunderScope)** ![Stars](https://img.shields.io/github/stars/EEVengers/ThunderScope?style=flat-square&label=Stars)
+  - `开源示波器硬件` `1 GS/s` `PCIe/USB4` | 知名 1 GS/s 开源 PC 示波器全套硬件（原理图/PCB）、FPGA 固件与软件生态。
+- **[GlasgowEmbedded/glasgow](https://github.com/GlasgowEmbedded/glasgow)** ![Stars](https://img.shields.io/github/stars/GlasgowEmbedded/glasgow?style=flat-square&label=Stars)
+  - `FPGA调试仪` `逻辑分析` `协议万能表` | 基于 FPGA 的开源“硬件瑞士军刀”，兼具逻辑分析与可重构高速数字接口调试能力。
 
 ---
 
@@ -558,9 +600,8 @@ flowchart LR
 
 - **国产主控数字电源示例**：如基于 `STM32G4 / F334`、TI `C2000` 以及国产数字电源 MCU（极海、国民技术、兆易、沁恒等）的 PFC / LLC / 双向 DC-DC 工程。
 - **立创开源广场（OSHWHub）精选电源工程**：高赞 USB PD 快充、可调数控电源、同步整流 Buck-Boost、微型逆变器（优先收录附带实测波形与 BOM 的项目）。
-- **半导体损耗与热设计计算**：MOSFET / SiC / GaN 导通与开关损耗估算脚本、散热器/结温热阻网络计算器。
 - **原厂经典 Application Notes 与手册精选**：TI、Infineon、MPS、ST、onsemi、ADI 等高价值中文/英文应用笔记索引。
-- **AI × 仿真/EDA 新工具追踪**：QSPICE / PLECS / Simulink MCP Server、器件选型与 Datasheet 解析 Agent。
+- **AI × 仿真/EDA 新工具追踪**：QSPICE / PLECS / Simulink MCP Server 与端到端自动布线验证 Agent。
 
 ## 参与贡献
 

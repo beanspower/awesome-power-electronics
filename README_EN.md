@@ -8,7 +8,7 @@
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg" alt="License: CC0-1.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"></a>
-  <img src="https://img.shields.io/badge/Repos-165%20Verified-00bcd4.svg" alt="Verified Repos">
+  <img src="https://img.shields.io/badge/Repos-182%20Verified-00bcd4.svg" alt="Verified Repos">
 </p>
 
 <p align="center">
@@ -48,13 +48,13 @@ flowchart LR
 
 ## Contents
 
-- [1. AI × Power Electronics & AI4EDA](#1-ai--power-electronics--ai4eda) (30)
+- [1. AI × Power Electronics & AI4EDA](#1-ai--power-electronics--ai4eda) (34)
   - [AI-Native Workbenches & Platforms](#ai-native-workbenches--platforms)
-  - [MCP Servers: EDA / SPICE / SIMPLIS / Lab Instruments](#mcp-servers-eda--spice--simplis--lab-instruments)
+  - [MCP Servers & Part Sourcing Tools (EDA / Sim / Parts / Lab)](#mcp-servers--part-sourcing-tools-eda--sim--parts--lab)
   - [AI Skills, Design Review & Workflows](#ai-skills-design-review--workflows)
   - [Code-as-Hardware](#code-as-hardware)
   - [PINN / PANN, LLM Benchmarks & Magnetics Datasets](#pinn--pann-llm-benchmarks--magnetics-datasets)
-- [2. Modeling, Simulation, Physics & Control Theory](#2-modeling-simulation-physics--control-theory) (44)
+- [2. Modeling, Simulation, Physics & Control Theory](#2-modeling-simulation-physics--control-theory) (53)
   - [General Open-Source Simulators & Python APIs](#general-open-source-simulators--python-apis)
   - [LTspice Power Models](#ltspice-power-models)
   - [QSPICE Power Models](#qspice-power-models)
@@ -62,12 +62,14 @@ flowchart LR
   - [Simulink / Simscape Power Models](#simulink--simscape-power-models)
   - [Loop Compensation & Power Calculators](#loop-compensation--power-calculators)
   - [Magnetics Optimization, Loss Calculation & Standards](#magnetics-optimization-loss-calculation--standards)
+  - [Power Semiconductor Losses & Thermal Design](#power-semiconductor-losses--thermal-design)
   - [Electromagnetics, Parasitics & Multiphysics (EM / EMI / Thermal)](#electromagnetics-parasitics--multiphysics-em--emi--thermal)
+  - [Battery Physics & Grid / Energy Storage Simulation](#battery-physics--grid--energy-storage-simulation)
   - [Control Theory & Modern Control Algorithms](#control-theory--modern-control-algorithms)
-- [3. EDA, PCB Design & Manufacturing](#3-eda-pcb-design--manufacturing) (16)
+- [3. EDA, PCB Design & Manufacturing](#3-eda-pcb-design--manufacturing) (18)
   - [Core Open-Source EDA Suites](#core-open-source-eda-suites)
   - [KiCad / EasyEDA Automation, Routing, Manufacturing & Viewers](#kicad--easyeda-automation-routing-manufacturing--viewers)
-  - [Clearance, Ampacity & Hardware Design Checklists](#clearance-ampacity--hardware-design-checklists)
+  - [Clearance, Ampacity, Power Integrity (PI/SI) & Checklists](#clearance-ampacity-power-integrity-pisi--checklists)
 - [4. Chip-Level Design: PMIC, Analog & Digital IC](#4-chip-level-design-pmic-analog--digital-ic) (17)
   - [Open-Source IC Toolchains & PDKs](#open-source-ic-toolchains--pdks)
   - [PMIC & Analog IC Blocks (LDO, Bandgap & IPs)](#pmic--analog-ic-blocks-ldo-bandgap--ips)
@@ -81,10 +83,10 @@ flowchart LR
   - [Vendor SDKs & Reference Designs: Infineon](#vendor-sdks--reference-designs-infineon)
   - [Vendor SDKs & Reference Designs: Analog Devices (ADI)](#vendor-sdks--reference-designs-analog-devices-adi)
   - [Vendor SDKs & Reference Designs: Microchip](#vendor-sdks--reference-designs-microchip)
-- [6. Lab Testing, Instrument Automation & Debug](#6-lab-testing-instrument-automation--debug) (21)
+- [6. Lab Testing, Instrument Automation & Debug](#6-lab-testing-instrument-automation--debug) (23)
   - [VISA / SCPI Control & ATE Frameworks](#visa--scpi-control--ate-frameworks)
   - [Instrument-Side SCPI Parsers & Bench PSU Tools](#instrument-side-scpi-parsers--bench-psu-tools)
-  - [Oscilloscopes, Logic Analyzers & Protocol Decoders](#oscilloscopes-logic-analyzers--protocol-decoders)
+  - [Oscilloscopes, Logic Analyzers & Open Test Hardware](#oscilloscopes-logic-analyzers--open-test-hardware)
 - [7. Learning Resources, Meta-Lists & Contributing](#7-learning-resources-meta-lists--contributing) (5)
   - [Study Notes & Meta-Lists](#study-notes--meta-lists)
 
@@ -99,9 +101,9 @@ flowchart LR
 - **[yangshuai2022-star/PWR_SIM_YS](https://github.com/yangshuai2022-star/PWR_SIM_YS)** ![Stars](https://img.shields.io/github/stars/yangshuai2022-star/PWR_SIM_YS?style=flat-square&label=Stars)
   - `AI Platform` `Variable-Step` `Virtual FRA` `MCP` `Non-Commercial` | Open-core variable-step power electronics simulator with DSP peripheral layer, Scope/Bode UI, C-code validation, AI Agent `mcp/`, and 15 TI reference demos (free for non-commercial use).
 
-### MCP Servers: EDA / SPICE / SIMPLIS / Lab Instruments
+### MCP Servers & Part Sourcing Tools (EDA / Sim / Parts / Lab)
 
-> Unified index of Model Context Protocol (MCP) servers bridging AI agents with KiCad, LTspice/Ngspice, SIMPLIS/SIMetrix, and real bench instruments.
+> Unified index of Model Context Protocol (MCP) servers and agent tools bridging LLMs with KiCad, LTspice/Ngspice, SIMPLIS/SIMetrix, component sourcing/datasheets, and real bench instruments.
 
 - **[mixelpixx/KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server)** ![Stars](https://img.shields.io/github/stars/mixelpixx/KiCAD-MCP-Server?style=flat-square&label=Stars)
   - `MCP` `KiCad` `End-to-End` | Popular MCP server enabling AI assistants to interact with KiCad for schematic design, symbol/footprint generation, routing, ERC/DRC checks, and manufacturing outputs.
@@ -123,6 +125,14 @@ flowchart LR
   - `MCP` `Safety Limits` `Audit Log` | Open-source MCP servers for real lab instruments with safety limits, read-only modes, audit logging, and simulation mode.
 - **[armchairdeity/mcp-server-scpi](https://github.com/armchairdeity/mcp-server-scpi)** ![Stars](https://img.shields.io/github/stars/armchairdeity/mcp-server-scpi?style=flat-square&label=Stars)
   - `MCP` `SCPI/VISA` | Python SCPI/VISA MCP server exposing goal-level commands for safe agentic control of oscilloscopes and lab gear.
+- **[Averyy/pcbparts-mcp](https://github.com/Averyy/pcbparts-mcp)** ![Stars](https://img.shields.io/github/stars/Averyy/pcbparts-mcp?style=flat-square&label=Stars)
+  - `MCP` `Part Search` `JLCPCB/Mouser/DigiKey` | MCP server giving AI assistants real-time stock, pricing, pinouts, and parametric search across 650K+ parts.
+- **[JPMarhefka/Partuno](https://github.com/JPMarhefka/Partuno)** ![Stars](https://img.shields.io/github/stars/JPMarhefka/Partuno?style=flat-square&label=Stars)
+  - `MCP` `BOM Analysis` `DigiKey/Mouser` | Local-first MCP server for component research and BOM sourcing using your own distributor credentials.
+- **[octoco-ltd/sheetsdata-mcp](https://github.com/octoco-ltd/sheetsdata-mcp)** ![Stars](https://img.shields.io/github/stars/octoco-ltd/sheetsdata-mcp?style=flat-square&label=Stars)
+  - `MCP` `Datasheets` `Ratings DRC` | MCP server providing agents access to datasheets, rating DRC checks, and multi-distributor retrieval.
+- **[akiselev/datasheet-cli](https://github.com/akiselev/datasheet-cli)** ![Stars](https://img.shields.io/github/stars/akiselev/datasheet-cli?style=flat-square&label=Stars)
+  - `Rust` `CLI` `Datasheet Parser` | Downloads datasheets from Mouser/DigiKey and extracts pinouts, footprints, and electrical maximums into JSON for agents.
 
 ### AI Skills, Design Review & Workflows
 
@@ -268,6 +278,19 @@ flowchart LR
 - **[Power-Supply-Manufacturers-Association/MAS](https://github.com/Power-Supply-Manufacturers-Association/MAS)** ![Stars](https://img.shields.io/github/stars/Power-Supply-Manufacturers-Association/MAS?style=flat-square&label=Stars)
   - `Schema` `PSMA` `Vendor-Neutral` | Open vendor-neutral data model standard for magnetic component analysis and simulation.
 
+### Power Semiconductor Losses & Thermal Design
+
+- **[upb-lea/transistordatabase](https://github.com/upb-lea/transistordatabase)** ![Stars](https://img.shields.io/github/stars/upb-lea/transistordatabase?style=flat-square&label=Stars)
+  - `Python` `Transistor DB` `Loss Eval` | Unified power transistor database and evaluation toolkit from Paderborn University with curve digitization and simulation export.
+- **[fl4p/fetlib](https://github.com/fl4p/fetlib)** ![Stars](https://img.shields.io/github/stars/fl4p/fetlib?style=flat-square&label=Stars)
+  - `Python` `MOSFET` `Loss Calculator` | Automated power MOSFET datasheet parser, ranking engine, and switching/conduction/reverse-recovery loss calculator.
+- **[yangshuai2022-star/pfc_design](https://github.com/yangshuai2022-star/pfc_design)** ![Stars](https://img.shields.io/github/stars/yangshuai2022-star/pfc_design?style=flat-square&label=Stars)
+  - `Python` `Si/SiC/GaN` `PFC/OBC` `Electro-Thermal` | PFC & OBC optimizer comparing Si, SiC, and GaN losses with efficiency maps and a self-consistent $T_j$ thermal solver.
+- **[MotionSim/MotionSim](https://github.com/MotionSim/MotionSim)** ![Stars](https://img.shields.io/github/stars/MotionSim/MotionSim?style=flat-square&label=Stars)
+  - `Python` `Motor Drive` `IGBT/SiC/GaN` | Semiconductor loss and thermal equilibrium calculator for MOSFET, SiC, GaN, and IGBT motor drives.
+- **[jonelay/heat-sweep](https://github.com/jonelay/heat-sweep)** ![Stars](https://img.shields.io/github/stars/jonelay/heat-sweep?style=flat-square&label=Stars)
+  - `Python` `Foster/Cauer` `Thermal` | Computes conduction/switching losses across operating points and solves steady-state $T_j$ via Foster-Cauer networks.
+
 ### Electromagnetics, Parasitics & Multiphysics (EM / EMI / Thermal)
 
 - **[thliebig/openEMS-Project](https://github.com/thliebig/openEMS-Project)** ![Stars](https://img.shields.io/github/stars/thliebig/openEMS-Project?style=flat-square&label=Stars)
@@ -278,6 +301,17 @@ flowchart LR
   - `3D Inductance` `Resistance` `MIT` | Classic MIT quasi-static 3D inductance and resistance extractor ideal for busbars, loops, and magnetics parasitics.
 - **[ElmerCSC/elmerfem](https://github.com/ElmerCSC/elmerfem)** ![Stars](https://img.shields.io/github/stars/ElmerCSC/elmerfem?style=flat-square&label=Stars)
   - `Multiphysics FEM` `Electro-Thermal-Mag` | Open-source multiphysics FEM suite widely used for coupled electro-thermal and magnetodynamic simulations.
+
+### Battery Physics & Grid / Energy Storage Simulation
+
+- **[pybamm-team/PyBaMM](https://github.com/pybamm-team/PyBaMM)** ![Stars](https://img.shields.io/github/stars/pybamm-team/PyBaMM?style=flat-square&label=Stars)
+  - `Python` `Electrochemistry` `SoC/SOH` | De facto standard Python battery mathematical modeling framework (SPM/DFN, degradation, and thermal dynamics).
+- **[tum-ees/simses](https://github.com/tum-ees/simses)** ![Stars](https://img.shields.io/github/stars/tum-ees/simses?style=flat-square&label=Stars)
+  - `Python` `BESS` `TUM` | Open-source stationary battery energy storage simulator covering aging (SOH), thermal response, and techno-economic analysis.
+- **[e2nIEE/pandapower](https://github.com/e2nIEE/pandapower)** ![Stars](https://img.shields.io/github/stars/e2nIEE/pandapower?style=flat-square&label=Stars)
+  - `Python` `Power Systems` `Power Flow` | Popular open-source Python tool for power system modeling, power flow, and grid optimization.
+- **[PyPSA/PyPSA](https://github.com/PyPSA/PyPSA)** ![Stars](https://img.shields.io/github/stars/PyPSA/PyPSA?style=flat-square&label=Stars)
+  - `Python` `Grid & Storage` `Optimization` | Open-source toolbox for simulating and optimizing modern power systems with multi-period storage units.
 
 ### Control Theory & Modern Control Algorithms
 
@@ -326,12 +360,16 @@ flowchart LR
 - **[RigoLigoRLC/LC2KiCad](https://github.com/RigoLigoRLC/LC2KiCad)** ![Stars](https://img.shields.io/github/stars/RigoLigoRLC/LC2KiCad?style=flat-square&label=Stars)
   - `LCEDA/EasyEDA` `KiCad` | C++ utility to migrate EasyEDA/LCEDA project and schematic files into KiCad format.
 
-### Clearance, Ampacity & Hardware Design Checklists
+### Clearance, Ampacity, Power Integrity (PI/SI) & Checklists
 
 - **[upb-lea/KiClearance](https://github.com/upb-lea/KiClearance)** ![Stars](https://img.shields.io/github/stars/upb-lea/KiClearance?style=flat-square&label=Stars)
   - `HV Safety` `Clearance` `KiCad` | Paderborn University (LEA) tool generating KiCad clearance/spacing rules from human-readable tables.
 - **[ymic9963/twc](https://github.com/ymic9963/twc)** ![Stars](https://img.shields.io/github/stars/ymic9963/twc?style=flat-square&label=Stars)
   - `IPC-2152` `IPC-2221` `Trace Width` | Offline CLI PCB trace-width and ampacity calculator supporting both IPC-2221 and IPC-2152.
+- **[drewsum/KiPI](https://github.com/drewsum/KiPI)** ![Stars](https://img.shields.io/github/stars/drewsum/KiPI?style=flat-square&label=Stars)
+  - `KiCad Plugin` `Power Integrity` `PDN/IR-Drop` | Power integrity analyzer plugin for KiCad computing DC voltage drop, AC PDN impedance, and switcher noise coupling.
+- **[riehlies/kisi](https://github.com/riehlies/kisi)** ![Stars](https://img.shields.io/github/stars/riehlies/kisi?style=flat-square&label=Stars)
+  - `2D Field Solver` `SI/PI` `KiCad` | Local browser/CLI signal and power integrity analyzer performing 2D field-solver checks, IR-drop, and PDN impedance.
 - **[azonenberg/pcb-checklist](https://github.com/azonenberg/pcb-checklist)** ![Stars](https://img.shields.io/github/stars/azonenberg/pcb-checklist?style=flat-square&label=Stars)
   - `Sign-Off Checklist` `Schematic/PCB` | Practical PCB review checklist distilled from real-world hardware design lessons.
 - **[grosdode/PCB-design](https://github.com/grosdode/PCB-design)** ![Stars](https://img.shields.io/github/stars/grosdode/PCB-design?style=flat-square&label=Stars)
@@ -482,7 +520,7 @@ flowchart LR
 
 ### VISA / SCPI Control & ATE Frameworks
 
-> Looking for **AI / MCP** servers controlling scopes or bench PSUs? See [MCP Servers: EDA / SPICE / SIMPLIS / Lab Instruments](#mcp-servers-eda--spice--simplis--lab-instruments).
+> Looking for **AI / MCP** servers controlling scopes or bench PSUs? See [MCP Servers & Part Sourcing Tools (EDA / Sim / Parts / Lab)](#mcp-servers--part-sourcing-tools-eda--sim--parts--lab).
 
 - **[pyvisa/pyvisa](https://github.com/pyvisa/pyvisa)** ![Stars](https://img.shields.io/github/stars/pyvisa/pyvisa?style=flat-square&label=Stars)
   - `Python` `VISA` `GPIB/USB/LAN/Serial` | De facto standard Python binding to VISA for controlling power supplies, electronic loads, scopes, and DMMs.
@@ -516,7 +554,7 @@ flowchart LR
 - **[attie/koradctl](https://github.com/attie/koradctl)** ![Stars](https://img.shields.io/github/stars/attie/koradctl?style=flat-square&label=Stars)
   - `Korad` `CLI/Python` | Python library and CLI tool for automating Korad KA-series (and rebadged Tenma) programmable DC power supplies.
 
-### Oscilloscopes, Logic Analyzers & Protocol Decoders
+### Oscilloscopes, Logic Analyzers & Open Test Hardware
 
 - **[sigrokproject/pulseview](https://github.com/sigrokproject/pulseview)** ![Stars](https://img.shields.io/github/stars/sigrokproject/pulseview?style=flat-square&label=Stars)
   - `GUI` `Logic Analyzer` `Decoders` | Cross-platform Qt GUI for sigrok supporting logic analyzers, oscilloscopes, and SPI/I2C/UART/PMBus protocol decoding.
@@ -532,6 +570,10 @@ flowchart LR
   - `C++` `HAL` `libscopehal` | Instrument abstraction and driver library powering `ngscopeclient` across oscilloscopes and logic analyzers.
 - **[analogdevicesinc/scopy](https://github.com/analogdevicesinc/scopy)** ![Stars](https://img.shields.io/github/stars/analogdevicesinc/scopy?style=flat-square&label=Stars)
   - `ADI Official` `Scope/Network Analyzer` `ADALM2000` | Cross-platform software oscilloscope, spectrum analyzer, network analyzer (great for Bode plots), and logic/pattern generator.
+- **[EEVengers/ThunderScope](https://github.com/EEVengers/ThunderScope)** ![Stars](https://img.shields.io/github/stars/EEVengers/ThunderScope?style=flat-square&label=Stars)
+  - `Open Scope Hardware` `1 GS/s` `PCIe/USB4` | Open-source 1 GS/s PC-connected oscilloscope hardware schematics, PCB, gateware, and software ecosystem.
+- **[GlasgowEmbedded/glasgow](https://github.com/GlasgowEmbedded/glasgow)** ![Stars](https://img.shields.io/github/stars/GlasgowEmbedded/glasgow?style=flat-square&label=Stars)
+  - `FPGA Multitool` `Logic Analyzer` | FPGA-powered open-source digital interface multitool and logic analyzer for hardware debugging.
 
 ---
 
