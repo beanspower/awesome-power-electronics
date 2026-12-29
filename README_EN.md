@@ -8,7 +8,7 @@
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg" alt="License: CC0-1.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"></a>
-  <img src="https://img.shields.io/badge/Repos-162%20Verified-00bcd4.svg" alt="Verified Repos">
+  <img src="https://img.shields.io/badge/Repos-165%20Verified-00bcd4.svg" alt="Verified Repos">
 </p>
 
 <p align="center">
@@ -48,13 +48,13 @@ flowchart LR
 
 ## Contents
 
-- [1. AI × Power Electronics & AI4EDA](#1-ai--power-electronics--ai4eda) (29)
+- [1. AI × Power Electronics & AI4EDA](#1-ai--power-electronics--ai4eda) (30)
   - [AI-Native Workbenches & Platforms](#ai-native-workbenches--platforms)
-  - [MCP Servers: EDA / SPICE / Lab Instruments](#mcp-servers-eda--spice--lab-instruments)
+  - [MCP Servers: EDA / SPICE / SIMPLIS / Lab Instruments](#mcp-servers-eda--spice--simplis--lab-instruments)
   - [AI Skills, Design Review & Workflows](#ai-skills-design-review--workflows)
   - [Code-as-Hardware](#code-as-hardware)
   - [PINN / PANN, LLM Benchmarks & Magnetics Datasets](#pinn--pann-llm-benchmarks--magnetics-datasets)
-- [2. Modeling, Simulation, Physics & Control Theory](#2-modeling-simulation-physics--control-theory) (42)
+- [2. Modeling, Simulation, Physics & Control Theory](#2-modeling-simulation-physics--control-theory) (44)
   - [General Open-Source Simulators & Python APIs](#general-open-source-simulators--python-apis)
   - [LTspice Power Models](#ltspice-power-models)
   - [QSPICE Power Models](#qspice-power-models)
@@ -99,9 +99,9 @@ flowchart LR
 - **[yangshuai2022-star/PWR_SIM_YS](https://github.com/yangshuai2022-star/PWR_SIM_YS)** ![Stars](https://img.shields.io/github/stars/yangshuai2022-star/PWR_SIM_YS?style=flat-square&label=Stars)
   - `AI Platform` `Variable-Step` `Virtual FRA` `MCP` `Non-Commercial` | Open-core variable-step power electronics simulator with DSP peripheral layer, Scope/Bode UI, C-code validation, AI Agent `mcp/`, and 15 TI reference demos (free for non-commercial use).
 
-### MCP Servers: EDA / SPICE / Lab Instruments
+### MCP Servers: EDA / SPICE / SIMPLIS / Lab Instruments
 
-> Unified index of Model Context Protocol (MCP) servers bridging AI agents with KiCad, LTspice/Ngspice, and real bench instruments.
+> Unified index of Model Context Protocol (MCP) servers bridging AI agents with KiCad, LTspice/Ngspice, SIMPLIS/SIMetrix, and real bench instruments.
 
 - **[mixelpixx/KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server)** ![Stars](https://img.shields.io/github/stars/mixelpixx/KiCAD-MCP-Server?style=flat-square&label=Stars)
   - `MCP` `KiCad` `End-to-End` | Popular MCP server enabling AI assistants to interact with KiCad for schematic design, symbol/footprint generation, routing, ERC/DRC checks, and manufacturing outputs.
@@ -115,6 +115,8 @@ flowchart LR
   - `MCP` `KiCad` `Schematic API` | Model Context Protocol server exposing KiCad schematic manipulation tools so AI agents can search symbols, place parts, and route wires.
 - **[Cognitohazard/ltspice-mcp](https://github.com/Cognitohazard/ltspice-mcp)** ![Stars](https://img.shields.io/github/stars/Cognitohazard/ltspice-mcp?style=flat-square&label=Stars)
   - `MCP` `LTspice` `Ngspice` | MCP server allowing LLMs to design, simulate, and analyze SPICE circuits using LTspice and Ngspice.
+- **[dickzsh26/simplis-agent-bridge](https://github.com/dickzsh26/simplis-agent-bridge)** ![Stars](https://img.shields.io/github/stars/dickzsh26/simplis-agent-bridge?style=flat-square&label=Stars)
+  - `MIT` `MCP` `SIMPLIS/SIMetrix` `Auto-Tuning` | 30-tool FastMCP server and AI-agent automation toolchain for local licensed SIMetrix/SIMPLIS (<= 9.1) featuring POP/AC/TRAN, Lock-In FRA stability analysis, Monte Carlo sweeps, deterministic schematic generation, and `.sxcmp` builders.
 - **[mp911de/siglent-scpi-mcp](https://github.com/mp911de/siglent-scpi-mcp)** ![Stars](https://img.shields.io/github/stars/mp911de/siglent-scpi-mcp?style=flat-square&label=Stars)
   - `MCP` `Siglent` `SCPI/TCP` | MCP server for Siglent oscilloscopes and power supplies over TCP with streamable HTTP and OpenTelemetry support.
 - **[K-Dense-AI/lab-instrument-mcps](https://github.com/K-Dense-AI/lab-instrument-mcps)** ![Stars](https://img.shields.io/github/stars/K-Dense-AI/lab-instrument-mcps?style=flat-square&label=Stars)
@@ -179,6 +181,8 @@ flowchart LR
 
 - **[lgili/Pulsim](https://github.com/lgili/Pulsim)** ![Stars](https://img.shields.io/github/stars/lgili/Pulsim?style=flat-square&label=Stars)
   - `C++23` `Python` `Switched-Mode` | High-performance piecewise-linear state-space simulator for power electronics that caches switch-state representations instead of redoing full SPICE LU factorizations.
+- **[ohmseek/ohmseek](https://github.com/ohmseek/ohmseek)** ![Stars](https://img.shields.io/github/stars/ohmseek/ohmseek?style=flat-square&label=Stars)
+  - `AGPL-3.0` `Rust` `C Control` `AI-Friendly` | Fast open-source power electronics simulator: text netlist in, waveforms out, control code in C—built for AI-driven batch tuning ([Gitee mirror](https://gitee.com/ohmseek/ohmseek)).
 - **[GeckoCIRCUITS](https://github.com/GeckoCIRCUITS)**
   - `GPLv3` `Electro-Thermal` `Interactive` | Fast open-source circuit simulator optimized specifically for power electronics, combining electrical, thermal, and control modeling.
 - **[ra3xdh/qucs_s](https://github.com/ra3xdh/qucs_s)** ![Stars](https://img.shields.io/github/stars/ra3xdh/qucs_s?style=flat-square&label=Stars)
@@ -248,6 +252,8 @@ flowchart LR
   - `GPL-3.0` `Python` `LLC/DAB/PFC` `C99 Codegen` `Web/MCP` | Comprehensive power-electronics CAE toolkit connecting Power Stage, LLC, DAB, Totem-Pole/Vienna PFC, magnetics, FRA, 1P1Z/2P2Z/3P3Z control, C99 codegen, ngspice verification, and Web/MCP interfaces.
 - **[whileman133/fastZ](https://github.com/whileman133/fastZ)** ![Stars](https://img.shields.io/github/stars/whileman133/fastZ?style=flat-square&label=Stars)
   - `Python` `Impedance` `Compensator` | Lumped-element impedance calculator and frequency-domain plotter for SMPS output impedance and op-amp compensator networks.
+- **[dickzsh26/compensation-network-calculator](https://github.com/dickzsh26/compensation-network-calculator)** ![Stars](https://img.shields.io/github/stars/dickzsh26/compensation-network-calculator?style=flat-square&label=Stars)
+  - `Apache-2.0` `Zero-Dep JS` `OPA/OTA/TL431` `Web Demo` | Interactive Bode plot calculator, K-Factor synthesizer, and IEC E-series standard R/C optimizer for 20 SMPS compensation topologies ([Live Demo](https://dickzsh26.github.io/compensation-network-calculator/)).
 
 ### Magnetics Optimization, Loss Calculation & Standards
 
@@ -476,7 +482,7 @@ flowchart LR
 
 ### VISA / SCPI Control & ATE Frameworks
 
-> Looking for **AI / MCP** servers controlling scopes or bench PSUs? See [MCP Servers: EDA / SPICE / Lab Instruments](#mcp-servers-eda--spice--lab-instruments).
+> Looking for **AI / MCP** servers controlling scopes or bench PSUs? See [MCP Servers: EDA / SPICE / SIMPLIS / Lab Instruments](#mcp-servers-eda--spice--simplis--lab-instruments).
 
 - **[pyvisa/pyvisa](https://github.com/pyvisa/pyvisa)** ![Stars](https://img.shields.io/github/stars/pyvisa/pyvisa?style=flat-square&label=Stars)
   - `Python` `VISA` `GPIB/USB/LAN/Serial` | De facto standard Python binding to VISA for controlling power supplies, electronic loads, scopes, and DMMs.

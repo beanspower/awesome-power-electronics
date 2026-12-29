@@ -8,7 +8,7 @@
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg" alt="License: CC0-1.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"></a>
-  <img src="https://img.shields.io/badge/Repos-162%20Verified-00bcd4.svg" alt="Verified Repos">
+  <img src="https://img.shields.io/badge/Repos-165%20Verified-00bcd4.svg" alt="Verified Repos">
 </p>
 
 <p align="center">
@@ -48,13 +48,13 @@ flowchart LR
 
 ## 目录
 
-- [一、AI 赋能：AI × 电力电子与 AI4EDA](#一ai-赋能ai--电力电子与-ai4eda) (29)
+- [一、AI 赋能：AI × 电力电子与 AI4EDA](#一ai-赋能ai--电力电子与-ai4eda) (30)
   - [AI 原生工作台与仿真平台](#ai-原生工作台与仿真平台)
-  - [MCP 服务：EDA / SPICE / 实验室仪器](#mcp-服务eda--spice--实验室仪器)
+  - [MCP 服务：EDA / SPICE / SIMPLIS / 实验室仪器](#mcp-服务eda--spice--simplis--实验室仪器)
   - [AI Skills、设计评审与工作流](#ai-skills设计评审与工作流)
   - [代码即硬件（Code-as-Hardware）](#代码即硬件code-as-hardware)
   - [PINN / PANN、LLM 基准与磁学数据集](#pinn--pannllm-基准与磁学数据集)
-- [二、建模、仿真、物理场与控制理论](#二建模仿真物理场与控制理论) (42)
+- [二、建模、仿真、物理场与控制理论](#二建模仿真物理场与控制理论) (44)
   - [通用开源仿真器与自动化脚本](#通用开源仿真器与自动化脚本)
   - [LTspice 电源模型库](#ltspice-电源模型库)
   - [QSPICE 电源模型库](#qspice-电源模型库)
@@ -99,9 +99,9 @@ flowchart LR
 - **[yangshuai2022-star/PWR_SIM_YS](https://github.com/yangshuai2022-star/PWR_SIM_YS)** ![Stars](https://img.shields.io/github/stars/yangshuai2022-star/PWR_SIM_YS?style=flat-square&label=Stars)
   - `AI原生平台` `变步长仿真` `Virtual FRA` `MCP` `Open-Core非商用免费` | AI 原生电力电子开发验证平台，含 DSP 外设层、Scope/Bode UI、C 控制代码仿真、AI Agent `mcp/` 与 15 个 TI 参考案例（非商用免费，商用需授权）。
 
-### MCP 服务：EDA / SPICE / 实验室仪器
+### MCP 服务：EDA / SPICE / SIMPLIS / 实验室仪器
 
-> 统一索引面向 KiCad、LTspice/Ngspice 与真实实验室仪器的 Model Context Protocol（MCP）服务，方便 AI Agent 安全调用工程工具。
+> 统一索引面向 KiCad、LTspice/Ngspice、SIMPLIS/SIMetrix 与真实实验室仪器的 Model Context Protocol（MCP）服务，方便 AI Agent 安全调用工程工具。
 
 - **[mixelpixx/KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server)** ![Stars](https://img.shields.io/github/stars/mixelpixx/KiCAD-MCP-Server?style=flat-square&label=Stars)
   - `MCP` `KiCad` `端到端自动化` | 高星 KiCad MCP Server，让 AI 助手直接参与原理图设计、符号/封装生成、布线、ERC/DRC 校验与生产文件输出。
@@ -115,6 +115,8 @@ flowchart LR
   - `MCP` `KiCad` `原理图API` | 基于 Model Context Protocol 的 KiCad 原理图操作服务，支持符号库检索、放置器件与自动连线。
 - **[Cognitohazard/ltspice-mcp](https://github.com/Cognitohazard/ltspice-mcp)** ![Stars](https://img.shields.io/github/stars/Cognitohazard/ltspice-mcp?style=flat-square&label=Stars)
   - `MCP` `LTspice` `Ngspice` | 让 LLM 能够调用 LTspice 与 Ngspice 设计、仿真和分析 SPICE 电路的 MCP 服务器。
+- **[dickzsh26/simplis-agent-bridge](https://github.com/dickzsh26/simplis-agent-bridge)** ![Stars](https://img.shields.io/github/stars/dickzsh26/simplis-agent-bridge?style=flat-square&label=Stars)
+  - `MIT` `MCP` `SIMPLIS/SIMetrix` `闭环自整定` | 面向本地授权 SIMetrix/SIMPLIS（<= 9.1）的 30 工具 FastMCP Server 与 AI Agent 工具链，支持 POP/AC/TRAN、FRA 稳定性分析、蒙特卡洛扫参、确定性原理图生成与 `.sxcmp` 层次化组件构建。
 - **[mp911de/siglent-scpi-mcp](https://github.com/mp911de/siglent-scpi-mcp)** ![Stars](https://img.shields.io/github/stars/mp911de/siglent-scpi-mcp?style=flat-square&label=Stars)
   - `MCP` `鼎阳Siglent` `SCPI/TCP` | 面向鼎阳（Siglent）示波器与可编程电源的 MCP Server，支持流式 HTTP 传输与可观测性。
 - **[K-Dense-AI/lab-instrument-mcps](https://github.com/K-Dense-AI/lab-instrument-mcps)** ![Stars](https://img.shields.io/github/stars/K-Dense-AI/lab-instrument-mcps?style=flat-square&label=Stars)
@@ -179,6 +181,8 @@ flowchart LR
 
 - **[lgili/Pulsim](https://github.com/lgili/Pulsim)** ![Stars](https://img.shields.io/github/stars/lgili/Pulsim?style=flat-square&label=Stars)
   - `C++23` `Python` `高速开关仿真` | 专为开关电源与电力电子设计的分段线性状态空间仿真器，通过缓存开关组合状态矩阵避免传统 SPICE 反复全量 LU 分解。
+- **[ohmseek/ohmseek](https://github.com/ohmseek/ohmseek)** ![Stars](https://img.shields.io/github/stars/ohmseek/ohmseek?style=flat-square&label=Stars)
+  - `AGPL-3.0` `Rust` `C控制代码` `AI友好` | 快速开源电力电子仿真器：文本网表进、波形出，控制算法直接用 C 编写，天然适配 AI 批量调优与多工况仿真（另提供 [Gitee 镜像](https://gitee.com/ohmseek/ohmseek)）。
 - **[GeckoCIRCUITS](https://github.com/GeckoCIRCUITS)**
   - `GPLv3` `电热控耦合` `交互式` | 专为电力电子优化的开源快速电路仿真器，集成了电路、热模型与控制系统仿真能力。
 - **[ra3xdh/qucs_s](https://github.com/ra3xdh/qucs_s)** ![Stars](https://img.shields.io/github/stars/ra3xdh/qucs_s?style=flat-square&label=Stars)
@@ -248,6 +252,8 @@ flowchart LR
   - `GPL-3.0` `Python` `LLC/DAB/PFC` `C99代码生成` `Web/MCP` | 综合电力电子 CAE 与数字控制平台，串联 Power Stage、LLC、DAB、图腾柱/Vienna PFC、磁设计、FRA、1P1Z/2P2Z/3P3Z 补偿器、C99 代码生成、ngspice 验证与 Web/MCP 接口。
 - **[whileman133/fastZ](https://github.com/whileman133/fastZ)** ![Stars](https://img.shields.io/github/stars/whileman133/fastZ?style=flat-square&label=Stars)
   - `Python` `阻抗分析` `补偿器绘图` | 集总参数阻抗计算与频域绘图工具，适合分析开关电源输出阻抗及运放型 PID/超前滞后补偿网络。
+- **[dickzsh26/compensation-network-calculator](https://github.com/dickzsh26/compensation-network-calculator)** ![Stars](https://img.shields.io/github/stars/dickzsh26/compensation-network-calculator?style=flat-square&label=Stars)
+  - `Apache-2.0` `零依赖JS` `OPA/OTA/TL431` `在线工具` | 面向开关电源补偿网络（OPA、OTA、TL431+光耦，共 20 种拓扑）的交互式波特图计算器、K-Factor 综合器与 IEC E 系列标准阻容寻优器（[在线演示](https://dickzsh26.github.io/compensation-network-calculator/)）。
 
 ### 磁性元件优化、损耗计算与标准
 
@@ -476,7 +482,7 @@ flowchart LR
 
 ### VISA / SCPI 控制与 ATE 测试框架
 
-> 如需通过 **AI / MCP** 操控示波器或程控电源，请见 [MCP 服务：EDA / SPICE / 实验室仪器](#mcp-服务eda--spice--实验室仪器)。
+> 如需通过 **AI / MCP** 操控示波器或程控电源，请见 [MCP 服务：EDA / SPICE / SIMPLIS / 实验室仪器](#mcp-服务eda--spice--simplis--实验室仪器)。
 
 - **[pyvisa/pyvisa](https://github.com/pyvisa/pyvisa)** ![Stars](https://img.shields.io/github/stars/pyvisa/pyvisa?style=flat-square&label=Stars)
   - `Python` `VISA` `GPIB/USB/LAN/串口` | Python 仪器控制事实标准，封装 VISA 库以统一控制电源、电子负载、示波器与万用表。
