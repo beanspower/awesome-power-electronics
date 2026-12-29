@@ -22,28 +22,34 @@
 ## 生态总览
 
 ```mermaid
-flowchart LR
-    P1["1. AI × Power Electronics
-(OpenPE / PWR_SIM_YS / MCP / Skills / PINN)"]
-    P2["2. 建模、仿真、物理场与控制
-(Pulsim / LTspice / QSPICE / PLECS / Simscape / MPC)"]
-    P3["3. EDA、PCB 与制造
-(KiCad / Freerouting / KiBot / 安规与清单)"]
-    P4["4. 芯片级：PMIC / 模拟 / 数字 IC
-(SKY130 / xschem / OpenLane / Yosys / Verilator)"]
-    P5["5. 系统硬件 / 电驱 / BMS / 原厂 SDK
-(USB PD / STM32G4 / TI C2000 / FOC / foxBMS)"]
-    P6["6. 实验测试、ATE 与调试
-(PyVISA / SCPI / OpenHTF / Sigrok / ngscopeclient)"]
+flowchart TB
+    subgraph AI["1. AI 赋能层 · AI × 电力电子与 AI4EDA (34)"]
+        direction LR
+        A1["AI 工作台<br/>OpenPE / PWR_SIM_YS"]
+        A2["MCP 与器件选型<br/>KiCad / LTspice / SIMPLIS / Lab / Parts"]
+        A3["AI Skills 与评审<br/>Simulink / KiCad / JLCEDA / 原理图"]
+        A4["Code-as-Hardware & AI科研<br/>atopile / tscircuit / PE-GPT / MagNet"]
+    end
 
-    P1 --> P2
-    P1 --> P3
-    P1 --> P4
-    P1 --> P6
-    P2 --> P3
-    P3 --> P5
-    P4 --> P5
-    P5 --> P6
+    subgraph ENG["核心工程设计层 · 建模 → 制板 → 芯片"]
+        direction LR
+        B1["2. 建模、仿真、物理与控制 (53)<br/>Pulsim / Ohmseek / LTspice / QSPICE / PLECS<br/>Simscape / 环路 / 磁件 / 损耗 / EM / MPC"]
+        B2["3. EDA、PCB 与制造 (18)<br/>KiCad / LibrePCB / Freerouting<br/>KiBot / KiKit / PI-SI / 安规与清单"]
+        B3["4. PMIC、模拟与数字 IC (17)<br/>SKY130 / IHP / xschem / LDO / BGR<br/>OpenLane / Yosys / Verilator / cocotb"]
+    end
+
+    subgraph SYS["系统实现与实验验证层"]
+        direction LR
+        C1["5. 系统硬件、电驱、BMS 与原厂 SDK (32)<br/>EEZ / USB PD / STM32G4 / FOC / foxBMS<br/>TI C2000 / ST / Infineon / ADI / Microchip"]
+        C2["6. 实验室测试、ATE 与调试 (23)<br/>PyVISA / SCPI / OpenHTF / tm_devices<br/>Sigrok / ngscopeclient / ThunderScope / Glasgow"]
+    end
+
+    subgraph BASE["7. 学习资源与元合集 (5)"]
+        direction LR
+        D1["Erickson 笔记 · upb-lea · PowerElectronics · awesome-pcb · awesome-pcb-workflow"]
+    end
+
+    AI ~~~ ENG ~~~ SYS ~~~ BASE
 ```
 
 ## 目录

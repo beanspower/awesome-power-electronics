@@ -22,28 +22,34 @@ A curated list of high-signal open-source repositories for **power electronics**
 ## Ecosystem Overview
 
 ```mermaid
-flowchart LR
-    P1["1. AI × Power Electronics
-(OpenPE / PWR_SIM_YS / MCP / Skills / PINN)"]
-    P2["2. Modeling, Sim, Physics & Control
-(Pulsim / LTspice / QSPICE / PLECS / Simscape / MPC)"]
-    P3["3. EDA, PCB & Manufacturing
-(KiCad / Freerouting / KiBot / Safety Checklists)"]
-    P4["4. Chip-Level: PMIC / Analog / Digital IC
-(SKY130 / xschem / OpenLane / Yosys / Verilator)"]
-    P5["5. Systems, Drives, BMS & Vendor SDKs
-(USB PD / STM32G4 / TI C2000 / FOC / foxBMS)"]
-    P6["6. Lab Testing, ATE & Debug
-(PyVISA / SCPI / OpenHTF / Sigrok / ngscopeclient)"]
+flowchart TB
+    subgraph AI["1. AI Empowerment · AI × Power Electronics & AI4EDA (34)"]
+        direction LR
+        A1["AI Workbenches<br/>OpenPE / PWR_SIM_YS"]
+        A2["MCP & Part Sourcing<br/>KiCad / LTspice / SIMPLIS / Lab / Parts"]
+        A3["AI Skills & Review<br/>Simulink / KiCad / JLCEDA / Schematic"]
+        A4["Code-as-Hardware & Research<br/>atopile / tscircuit / PE-GPT / MagNet"]
+    end
 
-    P1 --> P2
-    P1 --> P3
-    P1 --> P4
-    P1 --> P6
-    P2 --> P3
-    P3 --> P5
-    P4 --> P5
-    P5 --> P6
+    subgraph ENG["Core Engineering Layer · Modeling → PCB → IC"]
+        direction LR
+        B1["2. Modeling, Sim, Physics & Control (53)<br/>Pulsim / Ohmseek / LTspice / QSPICE / PLECS<br/>Simscape / Loop / Magnetics / Losses / MPC"]
+        B2["3. EDA, PCB & Manufacturing (18)<br/>KiCad / LibrePCB / Freerouting<br/>KiBot / KiKit / PI-SI / Checklists"]
+        B3["4. PMIC, Analog & Digital IC (17)<br/>SKY130 / IHP / xschem / LDO / BGR<br/>OpenLane / Yosys / Verilator / cocotb"]
+    end
+
+    subgraph SYS["System Implementation & Lab Verification Layer"]
+        direction LR
+        C1["5. Systems, Drives, BMS & Vendor SDKs (32)<br/>EEZ / USB PD / STM32G4 / FOC / foxBMS<br/>TI C2000 / ST / Infineon / ADI / Microchip"]
+        C2["6. Lab Testing, ATE & Debug (23)<br/>PyVISA / SCPI / OpenHTF / tm_devices<br/>Sigrok / ngscopeclient / ThunderScope / Glasgow"]
+    end
+
+    subgraph BASE["7. Learning Resources & Meta-Lists (5)"]
+        direction LR
+        D1["Erickson Notes · upb-lea · PowerElectronics · awesome-pcb · awesome-pcb-workflow"]
+    end
+
+    AI ~~~ ENG ~~~ SYS ~~~ BASE
 ```
 
 ## Contents
